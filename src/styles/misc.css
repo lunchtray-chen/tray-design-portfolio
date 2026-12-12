@@ -1,0 +1,24 @@
+/* Unlock + 404 */
+
+.unlock { padding: 40px var(--gutter) var(--section); }
+.unlock__card { max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
+.unlock__form { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.unlock__row { display: flex; flex-wrap: wrap; gap: 12px; }
+.unlock__input {
+  flex: 1 1 260px; height: 56px; padding: 0 24px; border-radius: var(--r-pill); border: 1px solid var(--line);
+  background: var(--white); font: 400 18px var(--font-sans); color: var(--ink);
+}
+.unlock__input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.unlock__input[aria-invalid="true"] { border-color: var(--tangerine); }
+.unlock__submit {
+  height: 56px; padding: 0 32px; border-radius: var(--r-pill); border: 0; background: var(--ink); color: var(--paper);
+  font: 600 18px var(--font-sans); cursor: pointer;
+}
+.unlock__submit:disabled { opacity: .6; cursor: progress; }
+.unlock__error { font-size: 16px; color: var(--tangerine-deep); }
+
+.not-found { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; padding: 40px var(--gutter) var(--section); }
+.not-found__cat { width: min(520px, 100%); aspect-ratio: 640 / 240; animation: crawl 2.4s ease-in-out infinite alternate; }
+.not-found__cat svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.not-found__lead { color: var(--gray-600); max-width: 560px; }
+@keyframes crawl { from { transform: translateX(0) rotate(0); } to { transform: translateX(24px) rotate(-1.5deg); } }

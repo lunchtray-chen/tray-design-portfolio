@@ -1,0 +1,205 @@
+---
+title: "[Project name]"
+type: Shipped
+year: "[YEAR]"
+accent: tangerine
+oneLiner: "[One line: the problem → what you shipped → what changed]"
+summary: "[One sentence on what you made, and why it mattered.]"
+role: "[Your role]"
+timeline: "[Month–Month YEAR]"
+team: "[Team]"
+order: 1
+featured: true
+template: tabbed
+next: avocado
+---
+
+<Section id="overview" toc="Overview" title="[What you were asked to do, in one sentence]">
+
+[Two or three sentences of context: the company, the product, who it’s for, and why this project mattered now.]
+
+</Section>
+
+<PartSwitcher />
+
+<Part id="ux" label="UI/UX">
+
+<Section id="final" toc="Final designs" title="[The final design, at a glance]">
+
+[Walk through the core flow in a few sentences, then let the screens do the talking.]
+
+<Img label="Hero screen" aspect="16 / 10" />
+
+<Row min={200}>
+  <Img label="Key screen" aspect="9 / 16" />
+  <Img label="Key screen" aspect="9 / 16" />
+  <Img label="Key screen" aspect="9 / 16" />
+</Row>
+
+<Caption>[Caption: what each screen does]</Caption>
+
+</Section>
+
+<Section id="problem" toc="The problem" title="[The core problem, framed from the user’s side]">
+
+[What was broken or missing, and how you knew. Ground it in something you observed.]
+
+<Callout>[How might we … so that …?]</Callout>
+
+</Section>
+
+<Section id="research" toc="Research" title="[What you learned]">
+
+[Methods: interviews, audits, data. Then the two or three findings that shaped everything after.]
+
+<Row min={280}>
+  <Img label="Research artifact" aspect="4 / 3" />
+  <Img label="Research artifact" aspect="4 / 3" />
+</Row>
+
+<Caption>[Caption: what this shows and why it matters]</Caption>
+
+</Section>
+
+<Section id="exploring" toc="Exploring" title="[How the idea took shape]">
+
+[Directions you explored, what you killed, and why. Show the messy middle.]
+
+<Img label="Sketches / explorations" aspect="16 / 9" />
+
+<Caption>[Caption]</Caption>
+
+</Section>
+
+<Section id="decisions" toc="Design decisions" title="Three decisions that shaped the product">
+
+<Decisions>
+  <Decision title="[Decision you made]">[Why — the insight or constraint behind it, and what you gave up.]</Decision>
+  <Decision title="[Decision you made]">[Why — the insight or constraint behind it, and what you gave up.]</Decision>
+  <Decision title="[Decision you made]">[Why — the insight or constraint behind it, and what you gave up.]</Decision>
+</Decisions>
+
+</Section>
+
+</Part>
+
+<Part id="pd" label="Physical Design">
+
+<Section id="pd-final" toc="Final object" title="[The final object]">
+
+[What you made, how it feels to hold and use, in a few sentences.]
+
+<Img label="Hero photo of the object" aspect="4 / 3" />
+
+<Row min={200}>
+  <Img label="Detail" aspect="1 / 1" />
+  <Img label="Detail" aspect="1 / 1" />
+  <Img label="Detail" aspect="1 / 1" />
+</Row>
+
+</Section>
+
+<Section id="pd-brief" toc="Brief & constraints" title="[Brief & constraints]">
+
+[What it had to do, who it was for, and the limits: size, cost, materials, manufacturing.]
+
+</Section>
+
+<Section id="pd-form" toc="Form & materials" title="[Exploring form & materials]">
+
+[Sketches, foam models and material tests. What you tried and what you dropped.]
+
+<Row min={200}>
+  <Img label="Sketches" aspect="4 / 3" />
+  <Img label="Form models" aspect="4 / 3" />
+</Row>
+
+<Caption>[Caption]</Caption>
+
+</Section>
+
+<Section id="pd-proto" toc="Prototyping & testing" title="[Prototyping & testing]">
+
+[How you built it, who tested it, and what changed because of it.]
+
+<Img label="Prototype" aspect="16 / 9" />
+
+</Section>
+
+<Section id="pd-decisions" toc="Design decisions" title="Three physical design decisions">
+
+<Decisions>
+  <Decision title="[Physical design decision]">[Why, and what you traded off.]</Decision>
+  <Decision title="[Physical design decision]">[Why, and what you traded off.]</Decision>
+  <Decision title="[Physical design decision]">[Why, and what you traded off.]</Decision>
+</Decisions>
+
+</Section>
+
+</Part>
+
+<Part id="il" label="Illustration">
+
+<Section id="il-final" toc="Final illustrations" title="[The final illustrations]">
+
+[What the illustration work was for, and the pieces you made.]
+
+<Img label="Key illustration" aspect="16 / 10" />
+
+<Row min={200}>
+  <Img label="Illustration" aspect="4 / 5" />
+  <Img label="Illustration" aspect="4 / 5" />
+  <Img label="Illustration" aspect="4 / 5" />
+</Row>
+
+</Section>
+
+<Section id="il-concept" toc="Concept & mood" title="[Concept & mood]">
+
+[The feeling you were going for, references, and the palette.]
+
+<Img label="Moodboard" aspect="16 / 9" />
+
+</Section>
+
+<Section id="il-process" toc="Sketches to final" title="[Sketches to final]">
+
+[How a piece developed from thumbnail to final.]
+
+<Row min={200}>
+  <Img label="Thumbnail" aspect="1 / 1" />
+  <Img label="Sketch" aspect="1 / 1" />
+  <Img label="Final" aspect="1 / 1" />
+</Row>
+
+</Section>
+
+<Section id="il-system" toc="Style & system" title="[Style & system]">
+
+[The rules you set so the illustrations feel like one family: line, color, shapes.]
+
+</Section>
+
+<Section id="il-apps" toc="Where it lives" title="[Where it lives]">
+
+[How the illustrations show up in the product or the physical piece.]
+
+<Row min={200}>
+  <Img label="Application" aspect="4 / 3" />
+  <Img label="Application" aspect="4 / 3" />
+</Row>
+
+</Section>
+
+</Part>
+
+<Impact items={[
+  { value: "[X%]", label: "[What moved, and how you measured it]" },
+  { value: "[X%]", label: "[What moved, and how you measured it]" },
+]} />
+
+<Section id="reflection" toc="Reflection" title="Looking back">
+
+[What you learned and what you’d do next. Two or three honest sentences.]
+
+</Section>

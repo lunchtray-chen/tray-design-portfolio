@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { ImageSlot } from "../ImageSlot";
+import { accentVars } from "@/lib/accent";
+import { publicCover, type Project } from "@/lib/content";
+
+/** `Name / Type Year` — name in Ink, Gray 400 slash, type-and-year in Gray 500 (soft white on accents). */
+export function ProjectTitle({ project, as: Tag = "h3", className }: { project: Project; as?: "h2" | "h3" | "span"; className?: string }) {
+  return (
+    <Tag className={`project-title ${className ?? ""}`}>
+      {project.title} <span aria-hidden="true" className="project-title__sep">/</span>{" "}
+      <span className="project-title__meta">{project.type} {project.year}</span>
+    </Tag>
+  );
+}
+
+function Lock() {
+  return (
+    <span className="lock-badge">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </svg>
+      Password protected
+    </span>
+  );
+}
+
+/** Homepage featured project: accent block, text left (44px title, one-liner, "Read case study →"), 16:9 shot right. */
+export function FeaturedProject({ project }: { project: Project }) {
+  return (
+    <Link href={`/work/${project.slug}`} className="featured-block" style={accentVars(project.accent)}>
+      <div className="featured-block__text">
+        <ProjectTitle project={project} className="t-display-44 project-title--on-accent" />
+        <p className="featured-block__line">{project.oneLiner}</p>
+        {project.protected && <Lock />}
+        <span className="featured-block__cta">Read case study →</span>
+      </div>
+      <div className="featured-block__media">
+        <ImageSlot src={publicCover(project)} alt={project.coverAlt} tone="tint" label="Product screenshot" sizes="(max-width: 900px) 100vw, 760px" />
+      </div>
+    </Link>
+  );
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link href={`/work/${project.slug}`} className="project-card">
+      <ImageSlot src={publicCover(project)} alt={project.coverAlt} label="Product screenshot" sizes="(max-width: 1000px) 100vw, 580px" />
+      <div className="project-card__text">
+        <ProjectTitle project={project} className="t-display-32" />
+        <p className="project-card__line">{project.oneLiner}</p>
+        {project.protected && <Lock />}
+      </div>
+    </Link>
+  );
+}

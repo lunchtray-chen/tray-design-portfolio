@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 1280 650" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Let’s build something people love using." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<defs><path id="footer-arc" d="M120,264 A760,530 0 0,1 1160,264"></path></defs>
+<ellipse cx="520" cy="30" rx="110" ry="24" transform="rotate(60 520 30)" fill="#4A2418"></ellipse>
+<ellipse cx="760" cy="30" rx="110" ry="24" transform="rotate(-60 760 30)" fill="#4A2418"></ellipse>
+<ellipse cx="640" cy="650" rx="820" ry="590" fill="#EF5B23"></ellipse>
+<text style="font-family: 'Funnel Display', system-ui, sans-serif; font-weight: 500; font-size: 54px; letter-spacing: -0.5px" fill="#FAF7F2"><textPath href="#footer-arc" startOffset="50%" text-anchor="middle">Let’s build something people love using.</textPath></text>
+
+</svg>

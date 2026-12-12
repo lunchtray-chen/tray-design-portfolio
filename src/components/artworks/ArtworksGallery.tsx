@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import { ArtworkCard, ArtworkFeature } from "./ArtworkCard";
+import { MEDIUM_FILTERS, type Artwork, type Medium } from "@content/artworks";
+
+type Cell = { art: Artwork; index: number };
+type Row =
+  | { kind: "feature"; feature: Artwork; stack: Cell[]; side: "left" | "right" }
+  | { kind: "grid"; cols: Cell[][] };
+
+const isTall = (aspect: string) => {
+  const [w, h] = aspect.split("/").map(Number);
+  return h >= w;
+};
+
+/**
+ * The screen's rhythm: [featured | stack] → 3 columns → [stack | featured] → 3 columns…
+ * A portrait featured piece gets 2 cards stacked beside it (and 2-deep columns after); landscape gets 1.
+ */
+function layout(list: Artwork[]): Row[] {
+  const features = list.filter((a) => a.featured);
+  const small: Cell[] = list.filter((a) => !a.featured).map((art, index) => ({ art, index }));
+  const rows: Row[] = [];
+  let i = 0;
+  features.forEach((feature, f) => {
+    const depth = isTall(feature.aspect) ? 2 : 1;
+    rows.push({ kind: "feature", feature, stack: small.slice(i, i + depth), side: f % 2 ? "right" : "left" });
+    i += depth;
+    const cols = [0, 1, 2].map((c) => small.slice(i + c * depth, i + (c + 1) * depth)).filter((c) => c.length);
+    if (cols.length) rows.push({ kind: "grid", cols });
+    i += depth * 3;
+  });
+  while (i < small.length) {
+    rows.push({ kind: "grid", cols: [0, 1, 2].map((c) => small.slice(i + c, i + c + 1)).filter((c) => c.length) });
+    i += 3;
+  }
+  return rows;
+}
+
+export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
+  const [filter, setFilter] = useState<Medium | "all">("all");
+  const list = filter === "all" ? artworks : artworks.filter((a) => a.medium === filter);
+  const rows = layout(list);
+
+  return (
+    <>
+      <div role="group" aria-label="Filter by medium" className="aw-filters chip-row">
+        {MEDIUM_FILTERS.map((m) => (
+          <button key={m.id} type="button" className="chip" aria-pressed={filter === m.id} onClick={() => setFilter(m.id)}>
+            {m.label}
+          </button>
+        ))}
+      </div>
+      <section aria-label="Gallery" className="aw-gallery" aria-live="polite">
+        {rows.length === 0 && <p className="t-body">Nothing here yet.</p>}
+        {rows.map((row, r) =>
+          row.kind === "feature" ? (
+            <div key={`${filter}-${r}`} className={`aw-row aw-row--feature aw-row--${row.side}`}>
+              <ArtworkFeature art={row.feature} />
+              {row.stack.length > 0 && <Column cells={row.stack} />}
+            </div>
+          ) : (
+            <div key={`${filter}-${r}`} className="aw-row">
+              {row.cols.map((c, k) => <Column key={k} cells={c} />)}
+            </div>
+          ),
+        )}
+      </section>
+    </>
+  );
+}
+
+function Column({ cells }: { cells: Cell[] }) {
+  return (
+    <div className="aw-col">
+      {cells.map((c) => <ArtworkCard key={c.art.slug} art={c.art} index={c.index} />)}
+    </div>
+  );
+}

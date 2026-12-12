@@ -1,0 +1,18 @@
+@AGENTS.md
+
+# Tray portfolio — working rules
+
+- **Follow `reference/DESIGN.md` exactly.** Match `reference/reference-screens/*.dc.html` (desktop) and `reference-screens/mobile/` (390px). If DESIGN.md and a screen disagree, the screen wins — flag it to Tray.
+- **Only tokens** from `src/styles/tokens.css` (colours, spacing scale 4…112, radii, type classes `.t-*`). No new colours, no gradients, no drop-shadow cards.
+- Next.js 16 App Router with **Cache Components on** — read `node_modules/next/dist/docs/` before using unfamiliar APIs. Request-time reads (`cookies()`, `searchParams`) must sit inside `<Suspense>`.
+- Styling: plain global CSS split by area in `src/styles/` (BEM-ish class names), imported once in `src/app/layout.tsx`.
+
+## Where things live
+- `content/work/*.mdx` — one file per case study (frontmatter validated by `src/lib/schema.ts`). Blocks: `<Section id title toc>`, `<Img>`, `<Row min>`, `<Caption>`, `<Callout>`, `<Decisions>/<Decision>`, `<Impact items>`; tabbed studies add `<PartSwitcher />` and `<Part id label>`. Side-nav TOC is built from these tags by `src/lib/content.ts`.
+- `content/artworks.ts`, `content/about.ts`, `content/site.ts` — the rest of the copy.
+- Shapes: `<Shape name color size rotate />` uses the sprite rendered once in the layout (`src/data/shape-paths.json`).
+- Protected case studies: `protected: true` → `npm run content:manifest` (runs automatically on dev/build) writes `src/generated/protected.json`, which `src/proxy.ts` gates. Their private images go in `private/work/<slug>/` and are referenced as `/media/work/<slug>/<file>`.
+- Interaction foundations: `src/components/pile/` (Matter.js hero pile), React `<ViewTransition>` for route transitions (none configured yet).
+
+## Commands
+`npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`
