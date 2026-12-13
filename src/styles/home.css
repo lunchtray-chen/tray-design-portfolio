@@ -17,9 +17,9 @@
 /* Live pile: only painted shape pixels are grabbable (not the boxes around them). */
 .shape-pile__stage.is-physical .shape-pile__item { pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; will-change: translate, rotate; }
 .shape-pile__stage.is-physical .shape-pile__item svg { pointer-events: none; }
-.shape-pile__stage.is-physical .shape-pile__item :is(path, circle, ellipse, rect, polygon) { pointer-events: visiblePainted; cursor: grab; }
+.shape-pile__stage.is-physical .shape-pile__item :is(path, circle, ellipse, rect, polygon) { pointer-events: visiblePainted; }
+/* The cursor (hand over shapes, fist while dragging) is set on the stage by world.ts: Safari ignores `cursor` on SVG. */
 .shape-pile__stage.is-physical .shape-pile__item.is-dragging { z-index: 1; }
-.shape-pile__stage.is-physical .shape-pile__item.is-dragging * { cursor: grabbing; }
 .shape-pile__item.cat.is-dragging { z-index: 2; }
 /* The caterpillar's box covers its whole reachable area and never moves itself (its parts do), so don't promote it
    to a layer: a composited SVG this size would be costly, and layers are what clip SVG overflow in some browsers. */

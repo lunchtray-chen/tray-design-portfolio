@@ -138,7 +138,8 @@ export async function attachWorld(
   };
 
   const onDown = (e: PointerEvent) => {
-    if (drag) return;
+    // Main button only: a right-click (or Ctrl/two-finger click) opens the context menu, which swallows the release.
+    if (drag || e.button !== 0 || !e.isPrimary) return;
     const el = (e.target as Element).closest<HTMLElement>(".shape-pile__item");
     if (!el) return;
     const p = toStage(e);
@@ -168,9 +169,14 @@ export async function attachWorld(
     }
     pointer = p;
     stage.setPointerCapture(e.pointerId);
+    setCursor("grabbing");
   };
   const onMove = (e: PointerEvent) => {
-    if (drag && e.pointerId === drag.id) pointer = toStage(e);
+    if (!drag || e.pointerId !== drag.id) return;
+    // The button is already up but the release never arrived (it can get lost, e.g. to a menu or another window):
+    // let go now rather than leave the shape stuck to the pointer.
+    if (e.pointerType === "mouse" && (e.buttons & 1) === 0) return endDrag(e.clientX, e.clientY);
+    pointer = toStage(e);
   };
   const endFoodDrag = () => {
     if (drag?.kind !== "food") return;
@@ -184,19 +190,45 @@ export async function attachWorld(
       restoreGroups.push({ food: f, at: time });
     }
   };
-  const onUp = (e: PointerEvent) => {
-    if (!drag || e.pointerId !== drag.id) return;
+  /** Let go of whatever is held. Safe to call more than once. */
+  const endDrag = (clientX?: number, clientY?: number) => {
+    if (!drag) return;
+    const id = drag.id;
     if (drag.kind === "cat" && rig && catEl) {
       rig.release(time);
       catEl.classList.remove("is-dragging");
     }
     endFoodDrag();
     drag = null;
+    if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+    // Still over a shape after letting go? Keep the hand; otherwise back to the arrow.
+    const over = clientX === undefined || clientY === undefined ? null : document.elementFromPoint(clientX, clientY);
+    setCursor(isGrabbable(over) ? "pointer" : "");
   };
+  const onUp = (e: PointerEvent) => {
+    if (drag && e.pointerId === drag.id) endDrag(e.clientX, e.clientY);
+  };
+  const onLostCapture = (e: PointerEvent) => {
+    if (drag && e.pointerId === drag.id) endDrag(e.clientX, e.clientY);
+  };
+  const onBlur = () => endDrag();
+  // Cursor: a hand over anything grabbable, a fist while dragging. Set on the stage (and inherited by the art)
+  // rather than on the SVG shapes in CSS, because Safari ignores `cursor` on SVG elements.
+  const setCursor = (c: string) => { if (stage.style.cursor !== c) stage.style.cursor = c; };
+  const isGrabbable = (t: EventTarget | null) => t instanceof Element && !!t.closest(".shape-pile__item");
+  const onOver = (e: PointerEvent) => { if (!drag) setCursor(isGrabbable(e.target) ? "pointer" : ""); };
+  const onOut = (e: PointerEvent) => { if (!drag && !isGrabbable(e.relatedTarget)) setCursor(""); };
   stage.addEventListener("pointerdown", onDown);
   stage.addEventListener("pointermove", onMove);
   stage.addEventListener("pointerup", onUp);
   stage.addEventListener("pointercancel", onUp);
+  stage.addEventListener("pointerover", onOver);
+  stage.addEventListener("pointerout", onOut);
+  stage.addEventListener("lostpointercapture", onLostCapture);
+  // Backstops for a release that never reaches the stage: let go on any release in the page, or when the window
+  // loses focus mid-drag (switching apps, a dialog).
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("blur", onBlur);
   stage.classList.add("is-physical");
 
   /** How far two colliders interpenetrate, px (0 if apart). Tests the shapes directly: narrow-phase pairs don't
@@ -463,6 +495,12 @@ export async function attachWorld(
     stage.removeEventListener("pointermove", onMove);
     stage.removeEventListener("pointerup", onUp);
     stage.removeEventListener("pointercancel", onUp);
+    stage.removeEventListener("pointerover", onOver);
+    stage.removeEventListener("pointerout", onOut);
+    stage.removeEventListener("lostpointercapture", onLostCapture);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("blur", onBlur);
+    stage.style.cursor = "";
     stage.classList.remove("is-physical");
     for (const f of foods) {
       f.el.style.translate = f.el.style.rotate = f.el.style.maskImage = f.el.style.transformOrigin = "";
