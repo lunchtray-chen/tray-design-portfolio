@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ComponentType } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import { notFound } from "next/navigation";
 import { getNextProject, getProject, getProjects } from "@/lib/content";
 import { accentVars } from "@/lib/accent";
@@ -9,6 +9,7 @@ import { CaseStudyProvider } from "@/components/case-study/CaseStudyContext";
 import { CaseStudyNav } from "@/components/case-study/CaseStudyNav";
 import { NextProjectCard } from "@/components/case-study/NextProjectCard";
 import { ImageSlot } from "@/components/ImageSlot";
+import { Callout, Impact } from "@/components/mdx/blocks";
 
 /**
  * Every part of a case study depends on which one it is (accent, hero, body), so there's no shared shell worth
@@ -39,7 +40,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     // Never ship a protected page ungated: the proxy's manifest is stale.
     throw new Error(`"${slug}" is protected but missing from src/generated/protected.json — run \`npm run content:manifest\`.`);
   }
-  const { default: Body } = (await import(`@content/work/${slug}.mdx`)) as { default: ComponentType };
+  const { default: Body } = (await import(`@content/work/${slug}.mdx`)) as { default: ComponentType<{ components?: Record<string, ComponentType<never>> }> };
   const next = await getNextProject(project);
 
   return (
@@ -57,7 +58,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <div className="cs-body">
               <CaseStudyNav title={project.title} />
               <article className="cs-article">
-                <Body />
+                {/* Blocks on the accent get the accent, to pick shapes that show up on it. */}
+                <Body components={{
+                  Callout: (p: ComponentProps<typeof Callout>) => <Callout {...p} accent={project.accent} />,
+                  Impact: (p: ComponentProps<typeof Impact>) => <Impact {...p} accent={project.accent} />,
+                }} />
               </article>
             </div>
           </CaseStudyProvider>

@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Shape, type ShapeName } from "../Shape";
 
-/** Six hand-drawn shapes on coloured / charcoal squares, from the home screen. */
-const TILES: { bg: string; shape: ShapeName; color: string }[] = [
-  { bg: "var(--tangerine)", shape: "pebble", color: "var(--coral)" },
-  { bg: "var(--charcoal-2)", shape: "flower", color: "var(--coral)" },
-  { bg: "var(--teal)", shape: "plus", color: "var(--sky)" },
-  { bg: "var(--charcoal-2)", shape: "scallop", color: "var(--golden)" },
-  { bg: "var(--golden)", shape: "star", color: "var(--ink)" },
-  { bg: "var(--charcoal-2)", shape: "mound", color: "var(--sky)" },
+/** Six hand-drawn shapes (in Tray's colours) on coloured / charcoal squares, from the home screen. */
+const TILES: { bg: string; shape: ShapeName }[] = [
+  { bg: "var(--tangerine)", shape: "peach" },
+  { bg: "var(--charcoal-2)", shape: "flower" },
+  { bg: "var(--teal)", shape: "lemon" },
+  { bg: "var(--charcoal-2)", shape: "orange" },
+  { bg: "var(--golden)", shape: "star" },
+  { bg: "var(--charcoal-2)", shape: "peas" },
 ];
 
 export function ArtworksStrip() {
@@ -22,7 +22,7 @@ export function ArtworksStrip() {
       <div aria-hidden="true" className="artworks-strip__tiles">
         {TILES.map((t, i) => (
           <div key={i} className="artworks-strip__tile" style={{ background: t.bg }}>
-            <Shape name={t.shape} color={t.color} size="70%" />
+            <Shape name={t.shape} size="70%" />
           </div>
         ))}
       </div>

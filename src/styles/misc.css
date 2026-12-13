@@ -18,7 +18,8 @@
 .unlock__error { font-size: 16px; color: var(--tangerine-deep); }
 
 .not-found { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; padding: 40px var(--gutter) var(--section); }
-.not-found__cat { width: min(520px, 100%); aspect-ratio: 640 / 240; animation: crawl 2.4s ease-in-out infinite alternate; }
+.not-found__cat { width: min(520px, 100%); aspect-ratio: 982 / 374; animation: crawl 2.4s ease-in-out infinite alternate; }
+.not-found__cat .cat { width: 100%; height: 100%; transform: scaleX(-1); }
 .not-found__cat svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .not-found__lead { color: var(--gray-600); max-width: 560px; }
 @keyframes crawl { from { transform: translateX(0) rotate(0); } to { transform: translateX(24px) rotate(-1.5deg); } }

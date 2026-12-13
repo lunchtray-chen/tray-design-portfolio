@@ -11,8 +11,8 @@ src/tokens/tokens.ts      ← same tokens for JS
 src/components/*.tsx      ← reference implementations of the interactive / signature pieces
 src/components/components.css
 src/hooks/useScrollSpy.ts
-src/data/pile.json        ← hero shape-pile layout (positions + SVG)
-src/data/shape-paths.json ← hand-drawn shape paths (star, flower, scallop, …, bloom blob)
+src/data/pile.json        ← hero shape-pile layout (positions only)
+src/data/shapes.json      ← hand-drawn shapes, built from assets/shapes/ by `npm run shapes:build`
 assets/                   ← logo, footer dome, individual shape SVGs
 ```
 

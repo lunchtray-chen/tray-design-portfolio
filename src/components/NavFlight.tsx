@@ -22,7 +22,7 @@ export const FLIGHT = {
 };
 
 /** `words`: each tab label's left edge, from the nav's right edge (the marker joining/leaving a tab shifts them). */
-type Snap = { tab: string; fromRight: number; cy: number; shape: string; color: string; words: Record<string, number> };
+type Snap = { tab: string; fromRight: number; cy: number; shape: string; viewBox: string; color: string; words: Record<string, number> };
 const WORD = ".site-header__word";
 const wordKey = (el: Element) => el.closest("a")?.getAttribute("aria-label") ?? "";
 let last: Snap | null = null;
@@ -41,6 +41,7 @@ function snap(nav: HTMLElement, tab: string): Snap | null {
     fromRight: n.right - (r.left + r.width / 2),
     cy: r.top + r.height / 2 - n.top,
     shape: use.getAttribute("href") ?? "",
+    viewBox: m.getAttribute("viewBox") ?? "0 0 200 200", // each shape has its own box
     color: use.getAttribute("fill") ?? "currentColor",
     words: Object.fromEntries([...nav.querySelectorAll(WORD)].map((w) => [wordKey(w), n.right - w.getBoundingClientRect().left])),
   };
@@ -65,7 +66,7 @@ function fly(nav: HTMLElement, from: Snap, to: Snap, onDone: () => void): () => 
   const target = nav.querySelector<SVGSVGElement>(MARKER);
   if (target) target.style.opacity = "0";
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 200 200");
+  svg.setAttribute("viewBox", from.viewBox);
   svg.setAttribute("aria-hidden", "true");
   svg.classList.add("site-header__flyer");
   const use = document.createElementNS(NS, "use");
@@ -122,7 +123,7 @@ function fly(nav: HTMLElement, from: Snap, to: Snap, onDone: () => void): () => 
     } else if (el < ms + FLIGHT.popMs) {
       setLetters(x1);
       // New shape and colour together (a blend between two palette colours would pass through off-palette mud).
-      if (!swapped) { swapped = true; use.setAttribute("href", to.shape); use.style.fill = to.color; }
+      if (!swapped) { swapped = true; svg.setAttribute("viewBox", to.viewBox); use.setAttribute("href", to.shape); use.style.fill = to.color; }
       const q = (el - ms) / FLIGHT.popMs;
       place(x1, y1, 0, FLIGHT.shrink + (1 - FLIGHT.shrink) * easeOutBack(q));
     } else {

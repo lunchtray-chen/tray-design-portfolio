@@ -15,6 +15,8 @@ const STEP = 1 / 120;
 // colliding with the caterpillar, so it can be brought right up to the lips; within `bite` it starts eating, and
 // keeps eating for as long as the food is held within `letGo`.
 export const EAT = { prepare: 130, bite: 32, letGo: 60 };
+/** liveOnLoad: physics runs from page load (false = everything stays frozen in the composed pose until touched). */
+export const PILE = { liveOnLoad: true };
 const FOOD_DRAG = { hz: 5, zeta: 0.85, maxAccel: 60000 };
 // Food overlapping the caterpillar without colliding with it: food offered to the mouth (passes through on
 // purpose), or food found sunk more than `stuckDepth` px into it (dropped onto it, or squashed in while it was
@@ -112,6 +114,9 @@ export async function attachWorld(
       }
     }
   }
+  // Live from the start: everything wakes on load (and settles into its resting pose, then sleeps), instead of
+  // waiting for the first touch.
+  if (PILE.liveOnLoad) for (const t of thaw.values()) t();
 
   // ---- State ----
   let drag: Drag | null = null;
@@ -155,6 +160,11 @@ export async function attachWorld(
       food.body.setAngularDamping(1.5);
       drag = { kind: "food", id: e.pointerId, food, local: toLocal(food, p) };
       el.classList.add("is-dragging");
+      // Food in hand is lifted in front of the caterpillar (z-index) and passes through all of it, so it can be
+      // carried over the body to the lips without shoving it around. On release it collides again once clear.
+      food.collider.setCollisionGroups(GROUPS.foodInMouth);
+      const pending = restoreGroups.findIndex((r) => r.food === food);
+      if (pending >= 0) restoreGroups.splice(pending, 1);
     }
     pointer = p;
     stage.setPointerCapture(e.pointerId);
@@ -261,23 +271,15 @@ export async function attachWorld(
       f.body.addForceAtPoint({ x: m * ax, y: m * ay }, pa, true);
 
       // Rule 7: no eating while the caterpillar is held. Only food the user is holding counts: it eats while the
-      // food stays at its lips, and stops (keeping the bites) when it's pulled away. Offered food passes through
-      // the caterpillar so it can be brought to the lips without shoving it around.
-      let offered = false;
+      // food stays at its lips, and stops (keeping the bites) when it's pulled away.
       if (rig && !rig.held) {
         const mouth = rig.mouthPoint();
         const proj = f.collider.projectPoint(mouth, false);
         if (proj) {
           const d = proj.isInside ? 0 : Math.hypot(proj.point.x - mouth.x, proj.point.y - mouth.y);
-          foodNear = offered = d < EAT.prepare;
+          foodNear = d < EAT.prepare;
           if (meal?.food === f && d > EAT.letGo) stopMeal();
           else if (!meal && d < EAT.bite) startMeal(f);
-        }
-      }
-      if (drag?.kind === "food") {
-        if (offered) f.collider.setCollisionGroups(GROUPS.foodInMouth);
-        else if (f.collider.collisionGroups() === GROUPS.foodInMouth && !restoreGroups.some((r) => r.food === f)) {
-          restoreGroups.push({ food: f, at: time });
         }
       }
     }
@@ -309,7 +311,8 @@ export async function attachWorld(
     // Catch food sunk deep into the caterpillar (any cause) and hand it to the push-out below.
     if (rig && ++stuckTick % PASS_THROUGH.checkEvery === 0) {
       for (const f of foods) {
-        if (f.eaten || f.body.isFixed() || meal?.food === f || restoreGroups.some((r) => r.food === f)) continue;
+        if (f.eaten || f.body.isFixed() || meal?.food === f || (drag?.kind === "food" && drag.food === f)) continue;
+        if (restoreGroups.some((r) => r.food === f)) continue;
         const sunk = rig.segs.some((sg) => sg.colliders.some((c) => overlapDepth(c, f.collider) > PASS_THROUGH.stuckDepth));
         if (sunk) {
           f.collider.setCollisionGroups(GROUPS.foodInMouth);
@@ -323,26 +326,24 @@ export async function attachWorld(
     // after `PASS_THROUGH.maxWait` collisions come back regardless and the solver finishes separating them.
     for (let i = restoreGroups.length - 1; i >= 0; i--) {
       const { food, at } = restoreGroups[i];
-      if (time < at || meal?.food === food) continue;
       const held = drag?.kind === "food" && drag.food === food;
+      if (time < at || meal?.food === food || held) continue;
       const inside = rig ? rig.segs.filter((sg) => sg.colliders.some((c) => overlapDepth(c, food.collider) > 2)) : [];
       if (inside.length && time - at < PASS_THROUGH.maxWait) {
-        if (!held) {
-          // Float it up and out, drifting away from the nearest segment: pushing straight away from segments
-          // cancels out when food is wedged between two, and pushing down only pins it against the floor.
-          food.body.resetForces(false); // forces persist in Rapier; this push is re-applied fresh each step
-          const fp = food.body.translation(), m = food.body.mass();
-          const near = inside.reduce((a, b) => {
-            const pa = a.body.translation(), pb = b.body.translation();
-            return Math.hypot(pa.x - fp.x, pa.y - fp.y) <= Math.hypot(pb.x - fp.x, pb.y - fp.y) ? a : b;
-          }).body.translation();
-          const side = Math.sign(fp.x - near.x) || 1;
-          const a = PASS_THROUGH.pushAccel;
-          food.body.addForce({ x: m * a * 0.45 * side, y: -m * (a + RIG.gravity) }, true);
-        }
+        // Float it up and out, drifting away from the nearest segment: pushing straight away from segments
+        // cancels out when food is wedged between two, and pushing down only pins it against the floor.
+        food.body.resetForces(false); // forces persist in Rapier; this push is re-applied fresh each step
+        const fp = food.body.translation(), m = food.body.mass();
+        const near = inside.reduce((a, b) => {
+          const pa = a.body.translation(), pb = b.body.translation();
+          return Math.hypot(pa.x - fp.x, pa.y - fp.y) <= Math.hypot(pb.x - fp.x, pb.y - fp.y) ? a : b;
+        }).body.translation();
+        const side = Math.sign(fp.x - near.x) || 1;
+        const a = PASS_THROUGH.pushAccel;
+        food.body.addForce({ x: m * a * 0.45 * side, y: -m * (a + RIG.gravity) }, true);
         continue;
       }
-      if (!held) food.body.resetForces(true);
+      food.body.resetForces(true);
       food.collider.setCollisionGroups(GROUPS.food);
       restoreGroups.splice(i, 1);
     }

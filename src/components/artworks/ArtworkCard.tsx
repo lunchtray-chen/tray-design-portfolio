@@ -71,10 +71,10 @@ export function ArtworkFeature({ art }: { art: Artwork }) {
           {art.backImages.map((b, i) => <BackImg key={i} img={b} dark />)}
         </div>
         <div aria-hidden="true" className="artwork-feature__neon">
-          <Shape name="star" color="var(--golden)" size={130} rotate={-14} style={{ position: "absolute", right: -30, bottom: -34 }} />
-          <Shape name="flower" color="var(--coral)" size={100} rotate={10} style={{ position: "absolute", right: 86, bottom: -40 }} />
-          <Shape name="bead" color="var(--sky)" size={60} style={{ position: "absolute", right: 24, bottom: 82 }} />
-          <Shape name="scallop" color="var(--avocado)" size={46} rotate={-8} style={{ position: "absolute", right: 120, bottom: 52 }} />
+          <Shape name="star" size={130} rotate={-14} style={{ position: "absolute", right: -30, bottom: -34 }} />
+          <Shape name="flower" size={100} rotate={10} style={{ position: "absolute", right: 86, bottom: -40 }} />
+          <Shape name="blueberry-2" size={60} style={{ position: "absolute", right: 24, bottom: 82 }} />
+          <Shape name="lemon" size={46} rotate={-8} style={{ position: "absolute", right: 120, bottom: 52 }} />
         </div>
       </div>
     </button>

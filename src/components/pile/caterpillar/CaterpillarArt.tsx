@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import {
   ANTENNAE,
+  ART_BOUNDS,
   AIR_FEET,
   CANVAS,
   CANVAS_VIEWBOX,
@@ -94,22 +95,24 @@ function FaceView({ view }: { view: "side" | "front" | "wide" }) {
  * and per body segment `data-lifted` on its follow groups while it's off the ground (the rig eases its feet in
  * under the middle of the segment).
  */
-export function CaterpillarArt() {
+export function CaterpillarArt({ standalone = false }: { standalone?: boolean }) {
   const bodies = SEGMENTS.filter((s) => s.key.startsWith("b")).reverse(); // b4 at the back … b1 in front
   return (
     <div
-      data-shape="caterpillar"
-      className="shape-pile__item cat"
+      data-shape={standalone ? undefined : "caterpillar"}
+      className={standalone ? "cat" : "shape-pile__item cat"}
       data-face="side"
       data-mouth="closed"
       data-eyes="dot"
-      style={{ left: CANVAS.left, top: CANVAS.top, width: CANVAS.width, height: CANVAS.height }}
+      style={standalone ? undefined : { left: CANVAS.left, top: CANVAS.top, width: CANVAS.width, height: CANVAS.height }}
     >
+      {/* In the pile the svg is a big canvas the rig moves the segments around in; standalone (the 404) it is
+          cropped to the resting art. */}
       <svg
         className="cat__svg"
-        viewBox={CANVAS_VIEWBOX}
-        aria-label="A caterpillar lying in the pile"
-        role="img"
+        viewBox={standalone ? `${ART_BOUNDS.x} ${ART_BOUNDS.y} ${ART_BOUNDS.w} ${ART_BOUNDS.h}` : CANVAS_VIEWBOX}
+        aria-label={standalone ? undefined : "A caterpillar lying in the pile"}
+        role={standalone ? undefined : "img"}
       >
         <Follow k="tail">
           <Part name="tail" at={centred("tail")} />

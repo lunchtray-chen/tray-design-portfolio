@@ -102,8 +102,9 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 
 ## 5. Components (see `_board-components`)
 
-- **Header** — tomato logo (36px, links home) left; nav right (16px Gray 600). The active tab gets a
-  14px hand-drawn marker: Works = Tangerine star, Artworks = Coral flower, About = Teal scallop.
+- **Header** — tomato logo (36px, links home) left; on accent-coloured case-study heroes the logo is the
+  lemon instead. Nav right (16px Gray 600). The active tab gets a 14px hand-drawn marker (one-colour
+  silhouette): Works = Tangerine star, Artworks = Coral flower, About = Teal peach.
 - **Email pill (primary CTA)** — Cocoa, full pill, 84px tall, 32px/600 cream text, ends with "↗", `mailto:`.
 - **Footer links** — white 18/600, separated by Coral "/" ("blush marks"). No underline, no arrows.
 - **Text link** — 16/500 Ink, "→" after for forward, "←" before for back.
@@ -124,13 +125,18 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 
 ## 6. Shapes & the caterpillar (the brand's personality)
 
-- **Hand-drawn shapes:** flat, solid, slightly wobbly outlines (`assets/shapes/*.svg`, paths in
-  `src/data/shape-paths.json`): star, flower, blossom, scallop, plus, bead, and loose food shapes —
-  tomato, carrot, pea pod, mushroom. No strokes, no gradients, no shadows.
-- **Hero pile** (`src/data/pile.json`, `ShapePile.tsx`): shapes stacked **edge to edge in 2D, no
-  overlaps**, sloping up to a peak right of centre and spilling off the right edge. The **caterpillar**
-  lies flat in a gap at mid-height, **facing left**: body segments alternate Avocado and Golden,
-  Tangerine head and tail, Cocoa antennae/nose/mouth, Avocado-deep legs. Intended to be draggable later.
+- **Hand-drawn shapes:** flat, solid, slightly wobbly food shapes (`assets/shapes/*.svg`, built into
+  `src/data/shapes.json` by `npm run shapes:build`; fills must be palette colours): avocado,
+  blueberry (×3), carrot, flower, lemon, orange, peach, peas, star, tomato. No strokes, no gradients,
+  no shadows. Shapes are drawn in their own colours; only small markers (nav, case-study TOC star)
+  are one-colour silhouettes. A shape whose main colour matches the background is swapped for another.
+- **Hero pile** (`src/data/pile.json`, `ShapePile.tsx`): all twelve shapes resting on the floor of the
+  hero, **edge to edge in 2D, no overlaps**, sloping up to a peak right of centre (tomato, avocado,
+  star) and spilling off the right edge. The layout is a physically settled pile, so it barely moves
+  when the physics wakes on load. The **caterpillar** lies on a bed of orange, peach and lemon,
+  **facing left**: body segments alternate Avocado and Golden, Tangerine head and tail, Cocoa
+  antennae/nose/mouth, Avocado-deep legs. Shapes and caterpillar can be grabbed and thrown, and the
+  caterpillar eats food dragged to its mouth.
 - **Footer = caterpillar head:** Tangerine dome on Paper, two small brown antennae tucked behind it,
   slogan curved along the top ("Let's build something people love using."). No face on the footer.
 - Use shapes as markers (nav, case-study TOC star, Impact icons), stickers in corners, or the pile —

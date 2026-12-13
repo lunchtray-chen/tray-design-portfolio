@@ -4,6 +4,7 @@
  * (body) or relative to the head box's top-left (face). Part keys match src/data/caterpillar-parts.json.
  */
 import partsJson from "@/data/caterpillar-parts.json";
+import pile from "@/data/pile.json";
 
 export type PartKey = keyof typeof partsJson;
 export const parts = partsJson as Record<PartKey, { w: number; h: number; inner: string }>;
@@ -81,10 +82,12 @@ export const MOUTH_POINT: XY = [-22, 52];
 /** The art's bounding box in ref px (antenna tip to feet, head to tail). */
 export const ART_BOUNDS = { x: 314, y: 394, w: 982, h: 374 };
 /**
- * Where the old single-piece caterpillar sat in the 640px pile stage (pile.json: left 40, bottom 209, 620×232),
- * and the scale that fits the new art into the same footprint.
+ * Where the caterpillar lies in the 640px pile stage: its "caterpillar" entry in src/data/pile.json (left and bottom
+ * of the art's bounding box, and its width, which sets the scale).
  */
-export const PLACEMENT = { left: 40, top: 640 - 209 - Math.round(374 * (620 / 982)), scale: 620 / 982 };
+const CAT = pile.items.find((i) => i.name === "caterpillar")!;
+const CAT_SCALE = CAT.width / ART_BOUNDS.w;
+export const PLACEMENT = { left: CAT.left, top: pile.box.height - CAT.bottom - Math.round(ART_BOUNDS.h * CAT_SCALE), scale: CAT_SCALE };
 
 /**
  * The caterpillar's SVG box, in stage px: everywhere it can be dragged or thrown (the world's walls sit ~200px

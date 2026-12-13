@@ -12,6 +12,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "caterpillar:build": "node scripts/build-caterpillar.mjs",
+    "shapes:build": "node scripts/build-shapes.mjs",
     "test": "vitest run"
   },
   "dependencies": {

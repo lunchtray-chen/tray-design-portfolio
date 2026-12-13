@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
-import { pileItems } from "@/components/pile/ShapePile";
+import { CaterpillarArt } from "@/components/pile/caterpillar/CaterpillarArt";
 
 /** 404: a lone caterpillar, a little lost (DESIGN.md §10). */
 export default function NotFound() {
-  const cat = pileItems.find((i) => i.name === "caterpillar")!;
   return (
     <>
       <div className="container">
@@ -12,7 +11,7 @@ export default function NotFound() {
       </div>
       <main id="main" className="container not-found">
         <div aria-hidden="true" className="not-found__cat">
-          <svg viewBox={cat.viewBox} style={{ transform: "scaleX(-1)" }} dangerouslySetInnerHTML={{ __html: cat.svg }} />
+          <CaterpillarArt standalone />
         </div>
         <p className="t-label">404</p>
         <h1 className="t-display-96">Wrong leaf.</h1>

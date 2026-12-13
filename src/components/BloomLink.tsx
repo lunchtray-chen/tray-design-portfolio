@@ -20,7 +20,7 @@ export const WIPE = {
   spin: -10, // deg the blob turns as it grows
 };
 
-// The bloom path's centre and its shortest radius, in its 200×200 box (from src/data/shape-paths.json).
+// The bloom path's centre and its shortest radius, in its 200×200 box (BLOOM in src/components/blob-paths.ts).
 const BLOB = { cx: 101, cy: 113, r: 78 };
 const NS = "http://www.w3.org/2000/svg";
 

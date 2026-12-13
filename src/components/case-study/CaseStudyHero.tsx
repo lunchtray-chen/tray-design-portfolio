@@ -1,31 +1,36 @@
 import Link from "next/link";
 import { Header } from "../Header";
-import { Shape, type ShapeName } from "../Shape";
+import { Shape, shapesVisibleOn, type ShapeName } from "../Shape";
 import type { Project } from "@/lib/content";
-import type { Accent } from "@/lib/schema";
 
-/** Shapes in the hero's bottom-right corner, from the screens. Colours swap if they'd vanish into the accent. */
-const HERO_SHAPES: { name: ShapeName; color: Accent | "paper"; right: number; bottom: number; size: number; rotate: number }[] = [
-  { name: "pebble", color: "teal", right: 0, bottom: 0, size: 260, rotate: 0 },
-  { name: "flower", color: "sky", right: 210, bottom: 0, size: 240, rotate: 12 },
-  { name: "star", color: "golden", right: 120, bottom: 200, size: 200, rotate: -14 },
-  { name: "scallop", color: "paper", right: 400, bottom: 0, size: 150, rotate: -10 },
-  { name: "bead", color: "tangerine", right: 60, bottom: 250, size: 90, rotate: 0 },
+/**
+ * Shapes in the hero's bottom-right corner (in Tray's colours), placed as on the screens. A shape whose main colour
+ * is the study's accent would vanish into the hero, so it's swapped for the next unused one from SPARE.
+ */
+const HERO_SHAPES: { name: ShapeName; right: number; bottom: number; size: number; rotate: number }[] = [
+  { name: "orange", right: 0, bottom: 0, size: 260, rotate: 0 },
+  { name: "flower", right: 210, bottom: 0, size: 240, rotate: 12 },
+  { name: "star", right: 120, bottom: 200, size: 200, rotate: -14 },
+  { name: "peas", right: 400, bottom: 0, size: 150, rotate: -10 },
+  { name: "blueberry-1", right: 60, bottom: 250, size: 90, rotate: 0 },
 ];
-const SWAP: Partial<Record<Accent, Accent>> = { teal: "coral", sky: "avocado", golden: "tangerine", tangerine: "avocado" };
+const SPARE: ShapeName[] = ["lemon", "avocado", "peach", "tomato", "carrot"];
+
+function heroShapes(accent: string) {
+  const ok = (n: ShapeName) => shapesVisibleOn(`var(--${accent})`, [n]).length > 0;
+  const spare = SPARE.filter(ok);
+  return HERO_SHAPES.map((s) => (ok(s.name) ? s : { ...s, name: spare.shift() ?? s.name }));
+}
 
 export function CaseStudyHero({ project }: { project: Project }) {
   const meta = [["Role", project.role], ["Timeline", project.timeline], ["Team", project.team]];
   return (
     <section className="cs-hero">
       <div aria-hidden="true" className="cs-hero__shapes">
-        {HERO_SHAPES.map((s) => {
-          const c = s.color === project.accent ? SWAP[s.color] ?? "paper" : s.color;
-          return (
-            <Shape key={s.name} name={s.name} color={`var(--${c})`} size={s.size} rotate={s.rotate}
-              style={{ position: "absolute", right: s.right, bottom: s.bottom }} />
-          );
-        })}
+        {heroShapes(project.accent).map((s) => (
+          <Shape key={s.name} name={s.name} size={s.size} rotate={s.rotate}
+            style={{ position: "absolute", right: s.right, bottom: s.bottom }} />
+        ))}
       </div>
       <div className="container">
         <Header active="works" onAccent />

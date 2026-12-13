@@ -7,7 +7,8 @@ import { pileBox } from "./pile-box";
  * Hero pile container. Server-renders the static pile (children), then upgrades it to a live Rapier world
  * (world.ts) where every shape can be grabbed and thrown, and the caterpillar can be picked up and fed.
  *
- * - Resting state = the composed layout from pile.json. All bodies start asleep, so nothing moves until touched.
+ * - Resting state = the composed layout from pile.json, a physically settled pile, so it barely moves when the
+ *   physics wakes on load.
  * - Works with mouse and touch: only the shapes themselves block scrolling (touch-action: none), so swiping the
  *   empty hero still scrolls the page.
  * - prefers-reduced-motion keeps the static pile.

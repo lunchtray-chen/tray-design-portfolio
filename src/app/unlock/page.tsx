@@ -19,7 +19,7 @@ export default function UnlockPage({ searchParams }: PageProps<"/unlock">) {
       </div>
       <main id="main" className="container unlock">
         <div className="unlock__card">
-          <Shape name="tomato" color="var(--tangerine)" size={56} rotate={-8} />
+          <Shape name="tomato" size={56} rotate={-8} />
           <h1 className="t-display-44">This one’s under wraps.</h1>
           <p className="t-body">
             This case study covers work under NDA. Enter the password to read it — or email{" "}

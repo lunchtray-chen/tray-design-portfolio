@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from "react";
-import { Shape, type ShapeName } from "../Shape";
+import { Shape, shapesVisibleOn, type ShapeName } from "../Shape";
 import { ImageSlot } from "../ImageSlot";
 
 /**
@@ -16,29 +16,32 @@ export function Section({ id, title, children }: { id: string; title?: string; t
   );
 }
 
-/** "How might we…" callout in the project accent. */
-export function Callout({ children, shape = "star", shapeColor = "var(--golden)" }: { children: ReactNode; shape?: ShapeName; shapeColor?: string }) {
+/** "How might we…" callout in the project accent, with a shape in Tray's colours (one that shows up on the accent). */
+export function Callout({ children, shape, shapeColor, accent }: { children: ReactNode; shape?: ShapeName; shapeColor?: string; accent?: string }) {
+  const pick = shape ?? shapesVisibleOn(`var(--${accent})`, ["star", "lemon", "flower"])[0];
   return (
     <div className="callout">
-      <Shape name={shape} color={shapeColor} size={40} rotate={10} />
+      <Shape name={pick} color={shapeColor} size={40} rotate={10} />
       <p className="t-display-22">{children}</p>
     </div>
   );
 }
 
 type ImpactItem = { value: string; label: string; shape?: ShapeName; color?: string };
-const IMPACT_SHAPES: [ShapeName, string, number][] = [["blossom", "var(--golden)", -12], ["flower", "var(--teal)", 8]];
+/** Shapes above the Impact numbers, in order of preference (those that would vanish into the accent are skipped). */
+const IMPACT_SHAPES: ShapeName[] = ["lemon", "flower", "star", "orange", "peach"];
+const IMPACT_ROTATE = [-12, 8];
 
-/** The Impact panel: two big numbers, each with a small shape above. */
-export function Impact({ id = "impact", items }: { id?: string; toc?: string; items: ImpactItem[] }) {
+/** The Impact panel: two big numbers, each with a small shape above. `accent` is the case study's (page.tsx). */
+export function Impact({ id = "impact", items, accent }: { id?: string; toc?: string; items: ImpactItem[]; accent?: string }) {
+  const shapes = shapesVisibleOn(`var(--${accent})`, IMPACT_SHAPES);
   return (
     <section id={id} className="cs-impact">
       <div className="impact-panel">
         {items.map((it, i) => {
-          const [shape, color, rotate] = IMPACT_SHAPES[i % IMPACT_SHAPES.length];
           return (
             <div key={i} className="impact-panel__item">
-              <Shape name={it.shape ?? shape} color={it.color ?? color} size={48} rotate={rotate} />
+              <Shape name={it.shape ?? shapes[i % shapes.length]} color={it.color} size={48} rotate={IMPACT_ROTATE[i % IMPACT_ROTATE.length]} />
               <span className="t-display-96">{it.value}</span>
               <span className="impact-panel__label">{it.label}</span>
             </div>

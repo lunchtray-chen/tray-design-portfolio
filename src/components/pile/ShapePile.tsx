@@ -1,4 +1,5 @@
 import pile from "@/data/pile.json";
+import { shapeMarkup, viewBoxOf, type ShapeName } from "../Shape";
 import { CaterpillarArt } from "./caterpillar/CaterpillarArt";
 
 export type PileItem = (typeof pile.items)[number];
@@ -6,9 +7,9 @@ export const pileBox = pile.box;
 export const pileItems: PileItem[] = pile.items;
 
 /**
- * The static hero pile: flat hand-drawn shapes stacked edge to edge, sloping up to a peak right of centre and
- * spilling off the right edge, with the caterpillar lying in a gap facing left. This is also the resting state
- * the physics pile starts from, and what reduced-motion / no-JS visitors see.
+ * The static hero pile: Tray's hand-drawn shapes (reference/assets/shapes) with the caterpillar, laid out by
+ * src/data/pile.json (name, box in stage px from the bottom-left, rotation). The layout is a physically settled pile,
+ * so when the physics starts on load it barely moves. This is also what reduced-motion / no-JS visitors see.
  */
 export function ShapePileItems() {
   return (
@@ -22,11 +23,7 @@ export function ShapePileItems() {
           className="shape-pile__item"
           style={{ left: it.left, bottom: it.bottom, width: it.width, height: it.height, transform: `rotate(${it.rotate}deg)` }}
         >
-          <svg
-            viewBox={it.viewBox}
-            style={{ transform: it.mirror ? "scaleX(-1)" : undefined }}
-            dangerouslySetInnerHTML={{ __html: it.svg }}
-          />
+          <svg viewBox={viewBoxOf(it.name as ShapeName)} dangerouslySetInnerHTML={{ __html: shapeMarkup(it.name as ShapeName) }} />
         </div>
       ))}
     </>
