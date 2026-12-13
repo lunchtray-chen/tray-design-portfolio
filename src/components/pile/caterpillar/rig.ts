@@ -31,6 +31,13 @@ export const RIG = {
   ears: { hz: 3.2, zeta: 0.3, gain: 0.02, max: 35 },
   lift: { offAfter: 0.1, onAfter: 0.12, flyingSpeed: 160, feetEase: 0.11 }, // feetEase: s, time constant
   damping: 0.6,
+  // Eating makes it fatter, for good (no limit, never slims): each whole food eaten ("meal") grows a segment by
+  // `perMeal` of its size (the middle two most). Growth plays on a bouncy spring so it visibly "gulps" bigger.
+  fat: {
+    perMeal: { head: 0, b1: 0.05, b2: 0.13, b3: 0.13, b4: 0.05 } as Record<string, number>,
+    hz: 2.6,
+    zeta: 0.35,
+  },
 };
 
 const w = (hz: number) => 2 * Math.PI * hz;
@@ -52,6 +59,12 @@ type Seg = {
   liftT: number; // 0 on the ground … 1 in the air, eased (drives the feet sliding under the middle)
   liftDrawn: number; // last liftT written to the DOM
   footEls: { el: SVGGElement; sx: number; sy: number }[];
+  r0: number; // ball radius at normal size (stage px)
+  ry: number; // art half-height (ref px)
+  feetY0: number; // feet collider offset at normal size
+  bodies: SVGGElement[]; // body art groups (scaled when fat)
+  feetGroups: SVGGElement[]; // feet groups (dropped to stay under a fatter body)
+  size: number; // current scale (1 = normal), applied to colliders and art
 };
 
 export type Rig = ReturnType<typeof createRig>;
@@ -89,13 +102,17 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
       footEls: [...root.querySelectorAll<SVGGElement>(`.cat-feet[data-follow="${d.key}"] .cat-foot`)].map((el) => ({
         el, sx: Number(el.dataset.shiftX), sy: Number(el.dataset.shiftY),
       })),
+      r0: r, ry: d.ry, feetY0: feetBottom - 7, size: 1,
+      bodies: groups.filter((g) => g.classList.contains("cat-body")),
+      feetGroups: groups.filter((g) => g.classList.contains("cat-feet")),
     };
   });
   const head = segs[0];
   const totalMass = segs.reduce((m, sg) => m + sg.mass, 0);
-  const rest = segs.slice(1).map((sg, i) => Math.hypot(sg.cur.x - segs[i].cur.x, sg.cur.y - segs[i].cur.y));
+  const rest0 = segs.slice(1).map((sg, i) => Math.hypot(sg.cur.x - segs[i].cur.x, sg.cur.y - segs[i].cur.y));
+  const rest = [...rest0];
   segs.slice(1).forEach((sg, i) => {
-    world.createImpulseJoint(R.JointData.rope(rest[i] * RIG.link.ropeSlack, { x: 0, y: 0 }, { x: 0, y: 0 }), segs[i].body, sg.body, false);
+    world.createImpulseJoint(R.JointData.rope(rest0[i] * RIG.link.ropeSlack, { x: 0, y: 0 }, { x: 0, y: 0 }), segs[i].body, sg.body, false);
   });
   // Frozen in the composed pose until touched (see world.ts).
   let frozen = true;
@@ -117,6 +134,35 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
   let relaxFlipped = false;
   let held = false;
   let headBob = 0;
+  const fat = { meals: 0, shown: 0, v: 0 };
+
+  /** Ease the shown fatness towards the meals eaten (bouncy) and resize colliders to match. */
+  function stepFat(dt: number) {
+    const F = RIG.fat;
+    const k = w(F.hz) ** 2, c = 2 * F.zeta * w(F.hz);
+    fat.v += (k * (fat.meals - fat.shown) - c * fat.v) * dt;
+    fat.shown += fat.v * dt;
+    const sizes = segs.map((sg) => Math.max(0.9, 1 + F.perMeal[sg.key] * fat.shown));
+    let changed = false;
+    segs.forEach((sg, i) => {
+      const f = sizes[i];
+      if (Math.abs(f - sg.size) < 0.002) return;
+      changed = true;
+      sg.size = f;
+      const [ball, feet] = sg.colliders;
+      ball.setRadius(sg.r0 * f);
+      ball.setDensity(1 / (f * f)); // same mass, so every tuned force still fits
+      // Feet stay under the bottom of the bigger body (which rises off the floor as the ball grows).
+      feet.setTranslationWrtParent({ x: 0, y: sg.feetY0 + sg.ry * s * (f - 1) });
+    });
+    if (!changed) return;
+    // Fatter segments sit a little further apart (only a little: the rope joints cap each link at its slack).
+    for (let i = 0; i < rest.length; i++) {
+      const extra = (segs[i].r0 * (segs[i].size - 1) + segs[i + 1].r0 * (segs[i + 1].size - 1)) * 0.3;
+      rest[i] = Math.min(rest0[i] * (RIG.link.ropeSlack - 0.04), rest0[i] + extra);
+    }
+    if (!frozen) wakeAll();
+  }
 
   const vel = (sg: Seg) => sg.body.linvel();
 
@@ -168,6 +214,7 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
     updateGrounded(t);
     const kLift = 1 - Math.exp(-dt / RIG.lift.feetEase);
     for (const sg of segs) sg.liftT += ((sg.lifted ? 1 : 0) - sg.liftT) * kLift;
+    stepFat(dt);
     if (frozen) return;
     // After a drop, don't let it fall asleep mid-heap: stay awake (so "relax" keeps working) until it's flat. If
     // it's still heaped a moment after landing, the side it's laying out towards is probably blocked (it hung
@@ -347,7 +394,14 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
       const [rx, ry] = toRef(x, y);
       const bob = sg.key === "head" ? headBob : 0;
       const tr = `translate(${rx.toFixed(2)} ${(ry + bob).toFixed(2)})${mirror()}`;
-      for (const g of sg.groups) g.setAttribute("transform", tr);
+      if (sg.size === 1) {
+        for (const g of sg.groups) g.setAttribute("transform", tr);
+      } else {
+        // Fatter: the body art scales about its centre and the feet drop to stay under its bottom edge.
+        const grow = `${tr} scale(${sg.size.toFixed(4)})`;
+        const drop = `${tr} translate(0 ${(sg.ry * (sg.size - 1)).toFixed(2)})`;
+        for (const g of sg.groups) g.setAttribute("transform", sg.bodies.includes(g) ? grow : sg.feetGroups.includes(g) ? drop : tr);
+      }
       // Feet slide in under the middle of the segment as it leaves the ground (and back out as it lands).
       if (Math.abs(sg.liftT - sg.liftDrawn) > 0.002) {
         sg.liftDrawn = sg.liftT;
@@ -411,6 +465,12 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
       relaxFlipped = false;
       wakeAll();
     },
+    /** Ate `meals` worth of food (a fraction per bite): grow fatter, for good. */
+    feed(meals: number) {
+      fat.meals += meals;
+      this.unfreeze(); // bigger colliders need to push the body up off the floor
+    },
+    get fatness() { return fat.shown; },
     headPos: () => head.body.translation(),
     headVel: () => head.body.linvel(),
     /** The mouth in stage px (side view). */

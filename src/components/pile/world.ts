@@ -297,6 +297,7 @@ export async function attachWorld(
       const f = meal.food;
       const edge = edgeNearMouth(f, rig.mouthPoint());
       f.chomps++;
+      rig.feed(1 / MEAL.chomps); // each bite fattens it a little, so half-eaten food counts too
       if (f.chomps >= MEAL.chomps) {
         swallow(f, edge);
         gulpUntil = time + 0.3; // one last chew
