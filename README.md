@@ -19,7 +19,7 @@ npm run dev                  # http://localhost:3000
 | About, links, email | `content/about.ts`, `content/site.ts` |
 | Résumé | `public/resume.pdf` |
 
-Frontmatter fields: `title, type, year, accent, oneLiner, summary?, role, timeline, team, cover?, coverAlt, order, featured?, protected?, draft?, template, next?`. A typo fails the build with a readable message.
+Frontmatter fields: `title, meta, accent, oneLiner, summary?, role, timeline, team, cover?, coverAlt, order, featured?, protected?, draft?, template, next?`. A typo fails the build with a readable message.
 
 Search for `[` to find every remaining placeholder.
 

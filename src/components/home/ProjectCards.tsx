@@ -3,12 +3,12 @@ import { ImageSlot } from "../ImageSlot";
 import { accentVars } from "@/lib/accent";
 import { publicCover, type Project } from "@/lib/content";
 
-/** `Name / Type Year` — name in Ink, Gray 400 slash, type-and-year in Gray 500 (soft white on accents). */
+/** `Name / Meta` (e.g. "Shipped 2026") — name in Ink, Gray 400 slash, meta in Gray 500 (soft white on accents). */
 export function ProjectTitle({ project, as: Tag = "h3", className }: { project: Project; as?: "h2" | "h3" | "span"; className?: string }) {
   return (
     <Tag className={`project-title ${className ?? ""}`}>
       {project.title} <span aria-hidden="true" className="project-title__sep">/</span>{" "}
-      <span className="project-title__meta">{project.type} {project.year}</span>
+      <span className="project-title__meta">{project.meta}</span>
     </Tag>
   );
 }

@@ -1,4 +1,5 @@
 import "server-only";
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
@@ -60,10 +61,27 @@ async function readProject(file: string): Promise<Project> {
   return { ...parsed.data, slug: file.replace(/\.mdx$/, ""), ...extractStructure(content, file) };
 }
 
+/**
+ * In dev, a fingerprint of the content files (names + last-saved times), passed into the cached loader so it's part
+ * of the cache key: save a file and the next request reads it fresh. Next's dev cache otherwise only resets on code
+ * changes, and doesn't see edits to content/work/*.mdx. Read synchronously (cheap: five stats) so it isn't treated as
+ * request-time data. In production the content is fixed at build, so there's no fingerprint.
+ */
+function devContentStamp(): string {
+  if (process.env.NODE_ENV !== "development") return "";
+  return fsSync.readdirSync(WORK_DIR).filter((f) => f.endsWith(".mdx"))
+    .map((f) => `${f}:${fsSync.statSync(path.join(WORK_DIR, f)).mtimeMs}`).join("|");
+}
+
 /** All projects, sorted by `order`. */
 export async function getProjects(): Promise<Project[]> {
+  return loadProjects(devContentStamp());
+}
+
+async function loadProjects(stamp: string): Promise<Project[]> {
   "use cache";
   cacheLife("max"); // content only changes on deploy
+  void stamp; // only here to key the cache (see devContentStamp)
   const files = (await fs.readdir(WORK_DIR)).filter((f) => f.endsWith(".mdx"));
   const projects = await Promise.all(files.map(readProject));
   return projects.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));

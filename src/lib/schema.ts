@@ -6,9 +6,8 @@ export const accentSchema = z.enum(ACCENTS);
 /** Frontmatter for content/work/*.mdx. Build fails with a readable message if a file doesn't match. */
 export const projectSchema = z.object({
   title: z.string(),
-  /** Shown after the slash: "Name / Type Year" (e.g. "Shipped", "Concept"). */
-  type: z.string(),
-  year: z.union([z.string(), z.number()]).transform(String),
+  /** Shown after the slash on the cards: "Name / Shipped 2026", "Name / Concept 2025". */
+  meta: z.union([z.string(), z.number()]).transform(String),
   accent: accentSchema,
   oneLiner: z.string(),
   /** Hero sentence on the case study. Falls back to oneLiner. */
