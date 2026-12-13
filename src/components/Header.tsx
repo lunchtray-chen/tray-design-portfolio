@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { NavFlight } from "./NavFlight";
 import { Shape, type ShapeName } from "./Shape";
 
 export type Tab = "works" | "artworks" | "about";
@@ -32,12 +33,18 @@ export function Header({ active, onAccent = false, markerColor }: { active: Tab;
           const on = id === active;
           const m = MARKERS[id];
           return (
-            <Link key={id} href={href} aria-current={on ? "page" : undefined} className="site-header__link">
-              {on && <Shape name={m.shape} color={markerColor ?? (onAccent ? "var(--teal)" : m.color)} size={14} />}
-              {label}
+            <Link key={id} href={href} aria-current={on ? "page" : undefined} aria-label={label} className="site-header__link">
+              {on && <Shape name={m.shape} color={markerColor ?? (onAccent ? "var(--teal)" : m.color)} size={14} className="site-header__marker" />}
+              {/* One span per letter, so the marker can knock them about as it flies between tabs (NavFlight). */}
+              <span aria-hidden="true" className="site-header__word">
+                {[...label].map((c, i) => (
+                  <span key={i} className="site-header__char">{c}</span>
+                ))}
+              </span>
             </Link>
           );
         })}
+        <NavFlight active={active} />
       </nav>
     </header>
   );

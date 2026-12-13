@@ -35,6 +35,10 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-header__logo:focus-visible { outline-offset: 6px; }
 .site-header__nav { flex: 1 1 440px; display: flex; justify-content: flex-end; gap: 32px; flex-wrap: wrap; font-size: 16px; color: var(--gray-600); }
 .site-header__link { padding: 12px 0; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+/* Tab-change flight (NavFlight.tsx): letters part to let the flying marker through; it rides above them. */
+.site-header__nav { position: relative; }
+.site-header__char { display: inline-block; }
+.site-header__flyer { position: absolute; left: 0; top: 0; width: 14px; height: 14px; overflow: visible; pointer-events: none; z-index: 1; will-change: transform; }
 .site-header--on-accent .site-header__nav { color: var(--white); }
 .site-header--on-accent .site-header__link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
 
