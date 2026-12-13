@@ -1,4 +1,5 @@
 import pile from "@/data/pile.json";
+import { CaterpillarArt } from "./caterpillar/CaterpillarArt";
 
 export type PileItem = (typeof pile.items)[number];
 export const pileBox = pile.box;
@@ -12,7 +13,9 @@ export const pileItems: PileItem[] = pile.items;
 export function ShapePileItems() {
   return (
     <>
-      {pileItems.map((it) => (
+      {pileItems.map((it) => it.name === "caterpillar" ? (
+        <CaterpillarArt key={it.name} />
+      ) : (
         <div
           key={it.name}
           data-shape={it.name}

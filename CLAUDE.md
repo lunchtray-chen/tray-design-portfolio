@@ -12,7 +12,8 @@
 - `content/artworks.ts`, `content/about.ts`, `content/site.ts` — the rest of the copy.
 - Shapes: `<Shape name color size rotate />` uses the sprite rendered once in the layout (`src/data/shape-paths.json`).
 - Protected case studies: `protected: true` → `npm run content:manifest` (runs automatically on dev/build) writes `src/generated/protected.json`, which `src/proxy.ts` gates. Their private images go in `private/work/<slug>/` and are referenced as `/media/work/<slug>/<file>`.
-- Interaction foundations: `src/components/pile/` (Matter.js hero pile), React `<ViewTransition>` for route transitions (none configured yet).
+- Interaction foundations: `src/components/pile/` (Rapier 2D hero pile: `world.ts` loop/input/eating, `food.ts`, `caterpillar/` rig + brain + gestures + art), React `<ViewTransition>` for route transitions (none configured yet). Tuning numbers live in `RIG` (rig.ts), `EAT` (world.ts), `MEAL` (brain.ts), `GESTURE` (gestures.ts); `?debug=pile` overlays colliders and state.
+- Caterpillar art: Tray's part SVGs in `reference/assets/caterpillar-shapes/` → `npm run caterpillar:build` → `src/data/caterpillar-parts.json`. Positions measured from `reference/hero-reference/caterpillar.png` live in `caterpillar/layout.ts`.
 
 ## Commands
 `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`

@@ -4,14 +4,14 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { pileBox } from "./pile-box";
 
 /**
- * Hero pile container. Server-renders the static pile (children), then — on capable devices — upgrades it to a
- * Matter.js world where every shape can be grabbed, thrown and knocked into the others.
+ * Hero pile container. Server-renders the static pile (children), then upgrades it to a live Rapier world
+ * (world.ts) where every shape can be grabbed and thrown, and the caterpillar can be picked up and fed.
  *
  * - Resting state = the composed layout from pile.json. All bodies start asleep, so nothing moves until touched.
- * - Collision bodies are convex hulls of each shape's sampled outline (good enough for flat shapes; swap for
- *   concave decomposition later if the stacking needs to be tighter).
- * - Physics is skipped for prefers-reduced-motion and coarse pointers (touch) so the page scrolls normally;
- *   revisit once the interaction is specified.
+ * - Works with mouse and touch: only the shapes themselves block scrolling (touch-action: none), so swiping the
+ *   empty hero still scrolls the page.
+ * - prefers-reduced-motion keeps the static pile.
+ * - `?debug=pile` draws colliders, eating zones and live state over the pile.
  */
 export function HeroPile({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -19,15 +19,18 @@ export function HeroPile({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (reduce || !fine) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const debug = new URLSearchParams(window.location.search).get("debug") === "pile";
 
     let dispose: (() => void) | undefined;
     let cancelled = false;
-    import("./physics").then(({ attachPhysics }) => {
-      if (!cancelled) dispose = attachPhysics(stage, pileBox.height);
-    });
+    import("./world")
+      .then(({ attachWorld }) => attachWorld(stage, pileBox.height, { debug, isCancelled: () => cancelled }))
+      .then((d) => {
+        if (cancelled) d();
+        else dispose = d;
+      })
+      .catch((err) => console.error("[hero pile]", err)); // the static pile stays as-is
     return () => {
       cancelled = true;
       dispose?.();

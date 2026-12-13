@@ -14,8 +14,37 @@
 .shape-pile__stage { position: absolute; left: 0; right: -220px; bottom: 0; height: 640px; transform: scale(.88); transform-origin: 75% 100%; }
 .shape-pile__item { position: absolute; }
 .shape-pile__item > svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.shape-pile__stage.is-physical .shape-pile__item { cursor: grab; touch-action: none; user-select: none; will-change: translate, rotate; }
-.shape-pile__stage.is-physical .shape-pile__item.is-dragging { cursor: grabbing; z-index: 1; }
+/* Live pile: only painted shape pixels are grabbable (not the boxes around them). */
+.shape-pile__stage.is-physical .shape-pile__item { pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; will-change: translate, rotate; }
+.shape-pile__stage.is-physical .shape-pile__item svg { pointer-events: none; }
+.shape-pile__stage.is-physical .shape-pile__item :is(path, circle, ellipse, rect, polygon) { pointer-events: visiblePainted; cursor: grab; }
+.shape-pile__stage.is-physical .shape-pile__item.is-dragging { z-index: 1; }
+.shape-pile__stage.is-physical .shape-pile__item.is-dragging * { cursor: grabbing; }
+.shape-pile__item.cat.is-dragging { z-index: 2; }
+/* The caterpillar's box covers its whole reachable area and never moves itself (its parts do), so don't promote it
+   to a layer: a composited SVG this size would be costly, and layers are what clip SVG overflow in some browsers. */
+.shape-pile__stage.is-physical .shape-pile__item.cat { will-change: auto; }
+/* Food in hand, and food being eaten, sits in front of the caterpillar. */
+.shape-pile__stage.is-physical .shape-pile__item:not(.cat):is(.is-dragging, .is-eating) { z-index: 3; }
+.shape-pile__item.is-swallowed { scale: 0; transition: scale .2s ease-in; }
+.shape-pile__item:not(.is-swallowed) { transition: scale .4s var(--ease-pop); }
+.shape-pile__debug { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; }
+
+/* Caterpillar: one SVG of part layers; the root's data-* attributes pick which face/mouth/eyes/ears show. */
+.cat .cat-face, .cat .cat-mouth, .cat .cat-eyes--x, .cat .cat-ears { display: none; }
+.cat[data-face="side"] [data-face-view="side"],
+.cat[data-face="front"] [data-face-view="front"],
+.cat[data-face="wide"] [data-face-view="wide"] { display: inline; }
+.cat[data-mouth="closed"] [data-mouth-shape="closed"],
+.cat[data-mouth="prepare"] [data-mouth-shape="prepare"],
+.cat[data-mouth="open"] [data-mouth-shape="open"],
+.cat[data-mouth="chew"] [data-mouth-shape="chew"],
+.cat[data-mouth="happy"] [data-mouth-shape="happy"],
+.cat[data-mouth="heldClosed"] [data-mouth-shape="heldClosed"] { display: inline; }
+.cat[data-eyes="x"] .cat-eyes--x { display: inline; }
+.cat[data-eyes="x"] .cat-eyes--dot { display: none; }
+.cat[data-held] .cat-ears { display: inline; }
+.cat[data-held] .cat-antennae { display: none; }
 
 .home-work { padding-bottom: var(--section); }
 .home-work__grid { display: flex; flex-wrap: wrap; gap: 48px 24px; }
