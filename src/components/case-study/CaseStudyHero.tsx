@@ -32,7 +32,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
       </div>
       <div className="container">
         <div className="cs-hero__intro">
-          <Link href="/" className="cs-hero__back">← All work</Link>
+          <Link href="/#work" className="cs-hero__back">← All work</Link>
           <h1 className="t-display-96">{project.title}</h1>
           <p className="t-lead">{project.summary ?? project.oneLiner}</p>
           <dl className="cs-hero__meta">

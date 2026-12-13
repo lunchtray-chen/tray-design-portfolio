@@ -46,7 +46,7 @@
 .cat[data-held] .cat-ears { display: inline; }
 .cat[data-held] .cat-antennae { display: none; }
 
-.home-work { padding-bottom: var(--section); }
+.home-work { padding-bottom: var(--section); scroll-margin-top: 24px; } /* "Works" links land here: title just below the top */
 .home-work__grid { display: flex; flex-wrap: wrap; gap: 48px 24px; }
 
 /* Featured project block */

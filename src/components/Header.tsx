@@ -13,7 +13,7 @@ const MARKERS: Record<Tab, { shape: ShapeName; color: string }> = {
 };
 
 const LINKS: [Tab, string, string][] = [
-  ["works", "Works", "/"],
+  ["works", "Works", "/#work"], // lands on the "Selected work" section (the logo goes to the top)
   ["artworks", "Artworks", "/artworks"],
   ["about", "About", "/about"],
 ];

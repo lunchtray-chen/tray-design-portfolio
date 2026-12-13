@@ -26,7 +26,9 @@ export const viewport: Viewport = { themeColor: "#FAF7F2" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    // data-scroll-behavior: Next turns the CSS smooth scrolling off while it changes page, so the jump to the
+    // top of a new page is instant instead of a visible scroll.
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <ShapeSprite />

@@ -10,6 +10,13 @@ import { CaseStudyNav } from "@/components/case-study/CaseStudyNav";
 import { NextProjectCard } from "@/components/case-study/NextProjectCard";
 import { ImageSlot } from "@/components/ImageSlot";
 
+/**
+ * Every part of a case study depends on which one it is (accent, hero, body), so there's no shared shell worth
+ * showing first: let navigations wait for the (prerendered) page instead of flashing a skeleton. Entering one
+ * from a card plays the bloom wipe (BloomLink), which stays up until the page is ready, covering the wait.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
@@ -38,22 +45,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <div id="top" className="case-study" style={accentVars(project.accent)}>
       <CaseStudyHero project={project} />
-      <div className="container">
-        <div className="cs-cover">
-          <ImageSlot src={project.cover} alt={project.coverAlt} label="Hero mockup" priority sizes="(max-width: 1280px) 100vw, 1184px" />
-        </div>
-      </div>
-      <main id="main" className="container">
-        <CaseStudyProvider parts={project.parts} toc={project.toc}>
-          <div className="cs-body">
-            <CaseStudyNav title={project.title} />
-            <article className="cs-article">
-              <Body />
-            </article>
+      {/* Everything under the hero, as one sheet: entering from a card it slides up into place (BloomLink). */}
+      <div className="cs-sheet">
+        <div className="container">
+          <div className="cs-cover">
+            <ImageSlot src={project.cover} alt={project.coverAlt} label="Hero mockup" priority sizes="(max-width: 1280px) 100vw, 1184px" />
           </div>
-        </CaseStudyProvider>
-      </main>
-      {next && <NextProjectCard current={project} next={next} />}
+        </div>
+        <main id="main" className="container">
+          <CaseStudyProvider parts={project.parts} toc={project.toc}>
+            <div className="cs-body">
+              <CaseStudyNav title={project.title} />
+              <article className="cs-article">
+                <Body />
+              </article>
+            </div>
+          </CaseStudyProvider>
+        </main>
+        {next && <NextProjectCard current={project} next={next} />}
+      </div>
       <a href="#top" aria-label="Back to top" className="back-to-top">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 19V5" /><path d="M5 12l7-7 7 7" />

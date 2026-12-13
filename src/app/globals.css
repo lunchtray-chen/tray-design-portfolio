@@ -82,11 +82,17 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .featured-block .lock-badge { color: var(--on-accent-soft); }
 
 /* ---------- Footer: the caterpillar's head ---------- */
-.site-footer { position: relative; overflow: hidden; padding-top: 48px; height: 580px; background: var(--paper); }
+/* Height follows the dome (which scales with the window, and the links + pill sit 42% of the way down it), plus
+   room below the pill for "Made with…", so the gap between them stays the same at every width. */
+.site-footer {
+  position: relative; overflow: hidden; padding-top: 48px; background: var(--paper);
+  --dome-h: max(440px, 50.78vw); /* .site-footer__dome: 1280 / 650 of the width, at least 440px */
+  height: max(580px, calc(var(--dome-h) * .42 + 380px));
+}
 /* Desktop: the slogan is drawn along the dome, so the heading is for screen readers only. */
 .site-footer__slogan { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .site-footer__dome { position: relative; width: 100%; aspect-ratio: 1280 / 650; min-height: 440px; }
-.site-footer__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.site-footer__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; } /* the dome runs on to the footer's bottom edge */
 .site-footer__art--narrow { display: none; }
 .site-footer__cta {
   position: absolute; left: 50%; top: 42%; transform: translateX(-50%); width: min(960px, 94%);
@@ -105,19 +111,23 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .email-pill:hover { color: var(--paper); transform: scale(1.03); }
 .site-footer__made {
   position: absolute; left: 0; right: 0; bottom: 20px;
-  padding: 0 max(var(--gutter), calc((100% - var(--page-max)) / 2 + 48px));
+  padding: 0 24px; text-align: center;
   font: 400 12px var(--font-mono); letter-spacing: .06em; color: var(--ink);
 }
 
 @media (max-width: 639px) {
   .site-footer { height: auto; padding-top: 24px; }
   .site-footer__slogan { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 0 24px 16px; text-align: center; }
-  .site-footer__dome { aspect-ratio: auto; height: 460px; min-height: 0; overflow: hidden; }
+  .site-footer__dome { aspect-ratio: auto; height: 520px; min-height: 0; overflow: hidden; }
   .site-footer__art--wide { display: none; }
   .site-footer__art--narrow { display: block; }
   .site-footer__cta { top: 40%; width: 92%; gap: 24px; }
   .site-footer__links { font-size: 16px; }
   .site-footer__slash { padding: 0 8px; }
   .email-pill { height: 60px; padding: 0 24px; font-size: 20px; }
-  .site-footer__made { bottom: 16px; text-align: center; padding: 0 24px; }
+  .site-footer__made { bottom: 16px; }
 }
+
+/* Case-study entry wipe (BloomLink.tsx): a blob in the study's accent covers the screen while the page changes. */
+.bloom-wipe { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: auto; }
+.bloom-wipe svg { position: absolute; overflow: visible; transform: scale(0); will-change: transform; }

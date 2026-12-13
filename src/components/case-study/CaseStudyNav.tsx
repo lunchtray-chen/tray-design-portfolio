@@ -16,7 +16,7 @@ export function CaseStudyNav({ title }: { title: string }) {
   return (
     <aside className="case-nav">
       <nav aria-label="Breadcrumb" className="case-nav__crumb">
-        <Link href="/">← Works</Link>
+        <Link href="/#work">← Works</Link>
         <span aria-hidden="true">/</span>
         <span className="case-nav__crumb-current">{title}</span>
       </nav>

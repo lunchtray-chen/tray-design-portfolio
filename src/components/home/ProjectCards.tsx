@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BloomLink } from "../BloomLink";
 import { ImageSlot } from "../ImageSlot";
 import { accentVars } from "@/lib/accent";
 import { publicCover, type Project } from "@/lib/content";
@@ -27,7 +27,7 @@ function Lock() {
 /** Homepage featured project: accent block, text left (44px title, one-liner, "Read case study →"), 16:9 shot right. */
 export function FeaturedProject({ project }: { project: Project }) {
   return (
-    <Link href={`/work/${project.slug}`} className="featured-block" style={accentVars(project.accent)}>
+    <BloomLink href={`/work/${project.slug}`} accent={project.accent} className="featured-block" style={accentVars(project.accent)}>
       <div className="featured-block__text">
         <ProjectTitle project={project} className="t-display-44 project-title--on-accent" />
         <p className="featured-block__line">{project.oneLiner}</p>
@@ -37,19 +37,19 @@ export function FeaturedProject({ project }: { project: Project }) {
       <div className="featured-block__media">
         <ImageSlot src={publicCover(project)} alt={project.coverAlt} tone="tint" label="Product screenshot" sizes="(max-width: 900px) 100vw, 760px" />
       </div>
-    </Link>
+    </BloomLink>
   );
 }
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link href={`/work/${project.slug}`} className="project-card">
+    <BloomLink href={`/work/${project.slug}`} accent={project.accent} className="project-card">
       <ImageSlot src={publicCover(project)} alt={project.coverAlt} label="Product screenshot" sizes="(max-width: 1000px) 100vw, 580px" />
       <div className="project-card__text">
         <ProjectTitle project={project} className="t-display-32" />
         <p className="project-card__line">{project.oneLiner}</p>
         {project.protected && <Lock />}
       </div>
-    </Link>
+    </BloomLink>
   );
 }

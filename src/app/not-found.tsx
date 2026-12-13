@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="t-label">404</p>
         <h1 className="t-display-96">Wrong leaf.</h1>
         <p className="t-lead not-found__lead">This page has crawled off somewhere. Let’s get you back to the good stuff.</p>
-        <Link href="/" className="text-link">← Back to works</Link>
+        <Link href="/#work" className="text-link">← Back to works</Link>
       </main>
     </>
   );
