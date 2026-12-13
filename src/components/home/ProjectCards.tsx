@@ -46,7 +46,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <BloomLink href={`/work/${project.slug}`} accent={project.accent} className="project-card">
       <ImageSlot src={publicCover(project)} alt={project.coverAlt} label="Product screenshot" sizes="(max-width: 1000px) 100vw, 580px" />
       <div className="project-card__text">
-        <ProjectTitle project={project} className="t-display-32" />
+        <ProjectTitle project={project} className="t-display-28" />
         <p className="project-card__line">{project.oneLiner}</p>
         {project.protected && <Lock />}
       </div>

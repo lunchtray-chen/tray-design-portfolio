@@ -10,7 +10,7 @@ import { ImageSlot } from "../ImageSlot";
 export function Section({ id, title, children }: { id: string; title?: string; toc?: string; children?: ReactNode }) {
   return (
     <section id={id} className="cs-section">
-      {title && <h2 className="t-display-32">{title}</h2>}
+      {title && <h2 className="t-display-28">{title}</h2>}
       {children}
     </section>
   );

@@ -70,7 +70,7 @@ Three families only (Google Fonts): **Funnel Display** (headings), **Funnel Sans
 |---|---|---|---|---|---|
 | display-96 | Display | 96 / 1 | 500 | −0.04em | Page titles: "Tray Chen!", Artworks, "Hi, I'm Tray.", case titles, Impact numbers |
 | display-44 | Display | 44 / 1.05 | 500 | −0.03em | Section headings (Selected work, Experience, Find me on), featured/next-project titles |
-| display-32 | Display | 32 / 1.15 | 500 | −0.025em | Project-card titles, case-study section headings |
+| display-28 | Display | 28 / 1.15 | 500 | −0.025em | Project-card titles, case-study section headings, featured artwork titles |
 | display-22 | Display | 22 / 1.3 | 500 | −0.02em | Small headings: card backs, callout question, "I am:", part switcher |
 | lead | Sans | 22 / 1.5 | 400 | — | Intro sentence under a page title |
 | body | Sans | 18 / 1.65 | 400 | — | Paragraphs (Gray 600) |
@@ -82,7 +82,7 @@ Three families only (Google Fonts): **Funnel Display** (headings), **Funnel Sans
 
 **Project title format:** `Name / Type Year` — name in Ink 500, then a Gray 400 "/" and the
 type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards use `Title … YEAR`
-(title left 16/500, year right in mono 12; featured cards: 32 / 18).
+(title left 16/500, year right in mono 12; featured cards: 28 / 18).
 
 ---
 
@@ -113,7 +113,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
   segments, 60px tall, 22px Funnel Display; selected = Tangerine fill, white text.
 - **Featured project block** — Tangerine, 28 radius, text left (title 44, one-liner, "Read case study →"),
   16:9 screenshot right on the tangerine tint.
-- **Project card** — 16:9 image (18 radius), title row `Name / Type Year` (32) + mono number right, one-liner (16, Gray 600).
+- **Project card** — 16:9 image (18 radius), title row `Name / Type Year` (28) + mono number right, one-liner (16, Gray 600).
 - **Artworks strip** (homepage) — black tile with six hand-drawn shapes on coloured squares, "Artworks" 44px, "See it all →".
 - **Callout** — accent block, 28 radius, small shape + 22px question.
 - **Impact panel** — accent block, two big numbers (96) each with a small shape above; inside the article column.
@@ -181,7 +181,7 @@ Suggested breakpoint: **< 640px = mobile**. Case-study side column becomes hidde
 |---|---|---|
 | 96 Display | **44** | Page titles, Impact numbers |
 | 44 Display | **32** | Section headings, footer slogan |
-| 32 Display | **24** | Project-card / case-section titles |
+| 28 Display | **22** | Project-card / case-section titles |
 | 22 Display | **20** | Card backs, callout, "I am:" |
 | 22 Sans (lead) | **18** | Intro sentences |
 | 18 Sans (body) | **16** | Paragraphs |

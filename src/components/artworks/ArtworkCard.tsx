@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Shape } from "../Shape";
 import { ImageSlot } from "../ImageSlot";
-import type { Artwork } from "@content/artworks";
+import { MEDIUM_FILTERS, type Artwork } from "@content/artworks";
 
 const BLOOM_CYCLE = ["tangerine", "teal", "golden", "sky", "avocado", "coral"] as const;
 const ON: Record<(typeof BLOOM_CYCLE)[number], string> = {
@@ -21,8 +21,7 @@ export function ArtworkCard({ art, index }: { art: Artwork; index: number }) {
   return (
     <button type="button" className="artwork-card" aria-pressed={open} onClick={() => setOpen((o) => !o)}>
       <div className="artwork-card__media">
-        <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} label={art.label}
-          tone="tint" style={tintVars(art.tint)} sizes="(max-width: 640px) 50vw, 400px" />
+        <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} label={mediumLabel(art)} sizes="(max-width: 640px) 50vw, 400px" />
         <svg viewBox="0 0 200 200" aria-hidden="true" className="artwork-card__blob" data-open={open}>
           <use href="#shape-bloom" fill={`var(--${bloom})`} />
         </svg>
@@ -30,7 +29,7 @@ export function ArtworkCard({ art, index }: { art: Artwork; index: number }) {
           <span className="t-display-22">{art.title}</span>
           <p className="t-fine">{art.description}</p>
           <div className="artwork-card__stack">
-            {art.backImages.map((b, i) => <BackImg key={i} img={b} />)}
+            {art.process.map((b, i) => <BackImg key={i} img={b} />)}
           </div>
         </div>
       </div>
@@ -45,17 +44,17 @@ export function ArtworkCard({ art, index }: { art: Artwork; index: number }) {
 /** Featured piece: accent card with the title inside; blooms Ink, with neon shapes bottom-right on the back. */
 export function ArtworkFeature({ art }: { art: Artwork }) {
   const [open, setOpen] = useState(false);
-  const accent = art.accent ?? "tangerine";
+  const { accent = "tangerine", details, line } = art.featured ?? {};
   return (
     <button type="button" className="artwork-feature" aria-pressed={open} onClick={() => setOpen((o) => !o)}
-      style={{ background: `var(--${accent})`, color: ON[accent as keyof typeof ON] ?? "var(--white)" }}>
-      <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} label={art.label} tone="on-accent" sizes="(max-width: 900px) 100vw, 760px" />
+      style={{ background: `var(--${accent})`, color: ON[accent] }}>
+      <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} label={mediumLabel(art)} tone="on-accent" sizes="(max-width: 900px) 100vw, 760px" />
       <div className="artwork-feature__caption">
         <div className="artwork-feature__titles">
-          <span className="t-display-32">
-            {art.title}{art.details && <> <span aria-hidden="true" className="artwork-feature__sep">/</span> <span className="artwork-feature__details">{art.details}</span></>}
+          <span className="t-display-28">
+            {art.title}{details && <> <span aria-hidden="true" className="artwork-feature__sep">/</span> <span className="artwork-feature__details">{details}</span></>}
           </span>
-          {art.line && <span className="artwork-feature__line">{art.line}</span>}
+          {line && <span className="artwork-feature__line">{line}</span>}
         </div>
         <span className="artwork-feature__year">{art.year}</span>
       </div>
@@ -68,7 +67,7 @@ export function ArtworkFeature({ art }: { art: Artwork }) {
           <p className="t-fine">{art.description}</p>
         </div>
         <div className="artwork-feature__stack">
-          {art.backImages.map((b, i) => <BackImg key={i} img={b} dark />)}
+          {art.process.map((b, i) => <BackImg key={i} img={b} dark />)}
         </div>
         <div aria-hidden="true" className="artwork-feature__neon">
           <Shape name="star" size={130} rotate={-14} style={{ position: "absolute", right: -30, bottom: -34 }} />
@@ -81,15 +80,14 @@ export function ArtworkFeature({ art }: { art: Artwork }) {
   );
 }
 
-function BackImg({ img, dark }: { img: Artwork["backImages"][number]; dark?: boolean }) {
+function BackImg({ img, dark }: { img: Artwork["process"][number]; dark?: boolean }) {
   return (
     <div className="artwork-back-img">
-      <ImageSlot src={img.src} alt={img.alt} label={img.label} aspect="auto" tone={dark ? "dark" : "on-accent"}
+      <ImageSlot src={img.src} alt={img.alt} label="Process" aspect="auto" tone={dark ? "dark" : "on-accent"}
         radius="var(--r-tile)" style={{ height: "100%" }} sizes="400px" />
     </div>
   );
 }
 
-function tintVars(t?: Artwork["tint"]) {
-  return t ? { ["--accent-tint" as string]: `var(--${t}-tint)`, ["--accent-deep" as string]: `var(--${t}-deep)` } : undefined;
-}
+/** Placeholder text for an empty slot. */
+const mediumLabel = (art: Artwork) => MEDIUM_FILTERS.find((m) => m.id === art.medium)?.label;

@@ -6,7 +6,7 @@ import { Part, PartSwitcher } from "@/components/case-study/CaseStudyNav";
 const components: MDXComponents = {
   // Markdown → design-system type
   p: (props) => <p className="t-body" {...props} />,
-  h2: (props) => <h2 className="t-display-32" {...props} />,
+  h2: (props) => <h2 className="t-display-28" {...props} />,
   h3: (props) => <h3 className="t-display-22" {...props} />,
   ul: (props) => <ul className="cs-list" {...props} />,
   ol: (props) => <ol className="cs-list" {...props} />,

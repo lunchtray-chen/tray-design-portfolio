@@ -74,7 +74,7 @@ export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
 function Column({ cells }: { cells: Cell[] }) {
   return (
     <div className="aw-col">
-      {cells.map((c) => <ArtworkCard key={c.art.slug} art={c.art} index={c.index} />)}
+      {cells.map((c) => <ArtworkCard key={c.index} art={c.art} index={c.index} />)}
     </div>
   );
 }
