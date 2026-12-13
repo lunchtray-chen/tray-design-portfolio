@@ -13,7 +13,7 @@ const MARKERS: Record<Tab, { shape: ShapeName; color: string }> = {
 };
 
 const LINKS: [Tab, string, string][] = [
-  ["works", "Works", "/#work"], // lands on the "Selected work" section (the logo goes to the top)
+  ["works", "Works", "/"], // the homepage hero ("← All work"-style back links go to /#work instead)
   ["artworks", "Artworks", "/artworks"],
   ["about", "About", "/about"],
 ];
