@@ -23,23 +23,6 @@ export default function AboutPage() {
           {about.paragraphs.map((p, i) => <p key={i} className="t-body">{p}</p>)}
         </AboutIntro>
 
-        <section aria-labelledby="find-me" className="find-me-wrap">
-          <div className="find-me">
-            <h2 id="find-me" className="t-display-44">Find me on:</h2>
-            <nav aria-label="Elsewhere" className="find-me__links">
-              {site.links.map((l) => (
-                <a key={l.id} href={l.href} className="find-me__pill"
-                  {...(isExternal(l.href) || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  {l.label} ↗
-                </a>
-              ))}
-            </nav>
-            <div className="find-me__art">
-              <ImageSlot src={about.findMeImage} alt="" aspect="1" tone="on-accent" label="Illustration" sizes="220px" />
-            </div>
-          </div>
-        </section>
-
         <section aria-labelledby="experience" className="experience">
           <div className="experience__head"><h2 id="experience" className="t-display-44">Experience</h2></div>
           <div className="experience__table">
@@ -54,6 +37,23 @@ export default function AboutPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="find-me" className="find-me-wrap">
+          <div className="find-me">
+            <h2 id="find-me" className="t-display-44">Find me on:</h2>
+            <nav aria-label="Elsewhere" className="find-me__links">
+              {site.links.map((l) => (
+                <a key={l.id} href={l.href} className="find-me__pill"
+                  {...(isExternal(l.href) || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  {l.label} ↗
+                </a>
+              ))}
+            </nav>
+            <div className="find-me__art">
+              <ImageSlot src={about.findMeImage} alt="" aspect="1" tone="on-accent" label="Illustration" sizes="220px" />
+            </div>
           </div>
         </section>
       </main>

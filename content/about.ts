@@ -19,9 +19,9 @@ export const about = {
   /** Illustration in the bottom-right of the "Find me on" block. */
   findMeImage: undefined as string | undefined,
   experience: [
-    { year: "2026", org: "[Company]", role: "[Role]" },
-    { year: "2025", org: "[Company]", role: "[Role]" },
-    { year: "2024", org: "[Company]", role: "[Role / internship]" },
+    { year: "2026", org: "Stanford Arbor Live", role: "Graphic Designer" },
+    { year: "2026", org: "Artifex Tinkers", role: "Product Design Intern" },
+    { year: "2025", org: "Quantum AI Institute", role: "Product Design Intern" },
     { year: "2024", org: "[School]", role: "[Degree]" },
   ],
 };

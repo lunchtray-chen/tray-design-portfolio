@@ -18,7 +18,7 @@ canvas) plus `src/tokens/tokens.css`. If this file and a screen disagree, the sc
 | `/work/:slug` | `case-study-tangerine-tabs.dc.html` | The one **special** case study: 3 parts (UI/UX · Physical Design · Illustration), Tangerine accent |
 | `/work/:slug` | `case-study-avocado.dc.html` | The **standard** case-study template, shown with Avocado as its accent |
 | `/artworks` | `artworks.dc.html` | Masonry of illustration / graphic / 3D pieces, 2 featured, bloom-to-reveal cards |
-| `/about` | `about.dc.html` | Portrait + "I am:" picker, Find me on, Experience |
+| `/about` | `about.dc.html` | Portrait + "I am:" picker, Experience, Find me on |
 
 Every page also has a phone version in `reference-screens/mobile/<name>.mobile.dc.html` (section 9).
 
