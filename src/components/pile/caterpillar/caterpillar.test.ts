@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decideFace, MEAL, stepMeal, type BrainInput, type Meal } from "./brain";
+import { chompsFor, decideFace, MEAL, stepMeal, type BrainInput, type Meal } from "./brain";
 import { Gestures } from "./gestures";
 
 const base: BrainInput = { held: false, moving: false, shaken: false, foodNear: false, meal: null, blink: false };
@@ -83,5 +83,17 @@ describe("Gestures", () => {
     const g = new Gestures();
     trace(g, 0, 2, (t) => [60 * Math.sin(2 * Math.PI * 1 * t), 0]); // peak ≈ 377px/s
     expect(g.shaken(2)).toBe(false);
+  });
+});
+
+describe("chompsFor", () => {
+  it("gives each shape its bite count", () => {
+    expect(chompsFor("blueberry-1")).toBe(1);
+    expect(chompsFor("blueberry-3")).toBe(1);
+    expect(chompsFor("carrot")).toBe(2);
+    expect(chompsFor("peas")).toBe(2);
+    expect(chompsFor("tomato")).toBe(4);
+    expect(chompsFor("orange")).toBe(MEAL.chomps);
+    expect(chompsFor("star")).toBe(3);
   });
 });

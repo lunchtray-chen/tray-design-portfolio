@@ -1,5 +1,5 @@
 import RAPIER from "@dimforge/rapier2d-compat";
-import { BLINK, decideFace, MEAL, stepMeal, type Meal } from "./caterpillar/brain";
+import { BLINK, chompsFor, decideFace, MEAL, stepMeal, type Meal } from "./caterpillar/brain";
 import { Gestures } from "./caterpillar/gestures";
 import { createRig, RIG } from "./caterpillar/rig";
 import { bite, createFood, restore, toLocal, toWorld, type Food, type Vec } from "./food";
@@ -330,13 +330,14 @@ export async function attachWorld(
     if (meal && rig && stepMeal(meal, time)) {
       const f = meal.food;
       const edge = edgeNearMouth(f, rig.mouthPoint());
+      const total = chompsFor(f.name);
       f.chomps++;
-      rig.feed(1 / MEAL.chomps); // each bite fattens it a little, so half-eaten food counts too
-      if (f.chomps >= MEAL.chomps) {
+      rig.feed(1 / total); // each bite fattens it a little, so half-eaten food counts too
+      if (f.chomps >= total) {
         swallow(f, edge);
         gulpUntil = time + 0.3; // one last chew
       } else {
-        bite(R, world, f, edge, (f.chomps - 1) / (MEAL.chomps - 1));
+        bite(R, world, f, edge, (f.chomps - 1) / (total - 1));
       }
     }
 

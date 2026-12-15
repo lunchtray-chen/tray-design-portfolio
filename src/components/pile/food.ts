@@ -47,7 +47,7 @@ export type Food = {
   home: { x: number; y: number; angle: number }; // resting pose from the composed pile
   baseAngle: number; // the CSS rotation already on the element
   eaten: boolean;
-  chomps: number; // bites taken so far (it's swallowed on MEAL.chomps)
+  chomps: number; // bites taken so far (it's swallowed on chompsFor(name))
   regrowAt: number | null;
   prev: { x: number; y: number; a: number };
   cur: { x: number; y: number; a: number };

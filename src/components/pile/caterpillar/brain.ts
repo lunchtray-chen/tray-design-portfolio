@@ -33,7 +33,20 @@ export function decideFace(i: BrainInput): Face {
  * per chomp. A food item takes `chomps` chomps in total (the last swallows it), counted across visits, so food
  * pulled away early stays half-eaten and picks up where it left off next time.
  */
-export const MEAL = { open: 0.34, chew: 0.28, chomps: 3, regrow: 9 };
+export const MEAL = {
+  open: 0.34,
+  chew: 0.28,
+  chomps: 3, // default bites to swallow a food
+  /** Per-shape bite counts (shape name prefix → bites); anything not listed takes `chomps`. */
+  chompsBy: { blueberry: 1, carrot: 2, peas: 2, tomato: 4 } as Record<string, number>,
+  regrow: 9,
+};
+
+/** How many bites a food takes to finish, by shape name ("blueberry-2" matches "blueberry"). */
+export function chompsFor(name: string): number {
+  const key = Object.keys(MEAL.chompsBy).find((k) => name === k || name.startsWith(`${k}-`));
+  return key ? MEAL.chompsBy[key] : MEAL.chomps;
+}
 
 export type Meal = { t0: number; chomps: number; phase: MealPhase };
 
