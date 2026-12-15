@@ -43,3 +43,6 @@ next-env.d.ts
 
 # reference exports
 .DS_Store
+
+# source slide decks (kept local)
+/reference/case-study-reference/
