@@ -40,7 +40,8 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-header__char { display: inline-block; }
 .site-header__flyer { position: absolute; left: 0; top: 0; width: 14px; height: 14px; overflow: visible; pointer-events: none; z-index: 1; will-change: transform; }
 .site-header--on-accent .site-header__nav { color: var(--white); }
-.site-header--on-accent .site-header__link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.site-header__link:hover { color: var(--ink); }
+.site-header--on-accent .site-header__link:hover { color: var(--white); }
 
 @media (max-width: 639px) {
   .site-header__logo { flex: 0 0 auto; }
@@ -75,6 +76,18 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 
 .text-link { font: 500 16px var(--font-sans); display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---------- Links: one hover language ----------
+   Text links underline on hover/focus (not the navbar, which just changes colour) (offset 4px; display-size titles use 2px / 6px). Arrow links (<Arrowed>)
+   underline just the words and nudge the arrow its way — the same whether the link is the text itself or a whole
+   card. Pills (email, find-me, unlock) grow with the pop easing instead. */
+.arrowed__arrow { display: inline-block; transition: transform .25s var(--ease-pop); }
+:is(a, button):is(:hover, :focus-visible) .arrowed__text,
+.text-link:is(:hover, :focus-visible), .site-footer__links a:is(:hover, :focus-visible) {
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+:is(a, button):is(:hover, :focus-visible) .arrowed__arrow { transform: translateX(4px); }
+:is(a, button):is(:hover, :focus-visible) .arrowed--back .arrowed__arrow { transform: translateX(-4px); }
+
 .lock-badge {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
   font: 400 12px/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500);
@@ -101,7 +114,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-footer__links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; font: 600 18px var(--font-sans); color: var(--white); }
 .site-footer__link-wrap { display: contents; }
 .site-footer__links a { padding: 12px 4px; color: var(--white); }
-.site-footer__links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.site-footer__links a:hover { color: var(--white); }
 .site-footer__slash { color: var(--coral); padding: 0 16px; }
 .email-pill {
   height: 84px; padding: 0 48px; border-radius: var(--r-pill); background: var(--cocoa); color: var(--paper);

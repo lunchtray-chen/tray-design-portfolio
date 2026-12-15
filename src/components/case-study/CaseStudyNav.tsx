@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Shape } from "../Shape";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useCaseStudy } from "./CaseStudyContext";
+import { Arrowed } from "../Arrowed";
 
 /**
  * Sticky left column (≥900px; hidden below): breadcrumb, PARTS list (tabbed case studies), and "On this page"
@@ -16,7 +17,7 @@ export function CaseStudyNav({ title }: { title: string }) {
   return (
     <aside className="case-nav">
       <nav aria-label="Breadcrumb" className="case-nav__crumb">
-        <Link href="/#work">← Works</Link>
+        <Link href="/#work"><Arrowed back>Works</Arrowed></Link>
         <span aria-hidden="true">/</span>
         <span className="case-nav__crumb-current">{title}</span>
       </nav>

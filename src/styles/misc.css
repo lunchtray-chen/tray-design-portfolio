@@ -12,8 +12,9 @@
 .unlock__input[aria-invalid="true"] { border-color: var(--tangerine); }
 .unlock__submit {
   height: 56px; padding: 0 32px; border-radius: var(--r-pill); border: 0; background: var(--ink); color: var(--paper);
-  font: 600 18px var(--font-sans); cursor: pointer;
+  font: 600 18px var(--font-sans); cursor: pointer; transition: transform .2s var(--ease-pop);
 }
+.unlock__submit:hover:not(:disabled) { transform: scale(1.03); }
 .unlock__submit:disabled { opacity: .6; cursor: progress; }
 .unlock__error { font-size: 16px; color: var(--tangerine-deep); }
 

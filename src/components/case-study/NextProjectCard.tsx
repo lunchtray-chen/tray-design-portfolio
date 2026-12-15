@@ -2,6 +2,7 @@ import { BloomLink } from "../BloomLink";
 import { ImageSlot } from "../ImageSlot";
 import { accentVars, nextCardAccent } from "@/lib/accent";
 import { publicCover, type Project } from "@/lib/content";
+import { Arrowed } from "../Arrowed";
 
 /** Full-width card under the article, in a different accent so it reads as a different project. */
 export function NextProjectCard({ current, next }: { current: Project; next: Project }) {
@@ -14,7 +15,7 @@ export function NextProjectCard({ current, next }: { current: Project; next: Pro
           <div className="next-card__text">
             <span className="t-label">Next project</span>
             <span className="t-display-44">{next.title}</span>
-            <span className="next-card__line">{next.oneLiner} →</span>
+            <span className="next-card__line"><Arrowed>{next.oneLiner}</Arrowed></span>
           </div>
           <div className="next-card__media">
             <ImageSlot src={publicCover(next)} alt={next.coverAlt} aspect="16 / 10" tone="on-accent"

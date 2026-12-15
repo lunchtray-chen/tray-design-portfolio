@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header } from "../Header";
 import { Shape, shapesVisibleOn, type ShapeName } from "../Shape";
 import type { Project } from "@/lib/content";
+import { Arrowed } from "../Arrowed";
 
 /**
  * Shapes in the hero's bottom-right corner (in Tray's colours), placed as on the screens. A shape whose main colour
@@ -37,7 +38,7 @@ export function CaseStudyHero({ project }: { project: Project }) {
       </div>
       <div className="container">
         <div className="cs-hero__intro">
-          <Link href="/#work" className="cs-hero__back">← All work</Link>
+          <Link href="/#work" className="cs-hero__back"><Arrowed back>All work</Arrowed></Link>
           <h1 className="t-display-96">{project.title}</h1>
           <p className="t-lead">{project.summary ?? project.oneLiner}</p>
           <dl className="cs-hero__meta">

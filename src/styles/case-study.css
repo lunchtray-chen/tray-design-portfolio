@@ -5,7 +5,7 @@
 .cs-hero__shapes { position: absolute; right: -60px; bottom: -40px; width: 560px; height: 520px; pointer-events: none; }
 .cs-hero__intro { position: relative; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 0; max-width: 720px; }
 .cs-hero__back { font-size: 16px; padding: 12px 0; align-self: flex-start; }
-.cs-hero__back:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.cs-hero__back:hover { color: inherit; }
 .cs-hero__meta { display: flex; flex-wrap: wrap; gap: 24px 48px; padding-top: 16px; }
 .cs-hero__meta > div { display: flex; flex-direction: column; gap: 8px; }
 .cs-hero__meta dt { color: inherit; }
@@ -23,6 +23,7 @@
 @media (max-width: 899px) { .case-nav { display: none; } }
 .case-nav__crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 16px; color: var(--gray-500); }
 .case-nav__crumb a { padding: 12px 0; }
+.case-nav__crumb a:hover { color: var(--ink); }
 .case-nav__crumb-current { color: var(--ink); }
 .case-nav__parts { display: flex; flex-direction: column; gap: 8px; }
 .case-nav__parts .t-label { padding-bottom: 4px; }

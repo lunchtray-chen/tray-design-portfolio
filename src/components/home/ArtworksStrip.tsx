@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Shape, type ShapeName } from "../Shape";
+import { Arrowed } from "../Arrowed";
 
 /** Six hand-drawn shapes (in Tray's colours) on coloured / charcoal squares, from the home screen. */
 const TILES: { bg: string; shape: ShapeName }[] = [
@@ -17,7 +18,7 @@ export function ArtworksStrip() {
       <div className="artworks-strip__text">
         <h3 className="t-display-44">Artworks</h3>
         <p>Illustrations, posters and the odd 3D render.</p>
-        <span className="artworks-strip__cta">See it all →</span>
+        <span className="artworks-strip__cta"><Arrowed>See it all</Arrowed></span>
       </div>
       <div aria-hidden="true" className="artworks-strip__tiles">
         {TILES.map((t, i) => (

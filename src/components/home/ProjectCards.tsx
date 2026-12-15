@@ -2,6 +2,7 @@ import { BloomLink } from "../BloomLink";
 import { ImageSlot } from "../ImageSlot";
 import { accentVars } from "@/lib/accent";
 import { publicCover, type Project } from "@/lib/content";
+import { Arrowed } from "../Arrowed";
 
 /** `Name / Meta` (e.g. "Shipped 2026") — name in Ink, Gray 400 slash, meta in Gray 500 (soft white on accents). */
 export function ProjectTitle({ project, as: Tag = "h3", className }: { project: Project; as?: "h2" | "h3" | "span"; className?: string }) {
@@ -29,10 +30,12 @@ export function FeaturedProject({ project }: { project: Project }) {
   return (
     <BloomLink href={`/work/${project.slug}`} accent={project.accent} className="featured-block" style={accentVars(project.accent)}>
       <div className="featured-block__text">
-        <ProjectTitle project={project} className="t-display-44 project-title--on-accent" />
+        <div className="featured-block__head">
+          {project.protected && <Lock />}
+          <ProjectTitle project={project} className="t-display-44 project-title--on-accent" />
+        </div>
         <p className="featured-block__line">{project.oneLiner}</p>
-        {project.protected && <Lock />}
-        <span className="featured-block__cta">Read case study →</span>
+        <span className="featured-block__cta"><Arrowed>Read case study</Arrowed></span>
       </div>
       <div className="featured-block__media">
         <ImageSlot src={publicCover(project)} alt={project.coverAlt} tone="tint" label="Product screenshot" sizes="(max-width: 900px) 100vw, 760px" />
@@ -46,9 +49,9 @@ export function ProjectCard({ project }: { project: Project }) {
     <BloomLink href={`/work/${project.slug}`} accent={project.accent} className="project-card">
       <ImageSlot src={publicCover(project)} alt={project.coverAlt} label="Product screenshot" sizes="(max-width: 1000px) 100vw, 580px" />
       <div className="project-card__text">
+        {project.protected && <Lock />}
         <ProjectTitle project={project} className="t-display-28" />
         <p className="project-card__line">{project.oneLiner}</p>
-        {project.protected && <Lock />}
       </div>
     </BloomLink>
   );
