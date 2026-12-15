@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { UNLOCK_COOKIE, UNLOCK_MAX_AGE, checkPassword, createUnlockToken, safeNext } from "@/lib/auth";
 
-export type UnlockState = { error?: string };
+export type UnlockState = { error?: string; next?: string };
 
 export async function unlock(_prev: UnlockState, formData: FormData): Promise<UnlockState> {
   const password = String(formData.get("password") ?? "");
@@ -20,5 +20,8 @@ export async function unlock(_prev: UnlockState, formData: FormData): Promise<Un
     path: "/",
     maxAge: UNLOCK_MAX_AGE,
   });
-  redirect(safeNext(formData.get("next")));
+  const next = safeNext(formData.get("next"));
+  // With JS the form plays the bloom wipe into the case study itself; without it, a plain redirect.
+  if (formData.get("js")) return { next };
+  redirect(next);
 }

@@ -24,7 +24,8 @@ export const WIPE = {
 const BLOB = { cx: 101, cy: 113, r: 78 };
 const NS = "http://www.w3.org/2000/svg";
 
-function wipe(x: number, y: number, color: string, navigate: () => void) {
+/** Blooms `color` from (x, y) until it covers the screen, then calls `navigate` and plays the case-study entrance. */
+export function wipe(x: number, y: number, color: string, navigate: () => void) {
   const vw = window.innerWidth, vh = window.innerHeight;
   // Big enough that its shortest radius reaches the farthest corner.
   const reach = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));

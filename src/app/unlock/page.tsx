@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Header } from "@/components/Header";
 import { Shape } from "@/components/Shape";
 import { safeNext } from "@/lib/auth";
+import { getProject } from "@/lib/content";
 import { site } from "@content/site";
 import { UnlockForm } from "./UnlockForm";
 
@@ -36,5 +37,8 @@ export default function UnlockPage({ searchParams }: PageProps<"/unlock">) {
 
 async function NextAware({ searchParams }: { searchParams: PageProps<"/unlock">["searchParams"] }) {
   const { next } = await searchParams;
-  return <UnlockForm next={safeNext(next)} />;
+  const to = safeNext(next);
+  const slug = to.match(/^\/work\/([^/?#]+)/)?.[1];
+  const project = slug ? await getProject(slug) : undefined;
+  return <UnlockForm next={to} accent={project?.accent} />;
 }
