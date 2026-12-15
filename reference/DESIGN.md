@@ -71,7 +71,7 @@ Three families only (Google Fonts): **Funnel Display** (headings), **Funnel Sans
 | display-96 | Display | 96 / 1 | 500 | −0.04em | Page titles: "Tray Chen!", Artworks, "Hi, I'm Tray.", case titles, Impact numbers |
 | display-44 | Display | 44 / 1.05 | 500 | −0.03em | Section headings (Selected work, Experience, Find me on), featured/next-project titles |
 | display-28 | Display | 28 / 1.15 | 500 | −0.025em | Project-card titles, case-study section headings, featured artwork titles |
-| display-22 | Display | 22 / 1.3 | 500 | −0.02em | Small headings: card backs, callout question, "I am:", part switcher |
+| display-22 | Display | 22 / 1.3 | 500 | −0.02em | Small headings: callout question, "I am:", part switcher |
 | lead | Sans | 22 / 1.5 | 400 | — | Intro sentence under a page title |
 | body | Sans | 18 / 1.65 | 400 | — | Paragraphs (Gray 600) |
 | small | Sans | 16 / 1.6 | 400–500 | — | Nav, captions, one-liners, text links (500) |
@@ -149,8 +149,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 | Where | Behaviour |
 |---|---|
 | Hero name (`NameHover`) | Hovered letter swaps to a random symbol `& % ★ @ # * ✦ ? § ¶ ♥ +` in Tangerine/Teal/Golden/Coral/Avocado, tilted ±15°, pop easing; reverts 0.9s after leave |
-| Artwork cards (`ArtworkCard`) | Click → hand-drawn blob blooms from the bottom over **1.1s** until it covers the card in its accent (cycle: Tangerine, Teal, Golden, Sky, Avocado, Coral); back text fades in after .12s (.3s). Click again → shrinks in **0.8s**. Multiple can be open. Back: title (22), one line (14), 1–3 stacked images by card size, **no year**, 32px padding |
-| Featured artworks | Same, but the blob is **Ink**; back has title/line, 3 large stacked process images, neon shapes bottom-right, 48px padding |
+| Artwork cards & featured artworks | Hover: image scales 1.02. Click → **lightbox**: the piece as large as fits (12px radius) over a see-through Charcoal veil (86%), title (18/500) + one line (14, Gray 300) + year (mono 12) under it; round 56px Paper ← / → buttons either side (under the piece on phones), 48px close top-right. Arrow keys, swipe, Esc and backdrop click work; steps through the visible (filtered) pieces in page order and wraps. Opens with a .3s fade; switching pieces fades/scales from .98 |
 | Case-study side nav | Sticky ≥900px; scroll-spy highlights the current section with the accent star; links smooth-scroll |
 | Tabbed case study | Part switcher (under Overview) and side "Parts" list both swap the middle content + TOC; side list also scrolls to the switcher |
 | About keywords | Chip selection swaps the portrait/drawing and caption |

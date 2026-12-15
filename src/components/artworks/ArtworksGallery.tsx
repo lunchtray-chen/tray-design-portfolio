@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { ArtworkCard, ArtworkFeature } from "./ArtworkCard";
+import { Lightbox } from "./Lightbox";
 import { MEDIUM_FILTERS, type Artwork, type Medium } from "@content/artworks";
 
 type Cell = { art: Artwork; index: number };
+type Open = (art: Artwork) => void;
 type Row =
   | { kind: "feature"; feature: Artwork; stack: Cell[]; side: "left" | "right" }
   | { kind: "grid"; cols: Cell[][] };
@@ -42,12 +44,16 @@ export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
   const [filter, setFilter] = useState<Medium | "all">("all");
   const list = filter === "all" ? artworks : artworks.filter((a) => a.medium === filter);
   const rows = layout(list);
+  // The lightbox steps through pieces in the order they appear on the page (and only those the filter shows).
+  const order = rows.flatMap((row) => (row.kind === "feature" ? [row.feature, ...row.stack.map((c) => c.art)] : row.cols.flat().map((c) => c.art)));
+  const [viewing, setViewing] = useState<number | null>(null);
+  const open: Open = (art) => setViewing(order.indexOf(art));
 
   return (
     <>
       <div role="group" aria-label="Filter by medium" className="aw-filters chip-row">
         {MEDIUM_FILTERS.map((m) => (
-          <button key={m.id} type="button" className="chip" aria-pressed={filter === m.id} onClick={() => setFilter(m.id)}>
+          <button key={m.id} type="button" className="chip" aria-pressed={filter === m.id} onClick={() => { setFilter(m.id); setViewing(null); }}>
             {m.label}
           </button>
         ))}
@@ -57,24 +63,25 @@ export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
         {rows.map((row, r) =>
           row.kind === "feature" ? (
             <div key={`${filter}-${r}`} className={`aw-row aw-row--feature aw-row--${row.side}`}>
-              <ArtworkFeature art={row.feature} />
-              {row.stack.length > 0 && <Column cells={row.stack} />}
+              <ArtworkFeature art={row.feature} onOpen={() => open(row.feature)} />
+              {row.stack.length > 0 && <Column cells={row.stack} onOpen={open} />}
             </div>
           ) : (
             <div key={`${filter}-${r}`} className="aw-row">
-              {row.cols.map((c, k) => <Column key={k} cells={c} />)}
+              {row.cols.map((c, k) => <Column key={k} cells={c} onOpen={open} />)}
             </div>
           ),
         )}
       </section>
+      <Lightbox items={order} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
     </>
   );
 }
 
-function Column({ cells }: { cells: Cell[] }) {
+function Column({ cells, onOpen }: { cells: Cell[]; onOpen: Open }) {
   return (
     <div className="aw-col">
-      {cells.map((c) => <ArtworkCard key={c.index} art={c.art} index={c.index} />)}
+      {cells.map((c) => <ArtworkCard key={c.index} art={c.art} onOpen={() => onOpen(c.art)} />)}
     </div>
   );
 }
