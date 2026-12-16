@@ -52,6 +52,8 @@ export const artworks: Artwork[] = [
   arbor("arbor2", "Prosterior Distribution & Nhyira",
     "Concert poster: a photo of a band playing under blue stage lights, with the band names hand-lettered in white neon-style script.",
     "Live music poster for two bands at The Arbor Stage."),
+  sketch(7, "2298 / 1342", "Measure Words",
+    "Olive-toned sketches of classmates’ faces and hair from different angles, labelled with Chinese measure words: 条, 件, 双, 张, 杯."),
   arbor("arbor7", "Trivia!",
     "Trivia poster on deep teal: bold multicoloured “Trivia!” lettering surrounded by big cartoon flowers, a bee, a caterpillar and a grumpy hamster.",
     "Event poster for trivia night at Arbor Bar."),
@@ -88,8 +90,6 @@ export const artworks: Artwork[] = [
     "Orange line portrait of a smiling woman with curling ram horns and flowing robes, framed by sweeping curves, dated 9.28.2025."),
   sketch(6, "2212 / 1522", "Meeting Over Coffee",
     "Yellow and aqua sketch of a man in a suit leaning forward in his chair at a table with a coffee cup, with speech bubbles of startup jargon."),
-  sketch(7, "2298 / 1342", "Measure Words",
-    "Olive-toned sketches of classmates’ faces and hair from different angles, labelled with Chinese measure words: 条, 件, 双, 张, 杯."),
   sketch(8, "1920 / 1080", "Study Buddies",
     "Bold green line sketch of two friends side by side, one looking down at a notebook and one in glasses and a puffer jacket, dated 8.21.2025."),
   {
