@@ -11,14 +11,15 @@ type Row =
   | { kind: "feature"; feature: Artwork; stack: Cell[]; side: "left" | "right" }
   | { kind: "grid"; cols: Cell[][] };
 
+/** Featured pieces up to 1.4 : 1 are tall enough to have two cards stacked beside them; wider ones get one. */
 const isTall = (aspect: string) => {
   const [w, h] = aspect.split("/").map(Number);
-  return h >= w;
+  return w / h < 1.4;
 };
 
 /**
  * The screen's rhythm: [featured | stack] → 3 columns → [stack | featured] → 3 columns…
- * A portrait featured piece gets 2 cards stacked beside it (and 2-deep columns after); landscape gets 1.
+ * A featured piece gets 2 cards stacked beside it (and 2-deep columns after), or 1 if it's wide.
  */
 function layout(list: Artwork[]): Row[] {
   const features = list.filter((a) => a.featured);

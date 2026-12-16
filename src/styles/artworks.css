@@ -6,6 +6,8 @@
 .aw-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px 24px; }
 .aw-row--right > .artwork-feature { order: 2; }
 .aw-col { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+/* Desktop: grid columns stay a third wide, so a last row of one or two cards keeps the same card size. */
+@media (min-width: 1000px) { .aw-row:not(.aw-row--feature) > .aw-col { flex: 0 1 calc((100% - 48px) / 3); } }
 
 /* Small card */
 .artwork-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; font: inherit; color: inherit; cursor: zoom-in; }
