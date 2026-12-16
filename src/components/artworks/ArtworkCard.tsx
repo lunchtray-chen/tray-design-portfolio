@@ -10,7 +10,7 @@ const ON: Record<NonNullable<Artwork["featured"]>["accent"], string> = {
 
 /** The grid images' `sizes`: the lightbox reuses them for an instant, already-cached preview. */
 export const CARD_SIZES = "(max-width: 640px) 50vw, 400px";
-export const FEATURE_SIZES = "(max-width: 900px) 100vw, 760px";
+export const FEATURE_SIZES = "(max-width: 900px) 100vw, 800px";
 
 /** Small artwork card: image + title/year. Click opens it large in the lightbox. */
 export function ArtworkCard({ art, onOpen }: { art: Artwork; onOpen: () => void }) {

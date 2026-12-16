@@ -1,54 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArtworkCard, ArtworkFeature } from "./ArtworkCard";
 import { Lightbox } from "./Lightbox";
 import { MEDIUM_FILTERS, type Artwork, type Medium } from "@content/artworks";
 
-type Cell = { art: Artwork; index: number };
-type Open = (art: Artwork) => void;
-type Row =
-  | { kind: "feature"; feature: Artwork; stack: Cell[]; side: "left" | "right" }
-  | { kind: "grid"; cols: Cell[][] };
-
-/** Featured pieces up to 1.4 : 1 are tall enough to have two cards stacked beside them; wider ones get one. */
-const isTall = (aspect: string) => {
-  const [w, h] = aspect.split("/").map(Number);
-  return w / h < 1.4;
-};
-
 /**
- * The screen's rhythm: [featured | stack] → 3 columns → [stack | featured] → 3 columns…
- * A featured piece gets 2 cards stacked beside it (and 2-deep columns after), or 1 if it's wide.
+ * Masonry: every piece drops into whichever column is shortest so far, so the vertical gap
+ * between pieces is always the same and the tops of neighbouring pieces don't line up.
+ * A featured piece spans two neighbouring columns — the pair that's highest up.
+ * Column count and gaps come from CSS (`--aw-cols`, row-gap, column-gap); without JS the
+ * CSS grid fallback shows the same pieces in plain rows.
  */
-function layout(list: Artwork[]): Row[] {
-  const features = list.filter((a) => a.featured);
-  const small: Cell[] = list.filter((a) => !a.featured).map((art, index) => ({ art, index }));
-  const rows: Row[] = [];
-  let i = 0;
-  features.forEach((feature, f) => {
-    const depth = isTall(feature.aspect) ? 2 : 1;
-    rows.push({ kind: "feature", feature, stack: small.slice(i, i + depth), side: f % 2 ? "right" : "left" });
-    i += depth;
-    const cols = [0, 1, 2].map((c) => small.slice(i + c * depth, i + (c + 1) * depth)).filter((c) => c.length);
-    if (cols.length) rows.push({ kind: "grid", cols });
-    i += depth * 3;
+function place(g: HTMLElement, turn: { n: number }) {
+  const cs = getComputedStyle(g);
+  const cols = Math.max(1, parseInt(cs.getPropertyValue("--aw-cols")) || 3);
+  const gx = parseFloat(cs.columnGap) || 0;
+  const gy = parseFloat(cs.rowGap) || 0;
+  const items = Array.from(g.querySelectorAll<HTMLElement>(":scope > .aw-item"));
+  g.dataset.masonry = "";
+  const colW = (g.clientWidth - gx * (cols - 1)) / cols;
+  // Set every width first, then read every height, so the browser lays out once.
+  const spans = items.map((el) => Math.min(cols, Number(el.dataset.span) || 1));
+  items.forEach((el, i) => { el.style.width = `${spans[i] * colW + (spans[i] - 1) * gx}px`; });
+  const heights = items.map((el) => el.offsetHeight);
+  const h = new Array<number>(cols).fill(0);
+  turn.n = 0;
+  items.forEach((el, i) => {
+    const span = spans[i];
+    let best = 0;
+    let bestTop = Infinity;
+    for (let c = 0; c + span <= cols; c++) {
+      const top = Math.max(...h.slice(c, c + span));
+      // Ties between pairs alternate sides from one feature to the next, so they don't all hug the left.
+      const better = top < bestTop || (span > 1 && top === bestTop && turn.n % 2 === 1);
+      if (better) { best = c; bestTop = top; }
+    }
+    if (span > 1) turn.n++;
+    el.style.left = `${best * (colW + gx)}px`;
+    el.style.top = `${bestTop}px`;
+    for (let c = best; c < best + span; c++) h[c] = bestTop + heights[i] + gy;
   });
-  while (i < small.length) {
-    rows.push({ kind: "grid", cols: [0, 1, 2].map((c) => small.slice(i + c, i + c + 1)).filter((c) => c.length) });
-    i += 3;
-  }
-  return rows;
+  g.style.height = `${Math.max(0, Math.max(...h) - gy)}px`;
 }
 
 export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
   const [filter, setFilter] = useState<Medium | "all">("all");
   const list = filter === "all" ? artworks : artworks.filter((a) => a.medium === filter);
-  const rows = layout(list);
-  // The lightbox steps through pieces in the order they appear on the page (and only those the filter shows).
-  const order = rows.flatMap((row) => (row.kind === "feature" ? [row.feature, ...row.stack.map((c) => c.art)] : row.cols.flat().map((c) => c.art)));
+  // The lightbox steps through pieces in data order (and only those the filter shows).
   const [viewing, setViewing] = useState<number | null>(null);
-  const open: Open = (art) => setViewing(order.indexOf(art));
+  const open = (art: Artwork) => setViewing(list.indexOf(art));
+  const gallery = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const g = gallery.current;
+    if (!g) return;
+    const turn = { n: 0 };
+    let width = -1;
+    const run = () => place(g, turn);
+    run();
+    const ro = new ResizeObserver(() => {
+      if (g.clientWidth !== width) { width = g.clientWidth; run(); }
+    });
+    ro.observe(g);
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) run(); });
+    return () => { live = false; ro.disconnect(); };
+  }, [filter]);
 
   return (
     <>
@@ -59,30 +77,17 @@ export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
           </button>
         ))}
       </div>
-      <section aria-label="Gallery" className="aw-gallery" aria-live="polite">
-        {rows.length === 0 && <p className="t-body">Nothing here yet.</p>}
-        {rows.map((row, r) =>
-          row.kind === "feature" ? (
-            <div key={`${filter}-${r}`} className={`aw-row aw-row--feature aw-row--${row.side}`}>
-              <ArtworkFeature art={row.feature} onOpen={() => open(row.feature)} />
-              {row.stack.length > 0 && <Column cells={row.stack} onOpen={open} />}
-            </div>
-          ) : (
-            <div key={`${filter}-${r}`} className="aw-row">
-              {row.cols.map((c, k) => <Column key={k} cells={c} onOpen={open} />)}
-            </div>
-          ),
-        )}
+      {list.length === 0 && <p className="t-body aw-empty">Nothing here yet.</p>}
+      <section ref={gallery} aria-label="Gallery" className="aw-gallery" aria-live="polite">
+        {list.map((art) => (
+          <div key={artworks.indexOf(art)} className="aw-item" data-span={art.featured ? 2 : 1}>
+            {art.featured
+              ? <ArtworkFeature art={art} onOpen={() => open(art)} />
+              : <ArtworkCard art={art} onOpen={() => open(art)} />}
+          </div>
+        ))}
       </section>
-      <Lightbox items={order} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
+      <Lightbox items={list} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
     </>
-  );
-}
-
-function Column({ cells, onOpen }: { cells: Cell[]; onOpen: Open }) {
-  return (
-    <div className="aw-col">
-      {cells.map((c) => <ArtworkCard key={c.index} art={c.art} onOpen={() => onOpen(c.art)} />)}
-    </div>
   );
 }

@@ -2,12 +2,14 @@
 
 .aw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding: 40px 0 32px; }
 .aw-filters { padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
-.aw-gallery { display: flex; flex-direction: column; gap: 48px; padding-bottom: var(--section); }
-.aw-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 48px 24px; }
-.aw-row--right > .artwork-feature { order: 2; }
-.aw-col { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
-/* Desktop: grid columns stay a third wide, so a last row of one or two cards keeps the same card size. */
-@media (min-width: 1000px) { .aw-row:not(.aw-row--feature) > .aw-col { flex: 0 1 calc((100% - 48px) / 3); } }
+/* Masonry (ArtworksGallery.tsx places each piece in the shortest column; equal vertical gaps, tops don't line up).
+   Before JS runs it's a plain grid with the same columns and gaps. */
+.aw-gallery { --aw-cols: 3; display: grid; grid-template-columns: repeat(var(--aw-cols), minmax(0, 1fr)); grid-auto-flow: row dense; align-items: start; gap: 48px 24px; margin-bottom: var(--section); }
+.aw-item[data-span="2"] { grid-column: span 2; }
+.aw-item > * { width: 100%; }
+.aw-gallery[data-masonry] { display: block; position: relative; }
+.aw-gallery[data-masonry] > .aw-item { position: absolute; }
+.aw-empty { padding-bottom: var(--section); }
 
 /* Small card */
 .artwork-card { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; font: inherit; color: inherit; cursor: zoom-in; }
@@ -18,7 +20,7 @@
 
 /* Featured card */
 .artwork-feature {
-  flex: 2 1 624px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px 24px 32px;
+  min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 24px 24px 32px;
   border-radius: var(--r-card); position: relative; overflow: hidden; border: 0; text-align: left; font: inherit; cursor: pointer;
 }
 .artwork-feature__caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px; }
@@ -66,10 +68,9 @@ dialog.lightbox::backdrop { background: transparent; }
 .lightbox__close { position: absolute; top: 24px; right: 24px; z-index: 1; width: 48px; height: 48px; }
 
 @media (max-width: 639px) {
-  /* Phone: features full width, everything else in a 2-column grid (DESIGN.md §9). */
-  .aw-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 32px 12px; }
-  .aw-row, .aw-col { display: contents; }
-  .artwork-feature { grid-column: 1 / -1; order: 0 !important; padding: 16px 16px 24px; gap: 16px; }
+  /* Phone: two columns, features span both (DESIGN.md §9). */
+  .aw-gallery { --aw-cols: 2; gap: 32px 12px; }
+  .artwork-feature { padding: 16px 16px 24px; gap: 16px; }
   .artwork-caption__title { font-size: 14px; }
   /* Phone: the arrows sit in a row under the piece. */
   .lightbox { padding: 72px 16px 16px; }

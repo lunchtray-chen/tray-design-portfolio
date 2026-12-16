@@ -4,9 +4,8 @@
  * Images go in /public/images/artworks/, exported at 2× their displayed size. Leave `image` out for an empty
  * placeholder slot.
  *
- * Layout: each featured piece gets a row with small cards stacked beside it (2 unless the featured piece is wide,
- * 1 if it's wider than 1.4 : 1), followed by a row of three columns with the same stack depth. The small cards fill
- * those slots in the order listed here, then any left over go in rows of three.
+ * Layout: masonry, three columns (two on phones). Each piece drops into whichever column is shortest so far, in the
+ * order listed here, so vertical gaps are all equal and tops don't line up. Featured pieces span two columns.
  */
 export type Medium = "illustration" | "graphic" | "3d";
 export type Accent = "tangerine" | "teal" | "sky" | "avocado" | "coral" | "golden";
