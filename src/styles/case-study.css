@@ -49,6 +49,17 @@
 .cs-link { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 
 .cs-row { display: flex; flex-wrap: wrap; gap: 16px; }
+/* <Video>: a looping clip in an image-shaped box, with a small round pause/play button in the corner. */
+.cs-video { position: relative; width: 100%; overflow: hidden; border-radius: var(--r-image); background: var(--surface); }
+.cs-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-video__toggle {
+  position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: var(--r-pill); border: 0;
+  background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  opacity: 0; transition: opacity .2s, transform .2s var(--ease-pop);
+}
+.cs-video:hover .cs-video__toggle, .cs-video__toggle:focus-visible, .cs-video__toggle[data-paused] { opacity: 1; }
+.cs-video__toggle:hover { transform: scale(1.06); }
+@media (hover: none) { .cs-video__toggle { opacity: 1; } }
 .cs-row__cell { flex: 1 1 var(--row-min, 200px); min-width: 0; }
 
 .callout { border-radius: var(--r-card); background: var(--accent); color: var(--on-accent); padding: 32px; display: flex; align-items: flex-start; gap: 24px; }

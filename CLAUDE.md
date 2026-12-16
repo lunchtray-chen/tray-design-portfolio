@@ -8,7 +8,7 @@
 - Styling: plain global CSS split by area in `src/styles/` (BEM-ish class names), imported once in `src/app/layout.tsx`.
 
 ## Where things live
-- `content/work/*.mdx` — one file per case study (frontmatter validated by `src/lib/schema.ts`). Blocks: `<Section id title toc>`, `<Img>`, `<Row min>`, `<Caption>`, `<Callout>`, `<Decisions>/<Decision>`, `<Impact items>`; tabbed studies add `<PartSwitcher />` and `<Part id label>`. Side-nav TOC is built from these tags by `src/lib/content.ts`.
+- `content/work/*.mdx` — one file per case study (frontmatter validated by `src/lib/schema.ts`). Blocks: `<Section id title toc>`, `<Img>`, `<Video src label aspect>`, `<Row min>`, `<Caption>`, `<Callout>`, `<Decisions>/<Decision>`, `<Impact items>`; tabbed studies add `<PartSwitcher />` and `<Part id label>`. Side-nav TOC is built from these tags by `src/lib/content.ts`.
 - `content/artworks.ts`, `content/about.ts`, `content/site.ts` — the rest of the copy.
 - Shapes: Tray's SVGs in `reference/assets/shapes/` → `npm run shapes:build` → `src/data/shapes.json` (fills must be token colours). `<Shape name size rotate />` draws one in Tray's colours from the sprite rendered once in the layout; pass `color` for a one-colour silhouette (small markers). The hero pile layout is `src/data/pile.json` (positions only).
 - Protected case studies: `protected: true` → `npm run content:manifest` (runs automatically on dev/build) writes `src/generated/protected.json`, which `src/proxy.ts` gates. Their private images go in `private/work/<slug>/` and are referenced as `/media/work/<slug>/<file>`.
