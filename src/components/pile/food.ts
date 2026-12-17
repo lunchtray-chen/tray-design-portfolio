@@ -43,6 +43,7 @@ export type Food = {
   collider: RAPIER.Collider;
   outline: Vec[]; // element-local px
   bites: Bite[];
+  biteDir: Vec | null; // element-local unit vector the bites march along (set by the first bite)
   size: number; // rough diameter, px
   home: { x: number; y: number; angle: number }; // resting pose from the composed pile
   baseAngle: number; // the CSS rotation already on the element
@@ -83,7 +84,7 @@ export function createFood(R: R, world: RAPIER.World, el: HTMLElement, stageHeig
   const size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   const pose = { x: center.x, y: center.y, a: angle };
   return {
-    el, name: el.dataset.shape ?? "", body, collider, outline, bites: [], size,
+    el, name: el.dataset.shape ?? "", body, collider, outline, bites: [], biteDir: null, size,
     home: { x: center.x, y: center.y, angle }, baseAngle: angle, eaten: false, chomps: 0, regrowAt: null,
     prev: { ...pose }, cur: { ...pose },
   };
@@ -100,22 +101,43 @@ export function toWorld(f: Food, p: Vec): Vec {
   return { x: r.x + t.x, y: r.y + t.y };
 }
 
+/** Bite shape, as fractions of the food's half-width: tooth-mark radius, and the radius of the arc they sit on. */
+export const BITE = { tooth: 0.22, arc: 2.4 };
+
 /**
- * Bite the food at `edge` (element-local px), `depth` 0…1 into it towards its centre. The hole is a cluster of
- * three circles so the edge scallops like a real bite; it's drawn as a CSS mask on the element and the collider is
- * re-hulled from the outline points that survive.
+ * Take an even bite: after `eaten` (0…1) of the food is gone, the bitten front sits that fraction of the way across
+ * it, measured along one fixed direction (centre → mouth at the first bite, so the bites march straight through it
+ * even as the food swings). Each bite's edge is a shallow toothed arc across the whole width. It's drawn as a CSS
+ * mask on the element and the collider is re-hulled from the outline points that survive.
  */
-export function bite(R: R, world: RAPIER.World, f: Food, edge: Vec, depth: number) {
-  const len = Math.hypot(edge.x, edge.y) || 1;
-  const n = { x: -edge.x / len, y: -edge.y / len }; // inward
-  const t = { x: -n.y, y: n.x };
-  const r = f.size * 0.2;
-  const c = { x: edge.x + n.x * f.size * (0.06 + depth * 0.3), y: edge.y + n.y * f.size * (0.06 + depth * 0.3) };
-  f.bites.push(
-    { x: c.x, y: c.y, r },
-    { x: c.x + t.x * r * 0.95 - n.x * r * 0.25, y: c.y + t.y * r * 0.95 - n.y * r * 0.25, r: r * 0.78 },
-    { x: c.x - t.x * r * 0.95 - n.x * r * 0.25, y: c.y - t.y * r * 0.95 - n.y * r * 0.25, r: r * 0.78 },
-  );
+export function bite(R: R, world: RAPIER.World, f: Food, edge: Vec, eaten: number) {
+  if (!f.biteDir) {
+    const len = Math.hypot(edge.x, edge.y) || 1;
+    f.biteDir = { x: edge.x / len, y: edge.y / len };
+  }
+  const d = f.biteDir; // outward, towards the mouth
+  const t = { x: -d.y, y: d.x };
+  // The whole food's extent along d (near and far side) and its half-width across it.
+  const along = f.outline.map((p) => p.x * d.x + p.y * d.y);
+  const near = Math.max(...along), far = Math.min(...along);
+  const half = Math.max(...f.outline.map((p) => Math.abs(p.x * t.x + p.y * t.y)));
+  const front = near - (near - far) * eaten;
+  // The bite edge is a gentle arc (centre O, radius A, bulging into the food) lined with small tooth scallops.
+  // A big disc on O clears everything outside the arc, so no slivers survive at the sides.
+  const rho = half * BITE.tooth;
+  const A = half * BITE.arc;
+  const O = { x: d.x * (front + rho + A), y: d.y * (front + rho + A) };
+  f.bites.push({ x: O.x, y: O.y, r: A + rho * 0.3 });
+  const step = rho * 1.5;
+  const n = Math.ceil((half * 1.15) / step);
+  for (let j = -n; j <= n; j++) {
+    const th = Math.asin(Math.min(1, (j * step) / A));
+    f.bites.push({
+      x: O.x - A * Math.cos(th) * d.x + A * Math.sin(th) * t.x,
+      y: O.y - A * Math.cos(th) * d.y + A * Math.sin(th) * t.y,
+      r: rho,
+    });
+  }
   applyBiteMask(f);
   const kept = f.outline.filter((p) => !f.bites.some((b) => Math.hypot(p.x - b.x, p.y - b.y) < b.r));
   const desc = kept.length >= 3 && hullDesc(R, kept);
@@ -139,6 +161,7 @@ function applyBiteMask(f: Food) {
 /** Put a (regrown) food item back to whole: no bites, full collider. */
 export function restore(R: R, world: RAPIER.World, f: Food) {
   f.bites = [];
+  f.biteDir = null;
   f.chomps = 0;
   f.el.style.maskImage = "";
   f.el.style.maskComposite = "";

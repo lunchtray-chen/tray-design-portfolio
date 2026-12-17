@@ -332,12 +332,12 @@ export async function attachWorld(
       const edge = edgeNearMouth(f, rig.mouthPoint());
       const total = chompsFor(f.name);
       f.chomps++;
-      rig.feed(1 / total); // each bite fattens it a little, so half-eaten food counts too
+      rig.feed(1); // every bite fattens it the same, whatever the food
       if (f.chomps >= total) {
         swallow(f, edge);
         gulpUntil = time + 0.3; // one last chew
       } else {
-        bite(R, world, f, edge, (f.chomps - 1) / (total - 1));
+        bite(R, world, f, edge, f.chomps / total); // equal slices: a 4-bite tomato loses a quarter each time
       }
     }
 

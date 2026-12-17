@@ -31,10 +31,11 @@ export const RIG = {
   ears: { hz: 3.2, zeta: 0.3, gain: 0.02, max: 35 },
   lift: { offAfter: 0.1, onAfter: 0.12, flyingSpeed: 160, feetEase: 0.11 }, // feetEase: s, time constant
   damping: 0.6,
-  // Eating makes it fatter, for good (no limit, never slims): each whole food eaten ("meal") grows a segment by
-  // `perMeal` of its size (the middle two most). Growth plays on a bouncy spring so it visibly "gulps" bigger.
+  // Eating makes it fatter, for good (no limit, never slims): every bite grows a segment by `perBite` of its size
+  // (the middle two most), so a 4-bite tomato fattens it four times as much as a 1-bite blueberry. Growth plays on
+  // a bouncy spring so it visibly "gulps" bigger.
   fat: {
-    perMeal: { head: 0, b1: 0.05, b2: 0.13, b3: 0.13, b4: 0.05 } as Record<string, number>,
+    perBite: { head: 0, b1: 0.017, b2: 0.043, b3: 0.043, b4: 0.017 } as Record<string, number>,
     hz: 2.6,
     zeta: 0.35,
   },
@@ -134,15 +135,15 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
   let relaxFlipped = false;
   let held = false;
   let headBob = 0;
-  const fat = { meals: 0, shown: 0, v: 0 };
+  const fat = { bites: 0, shown: 0, v: 0 };
 
-  /** Ease the shown fatness towards the meals eaten (bouncy) and resize colliders to match. */
+  /** Ease the shown fatness towards the bites eaten (bouncy) and resize colliders to match. */
   function stepFat(dt: number) {
     const F = RIG.fat;
     const k = w(F.hz) ** 2, c = 2 * F.zeta * w(F.hz);
-    fat.v += (k * (fat.meals - fat.shown) - c * fat.v) * dt;
+    fat.v += (k * (fat.bites - fat.shown) - c * fat.v) * dt;
     fat.shown += fat.v * dt;
-    const sizes = segs.map((sg) => Math.max(0.9, 1 + F.perMeal[sg.key] * fat.shown));
+    const sizes = segs.map((sg) => Math.max(0.9, 1 + F.perBite[sg.key] * fat.shown));
     let changed = false;
     segs.forEach((sg, i) => {
       const f = sizes[i];
@@ -465,9 +466,9 @@ export function createRig(R: R, world: RAPIER.World, root: HTMLElement) {
       relaxFlipped = false;
       wakeAll();
     },
-    /** Ate `meals` worth of food (a fraction per bite): grow fatter, for good. */
-    feed(meals: number) {
-      fat.meals += meals;
+    /** Took `bites` bites: grow fatter, for good. */
+    feed(bites: number) {
+      fat.bites += bites;
       this.unfreeze(); // bigger colliders need to push the body up off the floor
     },
     get fatness() { return fat.shown; },
