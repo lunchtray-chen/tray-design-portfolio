@@ -13,6 +13,12 @@
 .shape-pile { position: relative; flex: 1 1 440px; min-width: 0; align-self: stretch; min-height: 600px; }
 .shape-pile__stage { position: absolute; left: 0; right: -220px; bottom: 0; height: 640px; transform: scale(.88); transform-origin: 75% 100%; }
 .shape-pile__item { position: absolute; }
+/* Desktop (text and pile side by side): slide the pile right by the page margin, so the star sits just inside
+   the window's edge and the tomato and the caterpillar's tail spill off it. Wrap it in calc(… ± Npx) to nudge
+   it further right or left. */
+@media (min-width: 1100px) {
+  .shape-pile__stage { translate: calc(max(var(--gutter), (100vw - var(--page-max)) / 2 + var(--gutter)) / 2) 0; }
+}
 .shape-pile__item > svg { width: 100%; height: 100%; display: block; overflow: visible; }
 /* Live pile: only painted shape pixels are grabbable (not the boxes around them). */
 .shape-pile__stage.is-physical .shape-pile__item { pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; will-change: translate, rotate; }
@@ -90,7 +96,7 @@
   .home-hero { gap: 8px 64px; padding: 40px 0 48px; }
   .home-hero__text { padding-bottom: 0; }
   .shape-pile { min-height: 330px; }
-  .shape-pile__stage { transform: scale(.5); transform-origin: 60% 100%; }
+  .shape-pile__stage { transform: scale(.5); transform-origin: 60% 100%; translate: 56px 0; } /* keeps the flower and peas on screen */
   .home-work { padding-bottom: 32px; }
   .home-work__grid { gap: 40px 24px; }
   .featured-block { padding: 24px 12px 12px; gap: 24px; }

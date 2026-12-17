@@ -7,7 +7,7 @@ summary: "A tool that lets shoppers design their own crochet scarf on the site, 
 role: "Product & brand designer"
 timeline: "Jan–March 2026"
 team: "Independent project"
-order: 2
+order: 3
 ---
 
 <Section id="overview" toc="Overview" title="Overview: Custom crochet orders, scaled up!">
@@ -17,6 +17,7 @@ Most crochet sellers live on Etsy, with little identity beyond the listing. Cust
 So, I built Cloverknots, a sustainable fashion brand with a scarf designer tool that allows shoppers to create their own colorway, **streamlining the custom crochet order process.** 
 
 I also designed its storefront, its weekly newsletter, and the brand's modern-yet-earthy identity.
+
 <Img label="Storefront on laptop + phone: homepage hero" aspect="16 / 10" />
 
 </Section>
@@ -32,91 +33,76 @@ Shoppers can order from presets or design their own colorway pattern. The price 
   <Img label="Designer detail: palette, pattern and style controls with add-on prices" aspect="4 / 3" />
 </Row>
 
-<Caption>The preview is the main control: select a stripe on the scarf itself to recolour it, or start from a preset pattern.</Caption>
+<Caption>Click a stripe on the preview to recolour it, or start from a preset.</Caption>
 
 </Section>
 
 <Section id="problem" toc="The problem" title="The problem: Custom orders are impossible to scale">
 
-When buying a scarf, customers can either settle for a colourway that already exists, or describe their own to the seller. Describing it means messages and rough drawings like the one below: "small stripes in big stripes, repeat."
+A customer who wants a colourway that doesn’t exist has to describe it, in messages and drawings like this one: “small stripes in big stripes, repeat.”
 
-Every one of those orders is a translation job. The maker reads the sketch, guesses at colours and proportions, checks back, and only then starts hours of crochet. It works for a handful of orders. It can’t scale.
+The maker interprets the sketch, guesses at colours and proportions, checks back, and only then starts hours of crochet. That works for a few orders, not many.
 
 <Img label="A customer’s hand-drawn scarf request (‘small stripes in big stripes … repeat’)" aspect="4 / 5" />
 
-<Callout>How might we let shoppers design exactly the scarf they want, without needing to speak crochet?</Callout>
+I sold custom striped hats before Cloverknots, so I went back through those orders and looked at how Etsy crochet sellers handle custom work. Three findings shaped the designer:
 
-</Section>
-
-<Section id="research" toc="Research" title="What selling custom hats taught me">
-
-Before Cloverknots, I sold custom striped crochet hats myself, so I’d been on the receiving end of these requests. I went back through how those orders actually went, and looked at how crochet sellers on Etsy handle custom work today.
-
-Three things shaped the designer:
-
-- **Customers think in colours, not stitches.** Requests start with a palette (“navy, green and cream”) and a rough rhythm of stripes, never stitch counts.
-- **Most designs are a repeat.** A short sequence of stripes, repeated down the length, describes almost every custom order, so the tool should build around a repeating pattern instead of a blank canvas.
-- **Seeing it is what builds confidence.** Most of the back-and-forth was customers trying to picture the result before committing to a handmade, made-to-order piece.
+- **Customers describe colours, not stitches.** Requests start with a palette (“navy, green and cream”) and a rough stripe rhythm.
+- **Most designs are a repeat.** A short stripe sequence, repeated down the length, covers almost every order.
+- **Customers need to see it first.** Most messages were people trying to picture a made-to-order piece before paying for it.
 
 <Row min={280}>
   <Img label="Past custom hat orders (photos)" aspect="4 / 3" />
   <Img label="Etsy custom-order listings (audit)" aspect="4 / 3" />
 </Row>
 
-<Caption>Custom crochet is sold through listings and messages, with no way to see the piece before it’s made.</Caption>
+<Callout>How might we let shoppers design exactly the scarf they want, without needing to speak crochet?</Callout>
 
 </Section>
 
 <Section id="exploring" toc="Exploring" title="Two directions for the storefront">
 
-Before designing the scarf tool I had to know what kind of store it lived in. I explored two directions for the website: one softer and more abstract, with gradients and a numbered path through the page, and one sharper and more modern, led by full-bleed product photography.
-
-I chose the sharper direction. The photography does the selling, the layout stays out of the way, and it carried the sleek-yet-handmade feel of the brand best. My first versions were crowded; studying shopping and news sites taught me to leave white space so the products could stand out.
+I explored two website directions: a soft, abstract one with gradients and a numbered path down the page, and a sharper one led by full-bleed product photography. I chose the second. The photos sell the product and the layout stays out of the way. My first versions were crowded; studying retail and news sites taught me to use white space.
 
 <Row min={280}>
   <Img label="Website concept A: softer, more abstract" aspect="3 / 4" />
   <Img label="Website concept B: sharper, more modern (chosen)" aspect="3 / 4" />
 </Row>
 
-<Caption>Concept A (left) leaned on mood. Concept B (right) led with the products and became the final site.</Caption>
+<Caption>Concept A (left) and concept B (right), which became the final site.</Caption>
 
 </Section>
 
 <Section id="decisions" toc="Design decisions" title="Three decisions that shaped the designer">
 
 <Decisions>
-  <Decision title="Start with the palette, not the pattern">Customers already describe scarves by their colours, so the designer opens on the palette. Patterns are presets that repaint in whatever colours you’ve picked, with advanced settings for anyone who wants more control.</Decision>
-  <Decision title="Edit the scarf directly">Instead of a list of stripes to configure, you click a stripe on the preview and recolour it in place. The thing you’re designing is the interface, which keeps it approachable for people who have never crocheted.</Decision>
-  <Decision title="Show the price as you design">Every control shows what it adds (an extra colour, a complex pattern) and the total updates live. A handmade scarf isn’t cheap, and there should be no surprises at checkout. Saved drafts and undo/redo make it safe to experiment.</Decision>
+  <Decision title="Start with the palette">Customers describe scarves by colour, so the designer opens on the palette. Pattern presets repaint in the chosen colours, and advanced settings give more control.</Decision>
+  <Decision title="Edit the scarf directly">Shoppers click a stripe on the preview to recolour it instead of configuring a list of stripes. It needs no crochet knowledge.</Decision>
+  <Decision title="Show the price while designing">Each control shows what it adds, and the total updates live, so checkout holds no surprises. Saved drafts and undo/redo make it safe to experiment.</Decision>
 </Decisions>
 
 </Section>
 
 <Section id="store" toc="The store" title="The store around it">
 
-The homepage leads with featured pieces and the 2026 embroidery collection, then points shoppers to “Make Your Own”: a personalised scarf or hat, starting in the designer. A sign-up for The Knot closes the page.
+The homepage leads with featured pieces and the 2026 embroidery collection, then points to Make Your Own, which opens the designer.
 
-The Knot is Cloverknots’ newsletter: articles on sustainable fashion, craft guides and spotlights on local makers. It gives people a reason to come back between purchases, and it’s where the brand’s mission lives, starting with an illustrated piece I wrote on the origins of Cloverknots.
+The Knot, the brand’s newsletter, covers sustainable fashion, craft guides and local makers, and gives shoppers a reason to return between purchases. Its first article is an illustrated piece I wrote on how Cloverknots started.
 
 <Img label="Homepage: full scroll (featured items, collection, Make Your Own, newsletter sign-up)" aspect="16 / 10" />
 
-<Row min={200}>
+<Row min={240}>
   <Img label="The Knot: newsletter landing page" aspect="3 / 4" />
   <Img label="The Knot: article page (‘Origins of Cloverknots’)" aspect="3 / 4" />
-  <Img label="The Knot: article on mobile" aspect="9 / 16" />
 </Row>
-
-<Caption>The Knot turns the brand’s values into something people read, not just a line in the footer.</Caption>
 
 </Section>
 
 <Section id="brand" toc="The brand" title="Building the brand">
 
-A store for handmade, sustainable clothing needed an identity that felt the same way: kind, simple, green, a little off-centre. Cloverknots donates 20% of its profits to sustainability efforts, and the brand had to carry that care without preaching.
+The identity had to match handmade, sustainable clothing: simple, green and slightly off-centre. Cloverknots donates 20% of its profits to sustainability efforts.
 
-The logo is a play on the name: a knot tied with three loops instead of two, like a clover. The Chinese name, 三叶结, means “three-leaf knot.” I sketched a dozen directions before refining the wordmark and icon.
-
-<Img label="Moodboard: inspiration and direction" aspect="16 / 9" />
+The logo is a knot tied with three loops instead of two, like a clover. The Chinese name, 三叶结, means “three-leaf knot.” I sketched a dozen directions before refining the wordmark and icon.
 
 <Row min={280}>
   <Img label="Logo process: sketches" aspect="4 / 5" />
@@ -128,29 +114,21 @@ The logo is a play on the name: a knot tied with three loops instead of two, lik
   <Img label="Style guide: typography and colours" aspect="4 / 3" />
 </Row>
 
-For a pop-up shop, I designed a set of event posters, then riso printed my chosen design and embroidered the knot onto it by hand: a physical version of the brand’s principle of care.
-
-<Row min={200}>
-  <Img label="Event poster 1" aspect="3 / 4" />
-  <Img label="Event poster 2" aspect="3 / 4" />
-  <Img label="Event poster 3" aspect="3 / 4" />
-</Row>
+For a pop-up shop, I designed event posters, riso printed one and embroidered the knot onto it by hand.
 
 <Row min={280}>
   <Img label="Final printed poster (riso + embroidery)" aspect="3 / 4" />
   <Img label="Embroidery detail with needle and thread" aspect="3 / 4" />
 </Row>
 
-<Caption>Riso printed, then stitched by hand: the poster is made the same way the clothes are.</Caption>
-
 </Section>
 
 <Section id="reflection" toc="Reflection" title="Looking back">
 
-**Less is more.** The advice I heard most often was to pull back. I was afraid of white space, so my first designs were crowded; simplicity left room for the products to stand out.
+**Less is more.** I avoided white space at first, so my early designs were crowded. Pulling back gave the products room.
 
-**Designing for non-crocheters.** The hardest part of the scarf designer was balancing what I know as a maker with what a shopper who has never held a hook would need and find intuitive. Every feature had to work without crochet vocabulary.
+**Designing for non-crocheters.** The hardest part was setting aside what I know as a maker. Every feature had to work without crochet vocabulary.
 
-**Next: building the customizer.** A tool like this would streamline my own custom hat orders, so next I want to build the designer out and test it with real customers, starting with hats.
+**Next: building it.** I want to build the designer and test it with real customers, starting with my own custom hat orders.
 
 </Section>

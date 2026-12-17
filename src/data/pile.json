@@ -8,104 +8,104 @@
   "items": [
     {
       "name": "carrot",
-      "left": -202,
-      "bottom": -54,
+      "left": -165,
+      "bottom": 221,
       "width": 66,
       "height": 180,
-      "rotate": -92.7
+      "rotate": -61.9
     },
     {
       "name": "peas",
-      "left": -479,
-      "bottom": 0,
+      "left": -603,
+      "bottom": 28,
       "width": 170,
       "height": 79,
-      "rotate": -3.1
+      "rotate": -49.9
     },
     {
       "name": "blueberry-3",
-      "left": -308,
-      "bottom": 1,
+      "left": -16,
+      "bottom": 264,
       "width": 48,
       "height": 48,
-      "rotate": 66.9
+      "rotate": 142.2
     },
     {
       "name": "flower",
-      "left": 12,
-      "bottom": 317,
+      "left": -464,
+      "bottom": -10,
       "width": 205,
       "height": 210,
-      "rotate": 13.3
+      "rotate": 20.9
     },
     {
       "name": "blueberry-2",
-      "left": -121,
+      "left": 585,
       "bottom": 0,
       "width": 50,
       "height": 52,
-      "rotate": 15
+      "rotate": -22.5
     },
     {
       "name": "orange",
-      "left": -80,
-      "bottom": 0,
+      "left": -319,
+      "bottom": 144,
       "width": 170,
       "height": 180,
-      "rotate": 0.3
+      "rotate": 27.4
     },
     {
       "name": "peach",
-      "left": 92,
-      "bottom": 0,
+      "left": -34,
+      "bottom": -2,
       "width": 180,
       "height": 170,
-      "rotate": -11.4
+      "rotate": 25.7
     },
     {
       "name": "lemon",
-      "left": 269,
-      "bottom": -1,
+      "left": 392,
+      "bottom": 4,
       "width": 190,
       "height": 156,
-      "rotate": -3.7
+      "rotate": 15.6
     },
     {
       "name": "tomato",
-      "left": 447,
-      "bottom": -3,
+      "left": 165,
+      "bottom": 4,
       "width": 250,
       "height": 237,
-      "rotate": -20
+      "rotate": 22.9
     },
     {
       "name": "avocado",
-      "left": 773,
-      "bottom": -24,
+      "left": -133,
+      "bottom": 122,
       "width": 150,
       "height": 183,
-      "rotate": 121.9
+      "rotate": 110.6
     },
     {
       "name": "star",
-      "left": 203,
-      "bottom": 320,
+      "left": -261,
+      "bottom": -5,
       "width": 195,
       "height": 185,
-      "rotate": -63.5
+      "rotate": 3.6
     },
     {
       "name": "blueberry-1",
-      "left": 992,
-      "bottom": -6,
+      "left": 17,
+      "bottom": 220,
       "width": 52,
       "height": 59,
-      "rotate": 127.4
+      "rotate": -168.6
     },
     {
       "name": "caterpillar",
-      "left": -75,
-      "bottom": 184,
+      "left": 3,
+      "bottom": 239,
       "width": 620,
       "height": 236,
       "rotate": 0
