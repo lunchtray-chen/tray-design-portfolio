@@ -7,8 +7,8 @@ export const about = {
   title: "Hey, I’m Tray!",
   lead: "Making visuals interactive, engaging, and truly fun.",
   paragraphs: [
-    "Currently working for Stanford's Arbor Live; previously a designer at Artifex Tinkers. I'm currently looking for product design, illustration, and UI/UX roles. Let's chat!",
-    "[A paragraph that’s more you: where you’re from, what you draw, what you’re learning, what you do on a Saturday.]",
+    "I’m a design student at Stanford who’s been drawing for nearly a decade. I'm mainly a designer and artist, but I also love 3D modeling, writing, crocheting, and game development.",
+    "Currently, I'm an officer for Stanford's Storyboard Club, a graphic designer for Arbor Live, and occasionally a live artist/poetry reciter for Stanford Modern Music Ensemble. I'm always looking for creative opportunities, so please contact me if you have a project in mind!",
   ],
   keywords: [
     { word: "Multidisciplinary", caption: "[Caption for “Multidisciplinary”]", tint: "sky" },

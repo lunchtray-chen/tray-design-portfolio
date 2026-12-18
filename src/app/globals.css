@@ -117,11 +117,21 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-footer__links a:hover { color: var(--white); }
 .site-footer__slash { color: var(--coral); padding: 0 16px; }
 .email-pill {
-  height: 84px; padding: 0 48px; border-radius: var(--r-pill); background: var(--cocoa); color: var(--paper);
+  position: relative; height: 84px; padding: 0 48px; border: 0; border-radius: var(--r-pill); background: var(--cocoa); color: var(--paper);
   font: 600 32px var(--font-sans); letter-spacing: -0.02em; display: flex; align-items: center; max-width: 100%;
-  white-space: nowrap; transition: transform .2s var(--ease-pop);
+  white-space: nowrap; cursor: pointer; transition: transform .2s var(--ease-pop);
 }
 .email-pill:hover { color: var(--paper); transform: scale(1.03); }
+.email-pill:active { transform: scale(.97); }
+.email-pill__address { display: flex; align-items: center; gap: .4em; transition: opacity .15s ease, transform .3s var(--ease-pop); }
+.email-pill__icon { width: .8em; height: .8em; flex: none; }
+/* "Copied!" pops in over the address, so the pill keeps its width. */
+.email-pill__copied {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .3s var(--ease-pop); pointer-events: none;
+}
+.email-pill[data-copied] .email-pill__address { opacity: 0; transform: scale(.9); }
+.email-pill[data-copied] .email-pill__copied { opacity: 1; transform: scale(1); }
 .site-footer__made {
   position: absolute; left: 0; right: 0; bottom: 20px;
   padding: 0 24px; text-align: center;

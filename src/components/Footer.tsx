@@ -1,10 +1,11 @@
 import { site, isExternal } from "@content/site";
+import { EmailPill } from "./EmailPill";
 
 const ext = (href: string) => (isExternal(href) || href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 /**
  * Footer = the top of the caterpillar's head: Tangerine dome + two Cocoa antennae, slogan curved along the top,
- * white links with Coral "blush" slashes, Cocoa email pill. On mobile the slogan moves above the head as a
+ * white links with Coral "blush" slashes, Cocoa email pill (click to copy). On mobile the slogan moves above the head as a
  * black heading and the dome is cropped narrower (DESIGN.md §9).
  */
 export function Footer() {
@@ -33,7 +34,7 @@ export function Footer() {
               </span>
             ))}
           </nav>
-          <a href={`mailto:${site.email}`} className="email-pill">{site.email} ↗</a>
+          <EmailPill email={site.email} />
         </div>
       </div>
       <p className="site-footer__made">{site.madeWith}</p>

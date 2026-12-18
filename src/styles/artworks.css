@@ -1,6 +1,6 @@
 /* Artworks: filters, masonry rows, cards, and the lightbox that shows a piece large. */
 
-.aw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding: 40px 0 32px; }
+.aw-head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px 0 32px; }
 .aw-filters { padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
 /* Masonry (ArtworksGallery.tsx places each piece in the shortest column; equal vertical gaps, tops don't line up).
    Before JS runs it's a plain grid with the same columns and gaps. */

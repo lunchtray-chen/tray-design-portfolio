@@ -10,15 +10,15 @@ export const site = {
   ],
   description: "Tray Chen — product designer and illustrator. Selected work, artworks and more.",
   url: "https://tray-design-portfolio.vercel.app", // ← update once you have a domain
-  email: "[you]@[domain].com",
+  email: "gtchen2@stanford.edu",
   slogan: "Let’s build something people love using.",
   madeWith: "Made with React and the power of friendship ✨",
   /** Footer uses lowercase labels; About's "Find me on" uses `label`. Resume lives in /public. */
   links: [
-    { id: "github", label: "GitHub", href: "#" },
-    { id: "artstation", label: "ArtStation", href: "#" },
     { id: "resume", label: "Resume", href: "/resume.pdf" },
     { id: "linkedin", label: "LinkedIn", href: "#" },
+    { id: "artstation", label: "ArtStation", href: "#" },
+    { id: "github", label: "GitHub", href: "#" },
   ],
 } as const;
 

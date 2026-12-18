@@ -3,9 +3,11 @@ import { Header } from "@/components/Header";
 import { ArtworksGallery } from "@/components/artworks/ArtworksGallery";
 import { artworks } from "@content/artworks";
 
+const LEAD = "All images shown drawn/created by me.";
+
 export const metadata: Metadata = {
   title: "Artworks",
-  description: "Illustrations, posters and the odd 3D render.",
+  description: LEAD,
 };
 
 export default function ArtworksPage() {
@@ -17,6 +19,7 @@ export default function ArtworksPage() {
       <main id="main" className="container">
         <section className="aw-head">
           <h1 className="t-display-96">Artworks</h1>
+          <p className="t-lead">{LEAD}</p>
         </section>
         <ArtworksGallery artworks={artworks} />
       </main>
