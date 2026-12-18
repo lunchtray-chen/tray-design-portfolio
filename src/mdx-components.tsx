@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
-import { Section, Callout, Impact, Row, Img, Caption, Decisions, Decision } from "@/components/mdx/blocks";
+import { Section, Callout, Impact, Row, Img, Caption, Decisions, Decision, Divider } from "@/components/mdx/blocks";
 import { Video } from "@/components/mdx/Video";
 import { Part, PartSwitcher } from "@/components/case-study/CaseStudyNav";
 
@@ -14,7 +14,7 @@ const components: MDXComponents = {
   a: ({ href = "", ...props }) =>
     href.startsWith("/") ? <Link href={href} className="cs-link" {...props} /> : <a href={href} className="cs-link" target="_blank" rel="noopener noreferrer" {...props} />,
   // Case-study blocks
-  Section, Callout, Impact, Row, Img, Video, Caption, Decisions, Decision, Part, PartSwitcher,
+  Section, Callout, Impact, Row, Img, Video, Caption, Decisions, Decision, Divider, Part, PartSwitcher,
 };
 
 export function useMDXComponents(): MDXComponents {

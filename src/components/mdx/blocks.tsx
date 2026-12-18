@@ -16,6 +16,14 @@ export function Section({ id, title, children }: { id: string; title?: string; t
   );
 }
 
+/**
+ * Separates the summary at the top of a study (overview + final designs) from the process below it: a line in the
+ * study's accent. Place it right after the final-designs section.
+ */
+export function Divider({ label = "The process" }: { label?: string }) {
+  return <hr className="cs-divider" aria-label={label} />;
+}
+
 /** "How might we…" callout in the project accent, with a shape in Tray's colours (one that shows up on the accent). */
 export function Callout({ children, shape, shapeColor, accent }: { children: ReactNode; shape?: ShapeName; shapeColor?: string; accent?: string }) {
   const pick = shape ?? shapesVisibleOn(`var(--${accent})`, ["star", "lemon", "flower"])[0];

@@ -38,7 +38,7 @@
   --section: 112px;
 
   /* Radii */
-  --r-pill: 999px; --r-card: 28px; --r-image: 18px; --r-tile: 12px;
+  --r-pill: 999px; --r-card: 28px; --r-image: 18px; --r-tile: 12px; --r-small: 4px;
 
   /* Layout */
   --page-max: 1280px;

@@ -43,7 +43,7 @@ dialog.lightbox {
 dialog.lightbox[open] { display: flex; align-items: center; justify-content: center; animation: lightbox-in .3s var(--ease-bloom); }
 dialog.lightbox::backdrop { background: transparent; }
 @keyframes lightbox-in { from { opacity: 0; } }
-.lightbox__stage { flex: 1; height: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.lightbox__stage { flex: 1; height: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 80px; }
 .lightbox__figure {
   margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0;
   /* As wide as fits: the screen height (less room for the caption and padding) times the piece's ratio. */
@@ -58,7 +58,6 @@ dialog.lightbox::backdrop { background: transparent; }
 .lightbox__titles { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .lightbox__title { font: 500 18px var(--font-sans); }
 .lightbox__desc { font-size: 14px; line-height: 1.5; color: var(--gray-300); }
-.lightbox__meta { flex: none; font: 500 14px/1.5 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--gray-300); }
 .lightbox__btn {
   flex: none; width: 56px; height: 56px; border-radius: var(--r-pill); border: 0; background: var(--paper); color: var(--ink);
   display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s var(--ease-pop);
@@ -66,18 +65,23 @@ dialog.lightbox::backdrop { background: transparent; }
 .lightbox__btn:hover { transform: scale(1.06); }
 .lightbox__btn:focus-visible { outline-color: var(--white); }
 .lightbox__close { position: absolute; top: 24px; right: 24px; z-index: 1; width: 48px; height: 48px; }
+/* The arrows are pinned to the screen's edges, so they stay put whatever the piece's shape. */
+.lightbox__prev, .lightbox__next { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; }
+.lightbox__prev { left: 24px; }
+.lightbox__next { right: 24px; }
 
 @media (max-width: 639px) {
   /* Phone: two columns, features span both (DESIGN.md §9). */
   .aw-gallery { --aw-cols: 2; gap: 32px 12px; }
   .artwork-feature { padding: 16px 16px 24px; gap: 16px; }
   .artwork-caption__title { font-size: 14px; }
-  /* Phone: the arrows sit in a row under the piece. */
-  .lightbox { padding: 72px 16px 16px; }
-  .lightbox__stage { display: grid; grid-template: "fig fig" auto "prev next" auto / 1fr 1fr; align-content: center; gap: 16px; }
-  .lightbox__figure { grid-area: fig; justify-self: center; width: min(100%, calc((100dvh - 260px) * var(--ar))); }
-  .lightbox__prev { grid-area: prev; justify-self: end; }
-  .lightbox__next { grid-area: next; justify-self: start; }
+  .lightbox { padding: 72px 16px 88px; }
+  .lightbox__stage { padding: 0; }
+  .lightbox__figure { width: min(100%, calc((100dvh - 260px) * var(--ar))); }
+  /* Phone: the arrows sit in the bottom corners. */
+  .lightbox__prev, .lightbox__next { top: auto; bottom: 16px; translate: none; }
+  .lightbox__prev { left: 16px; }
+  .lightbox__next { right: 16px; }
   .lightbox__close { top: 16px; right: 16px; }
   .lightbox__caption { flex-direction: column; gap: 8px; }
 }

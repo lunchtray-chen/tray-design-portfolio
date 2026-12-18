@@ -149,7 +149,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 | Where | Behaviour |
 |---|---|
 | Hero name (`NameHover`) | Hovered letter swaps to a random symbol `& % ★ @ # * ✦ ? § ¶ ♥ +` in Tangerine/Teal/Golden/Coral/Avocado, tilted ±15°, pop easing; reverts 0.9s after leave |
-| Artwork cards & featured artworks | Hover: image scales 1.02. Click → **lightbox**: the piece as large as fits (12px radius) over a see-through Charcoal veil (86%), title (18/500) + one line (14, Gray 300) + year (label, 14) under it; round 56px Paper ← / → buttons either side (under the piece on phones), 48px close top-right. Arrow keys, swipe, Esc and backdrop click work; steps through the visible (filtered) pieces in page order and wraps. Opens with a .3s fade; switching pieces fades/scales from .98 |
+| Artwork cards & featured artworks | Hover: image scales 1.02. Click → **lightbox**: the piece as large as fits (4px radius, `--r-small`) over a see-through Charcoal veil (86%), title (18/500) + one line (14, Gray 300) under it; round 56px Paper ← / → buttons pinned to the screen's left and right edges (bottom corners on phones), so they don't move between pieces, 48px close top-right. Arrow keys, swipe, Esc and backdrop click work; steps through the visible (filtered) pieces in page order and wraps. Opens with a .3s fade; switching pieces fades/scales from .98 |
 | Case-study side nav | Sticky ≥900px; scroll-spy highlights the current section with the accent star; links smooth-scroll |
 | Tabbed case study | Part switcher (under Overview) and side "Parts" list both swap the middle content + TOC; side list also scrolls to the switcher |
 | About keywords | Chip selection swaps the portrait/drawing and caption |

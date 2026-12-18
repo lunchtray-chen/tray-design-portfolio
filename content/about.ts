@@ -4,17 +4,17 @@
 export type Keyword = { word: string; image?: string; alt?: string; caption: string; tint: "sky" | "tangerine" | "golden" | "coral" | "teal" | "avocado" };
 
 export const about = {
-  title: "Hi, I’m Tray.",
-  lead: "[One sentence on what you do and who you do it for.]",
+  title: "Hey, I’m Tray!",
+  lead: "Making visuals interactive, engaging, and truly fun.",
   paragraphs: [
-    "[A paragraph on how you work: how you approach problems, who you like working with, what you care about getting right.]",
+    "Currently working for Stanford's Arbor Live; previously a designer at Artifex Tinkers. I'm currently looking for product design, illustration, and UI/UX roles. Let's chat!",
     "[A paragraph that’s more you: where you’re from, what you draw, what you’re learning, what you do on a Saturday.]",
   ],
   keywords: [
     { word: "Multidisciplinary", caption: "[Caption for “Multidisciplinary”]", tint: "sky" },
     { word: "A Poet", caption: "[Caption for “A Poet”]", tint: "tangerine" },
-    { word: "Always Making Things", caption: "[Caption for “Always Making Things”]", tint: "golden" },
-    { word: "A Lover Of My Friends", caption: "[Caption for “A Lover Of My Friends”]", tint: "coral" },
+    { word: "An Artist", caption: "[Caption for “Always Making Things”]", tint: "golden" },
+    { word: "Lin-Manuel Miranda", caption: "[Caption for “A Lover Of My Friends”]", tint: "coral" },
   ] satisfies Keyword[] as Keyword[],
   /** Illustration in the bottom-right of the "Find me on" block. */
   findMeImage: undefined as string | undefined,
@@ -22,6 +22,6 @@ export const about = {
     { year: "2026", org: "Stanford Arbor Live", role: "Graphic Designer" },
     { year: "2026", org: "Artifex Tinkers", role: "Product Design Intern" },
     { year: "2025", org: "Quantum AI Institute", role: "Product Design Intern" },
-    { year: "2024", org: "[School]", role: "[Degree]" },
+    { year: "2024", org: "Stanford University", role: "B.S. Design + AI/Digital UX" },
   ],
 };

@@ -15,7 +15,8 @@ export function NextProjectCard({ current, next }: { current: Project; next: Pro
           <div className="next-card__text">
             <span className="t-label">Next project</span>
             <span className="t-display-44">{next.title}</span>
-            <span className="next-card__line"><Arrowed>{next.oneLiner}</Arrowed></span>
+            <span className="next-card__line">{next.oneLiner}</span>
+            <span className="next-card__cta"><Arrowed>Read the next one</Arrowed></span>
           </div>
           <div className="next-card__media">
             <ImageSlot src={publicCover(next)} alt={next.coverAlt} aspect="16 / 10" tone="on-accent"

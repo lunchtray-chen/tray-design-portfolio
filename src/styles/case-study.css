@@ -8,7 +8,7 @@
 .cs-hero__back:hover { color: inherit; }
 .cs-hero__meta { display: flex; flex-wrap: wrap; gap: 24px 48px; padding-top: 16px; }
 .cs-hero__meta > div { display: flex; flex-direction: column; gap: 8px; }
-.cs-hero__meta dt { color: inherit; }
+.cs-hero__meta dt { color: inherit; font-weight: 600; }
 .cs-hero__meta dd { font-size: 16px; }
 
 .cs-cover { position: relative; margin-top: -140px; }
@@ -43,6 +43,9 @@
 .cs-section { display: flex; flex-direction: column; gap: 24px; padding: 48px 0 64px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
 .cs-article > .cs-section:first-child { border-top: 0; }
 .cs-part > .cs-section:first-child { padding-top: 0; border-top: 0; }
+/* <Divider />: summary above, process below. A line in the accent; replaces the next section's line. */
+.cs-divider { height: 2px; margin: 16px 0 24px; border: 0; border-radius: var(--r-pill); background: var(--accent); }
+.cs-divider + .cs-section { border-top: 0; }
 .cs-part[hidden] { display: none; }
 .cs-caption { font-size: 14px; color: var(--gray-500); }
 .cs-list { margin: 0; padding-left: 1.2em; font-size: 18px; line-height: 1.65; color: var(--gray-600); }
@@ -110,7 +113,8 @@
 .next-card:hover { color: var(--on-accent); }
 .next-card__text { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .next-card__text .t-label { color: inherit; }
-.next-card__line { font-size: 16px; line-height: 1.6; padding-top: 8px; }
+.next-card__line { font-size: 16px; line-height: 1.6; }
+.next-card__cta { font-size: 16px; font-weight: 500; }
 .next-card__media { flex: 1 1 360px; min-width: 0; }
 .next-card:hover .image-slot img { transform: scale(1.02); }
 

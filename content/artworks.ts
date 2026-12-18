@@ -35,7 +35,7 @@ export const MEDIUM_FILTERS: { id: Medium | "all"; label: string }[] = [
 
 const POSTER = "5100 / 6600"; // 8.5 × 11 in
 const arbor = (file: string, title: string, alt: string, description: string): Artwork => ({
-  title, year: "2026", medium: "graphic", image: `/images/artworks/${file}.webp`, aspect: POSTER, alt, description,
+  title: `Arbor ${title}`, year: "2026", medium: "graphic", image: `/images/artworks/${file}.webp`, aspect: POSTER, alt, description,
 });
 
 const sketch = (n: number, aspect: string, title: string, alt: string, description = "A page from my digital sketchbook."): Artwork => ({

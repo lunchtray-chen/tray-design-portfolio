@@ -89,10 +89,10 @@ export function Lightbox({ items, index, onIndex, onClose }: {
         )}
         <figure key={index} className="lightbox__figure" style={{ ["--ar" as string]: ratio(art) }}>
           <div className="lightbox__media">
-            <ImageSlot src={art.image} alt="" aspect={art.aspect} label={mediumLabel(art)} tone="dark" radius="var(--r-tile)"
+            <ImageSlot src={art.image} alt="" aspect={art.aspect} label={mediumLabel(art)} tone="dark" radius="var(--r-small)"
               sizes={art.featured ? FEATURE_SIZES : CARD_SIZES} eager />
             {art.image && (
-              <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} tone="none" radius="var(--r-tile)"
+              <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} tone="none" radius="var(--r-small)"
                 className="lightbox__sharp" sizes={`${shownWidth(art)}px`} eager />
             )}
           </div>
@@ -101,7 +101,6 @@ export function Lightbox({ items, index, onIndex, onClose }: {
               <span className="lightbox__title">{art.title}</span>
               <span className="lightbox__desc">{art.description}</span>
             </div>
-            <span className="lightbox__meta">{art.year}</span>
           </figcaption>
         </figure>
         {n > 1 && (
