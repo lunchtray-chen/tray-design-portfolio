@@ -28,7 +28,7 @@
 .artwork-feature__sep { color: var(--on-accent-faint); font-weight: 400; }
 .artwork-feature__details { color: var(--on-accent-soft); font-weight: 400; }
 .artwork-feature__line { font-size: 16px; line-height: 1.6; }
-.artwork-feature__year { font: 400 18px var(--font-mono); flex: none; }
+.artwork-feature__year { font: 400 18px var(--font-sans); font-variant-numeric: tabular-nums; flex: none; }
 .artwork-feature:hover .image-slot img { transform: scale(1.02); }
 
 /* Lightbox (Lightbox.tsx): the piece as large as fits, caption under it, round Paper controls, over a see-through
@@ -58,7 +58,7 @@ dialog.lightbox::backdrop { background: transparent; }
 .lightbox__titles { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .lightbox__title { font: 500 18px var(--font-sans); }
 .lightbox__desc { font-size: 14px; line-height: 1.5; color: var(--gray-300); }
-.lightbox__meta { flex: none; font: 400 12px/1.5 var(--font-mono); letter-spacing: .06em; color: var(--gray-300); }
+.lightbox__meta { flex: none; font: 500 14px/1.5 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--gray-300); }
 .lightbox__btn {
   flex: none; width: 56px; height: 56px; border-radius: var(--r-pill); border: 0; background: var(--paper); color: var(--ink);
   display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s var(--ease-pop);

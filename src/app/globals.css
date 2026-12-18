@@ -90,7 +90,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 
 .lock-badge {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
-  font: 400 12px/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500);
+  font: 500 14px/1.5 var(--font-sans); color: var(--gray-500);
 }
 .featured-block .lock-badge { color: var(--on-accent-soft); }
 
@@ -125,7 +125,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .site-footer__made {
   position: absolute; left: 0; right: 0; bottom: 20px;
   padding: 0 24px; text-align: center;
-  font: 400 12px var(--font-mono); letter-spacing: .06em; color: var(--ink);
+  font: 400 14px var(--font-sans); color: var(--ink);
 }
 
 @media (max-width: 639px) {

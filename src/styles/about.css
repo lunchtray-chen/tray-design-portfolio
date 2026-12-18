@@ -27,7 +27,7 @@
 .xp { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .xp th, .xp td { border-bottom: 1px solid var(--line); padding: 16px 0; text-align: left; vertical-align: top; font-size: 16px; line-height: 1.5; font-weight: 400; }
 .xp tr:last-child th, .xp tr:last-child td { border-bottom: 0; }
-.xp__year { width: 16%; color: var(--gray-500); font: 400 12px/2 var(--font-mono) !important; letter-spacing: .06em; }
+.xp__year { width: 16%; color: var(--gray-500); font: 500 14px/24px var(--font-sans) !important; font-variant-numeric: tabular-nums; }
 .xp__org { width: 38%; font-weight: 500 !important; padding-right: 16px !important; }
 .xp__role { width: 46%; color: var(--gray-600); }
 

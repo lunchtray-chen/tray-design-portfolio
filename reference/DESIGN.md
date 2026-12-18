@@ -63,8 +63,8 @@ Charcoal `#222222` / `#2A2A2A` (panels/slots on dark) · Cocoa `#4A2418` (email 
 
 ## 3. Typography
 
-Three families only (Google Fonts): **Funnel Display** (headings), **Funnel Sans** (body/UI),
-**Google Sans Code** (labels).
+Two families only (Google Fonts): **Funnel Display** (headings) and **Funnel Sans** (body, UI and labels).
+No mono font and no all-caps text: labels are sentence case.
 
 | Token | Font | Size / line-height | Weight | Tracking | Used for |
 |---|---|---|---|---|---|
@@ -76,13 +76,13 @@ Three families only (Google Fonts): **Funnel Display** (headings), **Funnel Sans
 | body | Sans | 18 / 1.65 | 400 | — | Paragraphs (Gray 600) |
 | small | Sans | 16 / 1.6 | 400–500 | — | Nav, captions, one-liners, text links (500) |
 | fine | Sans | 14 / 1.5 | 400 | — | Image-slot labels, card-back descriptions, table text |
-| label | Code | 12 | 400 | 0.06em, UPPERCASE | Eyebrows, numbers, years, metadata |
+| label | Sans | 14 / 1.5 | 500 | — (tabular numbers) | Eyebrows, numbers, years, metadata, in Gray 500 |
 | — | Sans | 32 | 600 | −0.02em | Footer email pill only |
 | — | Sans | 18 | 600 | — | Footer links, "Find me on" pills |
 
 **Project title format:** `Name / Type Year` — name in Ink 500, then a Gray 400 "/" and the
 type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards use `Title … YEAR`
-(title left 16/500, year right in mono 12; featured cards: 28 / 18).
+(title left 16/500, year right as a label (14); featured cards: 28 / 18).
 
 ---
 
@@ -113,7 +113,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
   segments, 60px tall, 22px Funnel Display; selected = Tangerine fill, white text.
 - **Featured project block** — Tangerine, 28 radius, text left (title 44, one-liner, "Read case study →"),
   16:9 screenshot right on the tangerine tint.
-- **Project card** — 16:9 image (18 radius), title row `Name / Type Year` (28) + mono number right, one-liner (16, Gray 600).
+- **Project card** — 16:9 image (18 radius), title row `Name / Type Year` (28) + label right, one-liner (16, Gray 600).
 - **Artworks strip** (homepage) — black tile with six hand-drawn shapes on coloured squares, "Artworks" 44px, "See it all →".
 - **Callout** — accent block, 28 radius, small shape + 22px question.
 - **Impact panel** — accent block, two big numbers (96) each with a small shape above; inside the article column.
@@ -149,7 +149,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 | Where | Behaviour |
 |---|---|
 | Hero name (`NameHover`) | Hovered letter swaps to a random symbol `& % ★ @ # * ✦ ? § ¶ ♥ +` in Tangerine/Teal/Golden/Coral/Avocado, tilted ±15°, pop easing; reverts 0.9s after leave |
-| Artwork cards & featured artworks | Hover: image scales 1.02. Click → **lightbox**: the piece as large as fits (12px radius) over a see-through Charcoal veil (86%), title (18/500) + one line (14, Gray 300) + year (mono 12) under it; round 56px Paper ← / → buttons either side (under the piece on phones), 48px close top-right. Arrow keys, swipe, Esc and backdrop click work; steps through the visible (filtered) pieces in page order and wraps. Opens with a .3s fade; switching pieces fades/scales from .98 |
+| Artwork cards & featured artworks | Hover: image scales 1.02. Click → **lightbox**: the piece as large as fits (12px radius) over a see-through Charcoal veil (86%), title (18/500) + one line (14, Gray 300) + year (label, 14) under it; round 56px Paper ← / → buttons either side (under the piece on phones), 48px close top-right. Arrow keys, swipe, Esc and backdrop click work; steps through the visible (filtered) pieces in page order and wraps. Opens with a .3s fade; switching pieces fades/scales from .98 |
 | Case-study side nav | Sticky ≥900px; scroll-spy highlights the current section with the accent star; links smooth-scroll |
 | Tabbed case study | Part switcher (under Overview) and side "Parts" list both swap the middle content + TOC; side list also scrolls to the switcher |
 | About keywords | Chip selection swaps the portrait/drawing and caption |
@@ -186,7 +186,7 @@ Suggested breakpoint: **< 640px = mobile**. Case-study side column becomes hidde
 | 18 Sans (body) | **16** | Paragraphs |
 | 16 Sans | 14 | Artworks gallery captions only |
 | 32 Sans (email pill) | **20** | Footer email pill (60px tall) |
-| 12 Mono | 12 | Labels (unchanged) |
+| 14 Sans label | 14 | Labels (unchanged) |
 
 **Space & radius on mobile:** same scale (4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 · 80 · 112); section rhythm
 **64px** instead of 112; container gutter 20–24px. Radii shrink to **20** cards · **12** images · **8** tiles · pill.

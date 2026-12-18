@@ -71,7 +71,7 @@
 
 .decisions { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-direction: column; gap: 32px; counter-reset: decision; }
 .decisions > li { display: flex; gap: 24px; counter-increment: decision; }
-.decisions__n { flex: 0 0 40px; font: 400 12px var(--font-mono); letter-spacing: .06em; color: var(--accent-deep); padding-top: 4px; }
+.decisions__n { flex: 0 0 40px; font: 500 14px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--accent-deep); padding-top: 3px; }
 .decisions__n::before { content: counter(decision, decimal-leading-zero); }
 .decisions__body { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
 .decisions__title { font-size: 18px; font-weight: 500; }
