@@ -23,7 +23,7 @@ export default function UnlockPage({ searchParams }: PageProps<"/unlock">) {
           <Shape name="tomato" size={56} rotate={-8} />
           <h1 className="t-display-44">This one’s under wraps.</h1>
           <p className="t-body">
-            This case study covers work under NDA. Enter the password to read it — or email{" "}
+            This case study covers work under NDA. Enter the password to read it, or email{" "}
             <a href={`mailto:${site.email}`} className="cs-link">{site.email}</a> and I’ll send it over.
           </p>
           <Suspense fallback={<UnlockForm next="/" />}>

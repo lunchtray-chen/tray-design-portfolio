@@ -8,7 +8,7 @@ export const site = {
     "I'm a Stanford design student assembling truly fun and interactive visual experiences.",
     "Currently looking for product design, illustration, and UI/UX roles. Let's chat!",
   ],
-  description: "Tray Chen — product designer and illustrator. Selected work, artworks and more.",
+  description: "Tray Chen - product designer and illustrator. Selected work, artworks and more.",
   url: "https://tray-design-portfolio.vercel.app", // ← update once you have a domain
   email: "gtchen2@stanford.edu",
   slogan: "Let’s build something people love using.",

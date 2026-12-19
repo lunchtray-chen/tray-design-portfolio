@@ -16,7 +16,7 @@ const sans = Funnel_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], va
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Works`, template: `${site.name} — %s` },
+  title: { default: `${site.name} - Works`, template: `${site.name} - %s` },
   description: site.description,
   openGraph: { type: "website", siteName: site.name },
 };

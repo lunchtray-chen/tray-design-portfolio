@@ -11,7 +11,7 @@ export async function unlock(_prev: UnlockState, formData: FormData): Promise<Un
   if (!(await checkPassword(password))) {
     // A small delay makes guessing slower without needing a rate-limit store.
     await new Promise((r) => setTimeout(r, 600));
-    return { error: "That’s not it — try again, or email me for access." };
+    return { error: "That’s not it. Try again, or email me for access." };
   }
   (await cookies()).set(UNLOCK_COOKIE, await createUnlockToken(), {
     httpOnly: true,
