@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "caterpillar:build": "node scripts/build-caterpillar.mjs",
     "shapes:build": "node scripts/build-shapes.mjs",
+    "deploy": "npx vercel --prod",
     "test": "vitest run"
   },
   "dependencies": {

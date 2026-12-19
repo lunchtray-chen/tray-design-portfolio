@@ -46,3 +46,7 @@ next-env.d.ts
 
 # source slide decks (kept local)
 /reference/case-study-reference/
+
+# protected case-study images and clips: local only, never pushed (see CLAUDE.md)
+/private/work/**
+!/private/work/.gitkeep

@@ -1,0 +1,7 @@
+# Used by `vercel --prod` instead of .gitignore, so private/work/ (gitignored, never on GitHub) is uploaded.
+node_modules
+.next
+.env*
+.DS_Store
+*.tsbuildinfo
+/reference/case-study-reference
