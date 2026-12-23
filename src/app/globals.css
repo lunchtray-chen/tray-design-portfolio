@@ -3,6 +3,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); }
+/* Text highlight: the study's accent tint inside a case study (or a project card), tangerine everywhere else. */
+::selection { background: var(--accent-tint, var(--tangerine-tint)); color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--ink); }
 button { font: inherit; color: inherit; }
@@ -153,4 +155,5 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 
 /* Case-study entry wipe (BloomLink.tsx): a blob in the study's accent covers the screen while the page changes. */
 .bloom-wipe { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: auto; }
+.bloom-wipe canvas { display: block; width: 100%; height: 100%; }
 .bloom-wipe svg { position: absolute; overflow: visible; transform: scale(0); will-change: transform; }
