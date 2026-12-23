@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { ShapeSprite } from "@/components/Shape";
 import { Footer } from "@/components/Footer";
+import { PartBoot } from "@/components/case-study/PartBoot";
 import { site } from "@content/site";
 import "@/styles/tokens.css";
 import "./globals.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // top of a new page is instant instead of a visible scroll.
     <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body>
+        <PartBoot />
         <a href="#main" className="skip-link">Skip to content</a>
         <ShapeSprite />
         <div className="page">

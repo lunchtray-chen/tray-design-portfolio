@@ -7,7 +7,6 @@ import { CaseStudyLightbox } from "@/components/case-study/CaseStudyLightbox";
 import protectedSlugs from "@/generated/protected.json";
 import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
 import { CaseStudyProvider } from "@/components/case-study/CaseStudyContext";
-import { PartBoot } from "@/components/case-study/PartBoot";
 import { CaseStudyNav } from "@/components/case-study/CaseStudyNav";
 import { NextProjectCard } from "@/components/case-study/NextProjectCard";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -48,7 +47,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <div id="top" className="case-study" style={accentVars(project.accent)}>
       <CaseStudyLightbox />
-      {project.parts.length > 1 && <PartBoot ids={project.parts.map((p) => p.id)} />}
       <CaseStudyHero project={project} />
       {/* Everything under the hero, as one sheet: entering from a card it slides up into place (BloomLink). */}
       <div className="cs-sheet">
