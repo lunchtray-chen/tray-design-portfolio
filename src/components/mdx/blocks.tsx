@@ -1,4 +1,4 @@
-import { Children, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Shape, shapesVisibleOn, type ShapeName } from "../Shape";
 import { ImageSlot } from "../ImageSlot";
 
@@ -61,16 +61,35 @@ export function Impact({ id = "impact", items, accent }: { id?: string; toc?: st
 }
 
 /** Images side by side; they wrap when narrower than `min` px. On mobile, phone screenshots go 2-up. */
+// The article column (case-study.css: .cs-article max-width, .cs-row gap) and roughly its width on a phone.
+const ARTICLE = { max: 820, gap: 16, phone: 342 };
+
+/** How wide each cell of a row ends up, as an <img> `sizes`, so images in a row don't load at full column width. */
+function rowSizes(cells: number, min: number) {
+  const fit = (width: number, basis: number) => Math.max(1, Math.min(cells, Math.floor((width + ARTICLE.gap) / (basis + ARTICLE.gap))));
+  const cols = fit(ARTICLE.max, min);
+  const px = Math.ceil((ARTICLE.max - ARTICLE.gap * (cols - 1)) / cols);
+  const phoneCols = fit(ARTICLE.phone, min * 0.7); // phones shrink the basis (case-study.css)
+  return `(max-width: 639px) ${Math.ceil(100 / phoneCols)}vw, ${px}px`;
+}
+
 export function Row({ children, min = 200 }: { children: ReactNode; min?: number }) {
+  const sizes = rowSizes(Children.toArray(children).filter(Boolean).length, min);
   return (
     <div className="cs-row" style={{ ["--row-min" as string]: `${min}px` }}>
-      {Children.map(children, (c) => c && <div className="cs-row__cell">{c}</div>)}
+      {Children.map(children, (c) => c && (
+        <div className="cs-row__cell">
+          {isValidElement(c) && c.type === Img ? cloneElement(c as ReactElement<ImgProps>, { sizes }) : c}
+        </div>
+      ))}
     </div>
   );
 }
 
-/** An image (or labelled placeholder when `src` is omitted). */
-export function Img(props: { src?: string; alt?: string; label?: string; aspect?: string; priority?: boolean }) {
+type ImgProps = { src?: string; alt?: string; label?: string; aspect?: string; priority?: boolean; sizes?: string };
+
+/** An image (or labelled placeholder when `src` is omitted). Inside a <Row> it's told its cell's width. */
+export function Img(props: ImgProps) {
   return <ImageSlot {...props} />;
 }
 

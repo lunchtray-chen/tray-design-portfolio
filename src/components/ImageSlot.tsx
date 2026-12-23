@@ -1,10 +1,14 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { MediaImage } from "./MediaImage";
+
+/** Protected photos are resized by the /media route; GIFs (animation) and SVGs are sent as they are. */
+const resizable = (src: string) => src.startsWith("/media/") && /\.(png|jpe?g|webp|avif)$/i.test(src);
 
 /**
  * An image in a fixed aspect-ratio box. With no `src` it renders the labelled placeholder slot from the screens
- * (Surface, or the section accent's tint via `tone`). Protected images (`/media/...`) skip the optimizer because
- * it can't see the unlock cookie.
+ * (Surface, or the section accent's tint via `tone`). Protected images (`/media/...`) skip Next's optimizer, which
+ * can't see the unlock cookie, and are resized by the /media route instead.
  */
 export function ImageSlot({
   src, alt = "", label, aspect = "16 / 9", tone = "surface", sizes = "(max-width: 900px) 100vw, 820px",
@@ -20,7 +24,9 @@ export function ImageSlot({
       style={{ aspectRatio: aspect, borderRadius: radius, ...style }}
       data-picture-slot={src ? undefined : ""}
     >
-      {src ? (
+      {src && resizable(src) ? (
+        <MediaImage src={src} alt={alt} fill sizes={sizes} priority={priority} loading={eager ? "eager" : undefined} style={{ objectFit: "cover" }} />
+      ) : src ? (
         <Image
           src={src}
           alt={alt}
