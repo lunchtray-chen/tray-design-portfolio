@@ -37,8 +37,10 @@
   --s-40: 40px; --s-48: 48px; --s-64: 64px; --s-80: 80px; --s-112: 112px;
   --section: 112px;
 
-  /* Radii */
-  --r-pill: 999px; --r-card: 28px; --r-image: 18px; --r-tile: 12px; --r-small: 4px;
+  /* Radius: one size for every standalone rectangle (cards, colour blocks, images, video), a smaller one for a
+     rectangle nested inside a card, 4px for the smallest pieces. Cards set --r-image to --r-tile for what's inside
+     them (globals.css), so nested images follow automatically. Pills are buttons, chips and switchers. */
+  --r-pill: 999px; --r-card: 12px; --r-image: var(--r-card); --r-tile: 6px; --r-small: 4px;
 
   /* Layout */
   --page-max: 1280px;
@@ -49,10 +51,9 @@
   --ease-pop: cubic-bezier(.4,1.8,.6,1);
 }
 
-/* Mobile (DESIGN.md §9): radii shrink, section rhythm 64 */
+/* Mobile (DESIGN.md §9): section rhythm 64 (radii stay the same) */
 @media (max-width: 639px) {
   :root {
-    --r-card: 20px; --r-image: 12px; --r-tile: 8px;
     --section: 64px;
   }
 }

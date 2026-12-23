@@ -16,7 +16,7 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .container { width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- Accessibility (DESIGN.md §8: "not yet designed — add these") ---------- */
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-small); }
 .cs-hero :focus-visible, .featured-block:focus-visible, .featured-block :focus-visible, .next-card:focus-visible,
 .artworks-strip:focus-visible, .site-footer :focus-visible, .find-me :focus-visible, .artwork-feature:focus-visible { outline-color: var(--white); }
 .skip-link {
@@ -59,6 +59,8 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .project-title--on-accent .project-title__sep { color: var(--on-accent-faint); }
 .project-title--on-accent .project-title__meta { color: var(--on-accent-soft); }
 
+/* An image inside a card is nested, so it takes the smaller radius. */
+.featured-block, .next-card, .artwork-feature, .find-me, .artworks-strip { --r-image: var(--r-tile); }
 .image-slot { position: relative; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 14px; text-align: center; }
 .image-slot--surface { background: var(--surface); color: var(--gray-500); }
 .image-slot--tint { background: var(--accent-tint, var(--surface)); color: var(--accent-deep, var(--gray-500)); }

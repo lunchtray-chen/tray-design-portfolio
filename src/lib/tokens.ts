@@ -21,6 +21,6 @@ export const fonts = {
 };
 export const typeScale = { display: [96, 44, 32, 22], sans: [22, 18, 16, 14] };
 export const space = [4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 112];
-export const radius = { pill: 999, card: 28, image: 18, tile: 12 };
+export const radius = { pill: 999, card: 12, image: 12, tile: 6, small: 4 };
 /** Order the 12 artwork cards cycle through when they bloom. */
 export const bloomCycle: AccentName[] = ["tangerine", "teal", "golden", "sky", "avocado", "coral"];

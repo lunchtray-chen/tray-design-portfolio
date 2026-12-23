@@ -88,7 +88,7 @@
   flex: 3 1 560px; min-width: 0; border-radius: var(--r-image); background: var(--charcoal); padding: 24px;
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;
 }
-.artworks-strip__tile { aspect-ratio: 1; border-radius: var(--r-tile); display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease-pop); }
+.artworks-strip__tile { aspect-ratio: 1; border-radius: var(--r-small); display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease-pop); }
 .artworks-strip:hover .artworks-strip__tile:nth-child(odd) { transform: rotate(-4deg); }
 .artworks-strip:hover .artworks-strip__tile:nth-child(even) { transform: rotate(4deg); }
 

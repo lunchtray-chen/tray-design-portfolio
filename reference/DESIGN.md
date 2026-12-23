@@ -94,7 +94,7 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
   Line divider, **48px** to its heading, **32px** heading→content.
 - **Grids with captions:** 48px row gap, 24px column gap.
 - **Header→first content:** 40px (homepage hero: 80px, it's taller on purpose).
-- **Radius:** pill 999 (buttons, chips, switcher) · **28** cards/colour blocks · **18** images · **12** small tiles.
+- **Radius:** pill 999 (buttons, chips, switcher) · **12** every standalone rectangle (cards, colour blocks, images, video) · **6** a rectangle nested inside a card (its image, a panel) and small tiles · **4** the smallest pieces (lightbox, strip tiles, focus ring). Same on mobile.
 - **Dividers are rare.** Only between real sections, the Experience table and the case-study side nav.
   Lists (e.g. "Three decisions") use space, not lines.
 
@@ -111,15 +111,15 @@ type-and-year in Gray 500 at weight 400 (on accents: soft white). Artworks cards
 - **Chips** (Artworks filters, About keywords) — 44px pill, White + Line border, 14/500; selected = Ink fill, Paper text.
 - **Part switcher** (tabbed case study only) — one long white pill track with a hairline; three equal
   segments, 60px tall, 22px Funnel Display; selected = Tangerine fill, white text.
-- **Featured project block** — Tangerine, 28 radius, text left (title 44, one-liner, "Read case study →"),
+- **Featured project block** — Tangerine, 12 radius (its image 6), text left (title 44, one-liner, "Read case study →"),
   16:9 screenshot right on the tangerine tint.
-- **Project card** — 16:9 image (18 radius), title row `Name / Type Year` (28) + label right, one-liner (16, Gray 600).
+- **Project card** — 16:9 image (12 radius), title row `Name / Type Year` (28) + label right, one-liner (16, Gray 600).
 - **Artworks strip** (homepage) — black tile with six hand-drawn shapes on coloured squares, "Artworks" 44px, "See it all →".
-- **Callout** — accent block, 28 radius, small shape + 22px question.
+- **Callout** — accent block, 12 radius, small shape + 22px question.
 - **Impact panel** — accent block, two big numbers (96) each with a small shape above; inside the article column.
 - **Next-project card** — full width under the article, a *different* accent, label · 44px name · one-liner →, 16:10 cover.
 - **"Find me on"** — Tangerine block, white 44px heading, cream pills (18/600 Ink, "↗"), illustration slot bottom-right.
-- **Image slot** — Surface or the section accent's tint, 18 radius, 14px label (replace with real images).
+- **Image slot** — Surface or the section accent's tint, 12 radius (6 inside a card), 14px label (replace with real images).
 
 ---
 
@@ -189,7 +189,7 @@ Suggested breakpoint: **< 640px = mobile**. Case-study side column becomes hidde
 | 14 Sans label | 14 | Labels (unchanged) |
 
 **Space & radius on mobile:** same scale (4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 · 80 · 112); section rhythm
-**64px** instead of 112; container gutter 20–24px. Radii shrink to **20** cards · **12** images · **8** tiles · pill.
+**64px** instead of 112; container gutter 20–24px. Radii stay the same as desktop.
 
 **Per page**
 - **Header:** logo + three links on one row (20px gap).
