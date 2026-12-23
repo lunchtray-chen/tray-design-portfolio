@@ -11,8 +11,7 @@ export function AboutIntro({ keywords, children }: { keywords: Keyword[]; childr
   return (
     <section className="about-intro">
       <figure className="about-intro__picture" aria-live="polite">
-        <ImageSlot key={k.word} src={k.image} alt={k.alt ?? ""} aspect="4 / 5" tone="tint" label={`Photo / drawing: ${k.word}`}
-          style={{ ["--accent-tint" as string]: `var(--${k.tint}-tint)`, ["--accent-deep" as string]: `var(--${k.tint}-deep)` }}
+        <ImageSlot key={k.word} src={k.image} alt={k.alt ?? ""} aspect="4 / 5" label={`Photo / drawing: ${k.word}`}
           sizes="(max-width: 900px) 100vw, 460px" priority className="about-intro__image" />
         <figcaption className="t-fine">{k.caption}</figcaption>
       </figure>

@@ -1,7 +1,7 @@
 /**
  * About page copy. Replace [bracketed] placeholders. Portrait images go in /public/images/about/.
  */
-export type Keyword = { word: string; image?: string; alt?: string; caption: string; tint: "sky" | "tangerine" | "golden" | "coral" | "teal" | "avocado" };
+export type Keyword = { word: string; image?: string; alt?: string; caption: string };
 
 export const about = {
   title: "Hey, I’m Tray!",
@@ -11,10 +11,10 @@ export const about = {
     "Currently, I'm an officer for Stanford's Storyboard Club, a graphic designer for Arbor Live, and occasionally a live artist/poetry reciter for Stanford Modern Music Ensemble. I'm always looking for creative opportunities, so please contact me if you have a project in mind!",
   ],
   keywords: [
-    { word: "Multidisciplinary", caption: "[Caption for “Multidisciplinary”]", tint: "sky" },
-    { word: "A Poet", caption: "[Caption for “A Poet”]", tint: "tangerine" },
-    { word: "An Artist", caption: "[Caption for “Always Making Things”]", tint: "golden" },
-    { word: "Lin-Manuel Miranda", caption: "[Caption for “A Lover Of My Friends”]", tint: "coral" },
+    { word: "A Designer", image: "/images/about/designer.webp", caption: "I love finding inspiration in everyday experiences!" },
+    { word: "An Artist", caption: "[Caption for “Always Making Things”]" },
+    { word: "A Writer", image: "/images/about/writer.webp", caption: "Me with my poetry book :D" },
+    { word: "Lin-Manuel Miranda", image: "/images/about/lin.webp", alt: "Tray crouching in a wide stance in front of the Eiffel Tower", caption: "France trip!" },
   ] satisfies Keyword[] as Keyword[],
   /** Illustration in the bottom-right of the "Find me on" block. */
   findMeImage: undefined as string | undefined,
