@@ -12,7 +12,7 @@ export const about = {
   ],
   keywords: [
     { word: "A Designer", image: "/images/about/designer.webp", caption: "I love finding inspiration in everyday experiences!" },
-    { word: "An Artist", caption: "[Caption for “Always Making Things”]" },
+    { word: "An Artist", image: "/images/about/artist.webp", caption: "A sticker sheet I made for my caterpillar mascot." },
     { word: "A Writer", image: "/images/about/writer.webp", caption: "Me with my poetry book :D" },
     { word: "Lin-Manuel Miranda", image: "/images/about/lin.webp", alt: "Tray crouching in a wide stance in front of the Eiffel Tower", caption: "France trip!" },
   ] satisfies Keyword[] as Keyword[],
