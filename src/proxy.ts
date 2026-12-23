@@ -22,7 +22,8 @@ export async function proxy(request: NextRequest) {
 
   const url = request.nextUrl.clone();
   url.pathname = "/unlock";
-  url.search = `?next=${encodeURIComponent(pathname)}`;
+  // Keep the query (e.g. ?part=il, the open tab), so unlocking lands where the link pointed.
+  url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
   return NextResponse.redirect(url);
 }
 

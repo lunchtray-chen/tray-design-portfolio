@@ -23,6 +23,9 @@ export function ImageSlot({
       className={`image-slot image-slot--${tone}${className ? ` ${className}` : ""}`}
       style={{ aspectRatio: aspect, borderRadius: radius, ...style }}
       data-picture-slot={src ? undefined : ""}
+      // For the case-study lightbox (CaseStudyLightbox): the original image and the size this copy was loaded at.
+      data-src={src}
+      data-sizes={src ? sizes : undefined}
     >
       {src && resizable(src) ? (
         <MediaImage src={src} alt={alt} fill sizes={sizes} priority={priority} loading={eager ? "eager" : undefined} style={{ objectFit: "cover" }} />

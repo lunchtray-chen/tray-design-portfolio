@@ -50,6 +50,8 @@ dialog.lightbox::backdrop { background: transparent; }
   width: min(100%, calc((100dvh - 168px) * var(--ar)));
   animation: lightbox-swap .35s var(--ease-bloom);
 }
+/* No caption (case-study images): the picture gets that room too. */
+.lightbox__figure--bare { width: min(100%, calc((100dvh - 96px) * var(--ar))); }
 @keyframes lightbox-swap { from { opacity: 0; transform: scale(.98); } }
 .lightbox__media { position: relative; }
 .lightbox__sharp { position: absolute; inset: 0; }
@@ -78,6 +80,7 @@ dialog.lightbox::backdrop { background: transparent; }
   .lightbox { padding: 72px 16px 88px; }
   .lightbox__stage { padding: 0; }
   .lightbox__figure { width: min(100%, calc((100dvh - 260px) * var(--ar))); }
+  .lightbox__figure--bare { width: min(100%, calc((100dvh - 176px) * var(--ar))); }
   /* Phone: the arrows sit in the bottom corners. */
   .lightbox__prev, .lightbox__next { top: auto; bottom: 16px; translate: none; }
   .lightbox__prev { left: 16px; }

@@ -2,36 +2,53 @@
 
 import { useEffect, useRef } from "react";
 import { ImageSlot } from "../ImageSlot";
-import { CARD_SIZES, FEATURE_SIZES, mediumLabel } from "./ArtworkCard";
-import type { Artwork } from "@content/artworks";
 
-const SWIPE_PX = 50; // horizontal drag that counts as a swipe on touch screens
-const CHROME_H = 168; // vertical room taken by padding + caption (matches .lightbox__figure in artworks.css)
-const CHROME_W = 208; // horizontal room taken by padding + the two arrow buttons on wide screens
-
-const ratio = (art: Artwork) => {
-  const [w, h] = art.aspect.split("/").map(Number);
-  return w && h ? w / h : 1;
+/** One picture in the lightbox (an artwork, or an image from a case study). */
+export type LightboxItem = {
+  image?: string;
+  /** Width / height, e.g. "4 / 5". */
+  aspect: string;
+  alt: string;
+  /** Caption under the picture (artworks); without either, the picture gets the room instead. */
+  title?: string;
+  description?: string;
+  /** Placeholder text while there's no image. */
+  label?: string;
+  /** `sizes` of the copy already on the page, so it shows instantly while the sharp one loads. */
+  thumbSizes?: string;
 };
 
+const SWIPE_PX = 50; // horizontal drag that counts as a swipe on touch screens
+// Room taken around the picture (matches .lightbox__figure in artworks.css): padding + caption, padding alone without one.
+const CHROME_H = { caption: 168, bare: 96, phoneCaption: 260, phoneBare: 176 };
+const CHROME_W = 208; // horizontal room taken by padding + the two arrow buttons on wide screens
+
+const ratio = (item: LightboxItem) => {
+  const [w, h] = item.aspect.split("/").map(Number);
+  return w && h ? w / h : 1;
+};
+const hasCaption = (item: LightboxItem) => Boolean(item.title || item.description);
+
 /** The width (CSS px) the piece is shown at, so the browser fetches an image that size instead of 2–4× bigger. */
-function shownWidth(art: Artwork) {
-  const phone = window.innerWidth < 640;
+function shownWidth(item: LightboxItem) {
+  const phone = window.innerWidth < 640, caption = hasCaption(item);
   const maxW = window.innerWidth - (phone ? 32 : CHROME_W);
-  const maxH = window.innerHeight - (phone ? 260 : CHROME_H);
-  return Math.max(200, Math.round(Math.min(maxW, maxH * ratio(art))));
+  const maxH = window.innerHeight - (phone ? (caption ? CHROME_H.phoneCaption : CHROME_H.phoneBare) : (caption ? CHROME_H.caption : CHROME_H.bare));
+  return Math.max(200, Math.round(Math.min(maxW, maxH * ratio(item))));
 }
 
 /**
- * Artwork shown large over the page. A native <dialog> (so Esc closes it, focus stays inside and returns to the
+ * A picture shown large over the page (artworks, and images in case studies). A native <dialog> (so Esc closes it, focus stays inside and returns to the
  * card afterwards). ← / → buttons, arrow keys and swipes step through `items`, wrapping at the ends; clicking the
  * backdrop closes it.
  *
  * Loading: the grid's copy of the image (already in the browser cache) shows instantly underneath, and a sharper
  * copy sized to the screen loads over it. The previous and next pieces are fetched in the background.
  */
-export function Lightbox({ items, index, onIndex, onClose }: {
-  items: Artwork[]; index: number | null; onIndex: (i: number) => void; onClose: () => void;
+export function Lightbox({ items, index, onIndex, onClose, noun = "artwork" }: {
+  items: LightboxItem[]; index: number | null; onIndex: (i: number) => void; onClose: () => void;
+  /** What the arrows step through, for their labels ("Next artwork"). */
+  noun?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -60,7 +77,7 @@ export function Lightbox({ items, index, onIndex, onClose }: {
     <dialog
       ref={dialog}
       className="lightbox"
-      aria-label={art.title}
+      aria-label={art.title || art.alt || `Enlarged ${noun}`}
       tabIndex={-1}
       onClose={onClose}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} // the backdrop / empty space
@@ -83,28 +100,30 @@ export function Lightbox({ items, index, onIndex, onClose }: {
 
       <div className="lightbox__stage" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
         {n > 1 && (
-          <button type="button" className="lightbox__btn lightbox__prev" aria-label="Previous artwork" onClick={() => go(-1)}>
+          <button type="button" className="lightbox__btn lightbox__prev" aria-label={`Previous ${noun}`} onClick={() => go(-1)}>
             <Icon d="M15 5l-7 7 7 7" />
           </button>
         )}
-        <figure key={index} className="lightbox__figure" style={{ ["--ar" as string]: ratio(art) }}>
+        <figure key={index} className={`lightbox__figure${hasCaption(art) ? "" : " lightbox__figure--bare"}`} style={{ ["--ar" as string]: ratio(art) }}>
           <div className="lightbox__media">
-            <ImageSlot src={art.image} alt="" aspect={art.aspect} label={mediumLabel(art)} tone="dark" radius="var(--r-small)"
-              sizes={art.featured ? FEATURE_SIZES : CARD_SIZES} eager />
+            <ImageSlot src={art.image} alt="" aspect={art.aspect} label={art.label} tone="dark" radius="var(--r-small)"
+              sizes={art.thumbSizes ?? `${shownWidth(art)}px`} eager />
             {art.image && (
               <ImageSlot src={art.image} alt={art.alt} aspect={art.aspect} tone="none" radius="var(--r-small)"
                 className="lightbox__sharp" sizes={`${shownWidth(art)}px`} eager />
             )}
           </div>
-          <figcaption className="lightbox__caption">
-            <div className="lightbox__titles">
-              <span className="lightbox__title">{art.title}</span>
-              <span className="lightbox__desc">{art.description}</span>
-            </div>
-          </figcaption>
+          {hasCaption(art) && (
+            <figcaption className="lightbox__caption">
+              <div className="lightbox__titles">
+                {art.title && <span className="lightbox__title">{art.title}</span>}
+                {art.description && <span className="lightbox__desc">{art.description}</span>}
+              </div>
+            </figcaption>
+          )}
         </figure>
         {n > 1 && (
-          <button type="button" className="lightbox__btn lightbox__next" aria-label="Next artwork" onClick={() => go(1)}>
+          <button type="button" className="lightbox__btn lightbox__next" aria-label={`Next ${noun}`} onClick={() => go(1)}>
             <Icon d="M9 5l7 7-7 7" />
           </button>
         )}

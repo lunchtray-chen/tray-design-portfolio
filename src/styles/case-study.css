@@ -164,3 +164,7 @@ html[data-wipe="play"] .cs-hero__intro > :nth-child(4) { animation-delay: calc(v
 html[data-wipe="play"] .cs-hero__shapes { animation-delay: calc(var(--wipe-slide) + .2s); }
 @keyframes cs-sheet-up { from { transform: translateY(100vh); } to { transform: none; } }
 @keyframes cs-text-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Images that open large (CaseStudyLightbox), like the artwork cards. */
+.is-zoomable { cursor: zoom-in; }
+.is-zoomable:hover img { transform: scale(1.02); }

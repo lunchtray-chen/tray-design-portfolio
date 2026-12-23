@@ -1,8 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ArtworkCard, ArtworkFeature } from "./ArtworkCard";
-import { Lightbox } from "./Lightbox";
+import { ArtworkCard, ArtworkFeature, CARD_SIZES, FEATURE_SIZES, mediumLabel } from "./ArtworkCard";
+import { Lightbox, type LightboxItem } from "./Lightbox";
 import { MEDIUM_FILTERS, type Artwork, type Medium } from "@content/artworks";
 
 /**
@@ -87,7 +87,15 @@ export function ArtworksGallery({ artworks }: { artworks: Artwork[] }) {
           </div>
         ))}
       </section>
-      <Lightbox items={list} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
+      <Lightbox items={list.map(toItem)} index={viewing} onIndex={setViewing} onClose={() => setViewing(null)} />
     </>
   );
+}
+
+/** An artwork as a lightbox picture: its title and line underneath, and the grid's copy showing while the sharp one loads. */
+function toItem(art: Artwork): LightboxItem {
+  return {
+    image: art.image, aspect: art.aspect, alt: art.alt, title: art.title, description: art.description,
+    label: mediumLabel(art), thumbSizes: art.featured ? FEATURE_SIZES : CARD_SIZES,
+  };
 }
