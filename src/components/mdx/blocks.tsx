@@ -1,6 +1,7 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Shape, shapesVisibleOn, type ShapeName } from "../Shape";
 import { ImageSlot } from "../ImageSlot";
+import { imageAspect } from "@/lib/image-aspect";
 
 /**
  * Building blocks for case-study MDX. See content/work/_TEMPLATE.md for how to use each one.
@@ -88,9 +89,13 @@ export function Row({ children, min = 200 }: { children: ReactNode; min?: number
 
 type ImgProps = { src?: string; alt?: string; label?: string; aspect?: string; priority?: boolean; sizes?: string };
 
-/** An image (or labelled placeholder when `src` is omitted). Inside a <Row> it's told its cell's width. */
+/**
+ * An image (or labelled placeholder when `src` is omitted). Inside a <Row> it's told its cell's width.
+ * Leave out `aspect` and an image takes its file's real shape; set it only to crop to a different one.
+ */
 export function Img(props: ImgProps) {
-  return <ImageSlot {...props} />;
+  const aspect = props.aspect ?? (props.src ? imageAspect(props.src) : undefined);
+  return <ImageSlot {...props} aspect={aspect} />;
 }
 
 export function Caption({ children }: { children: ReactNode }) {
