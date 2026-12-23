@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useWarmImages } from "@/hooks/useWarmImages";
 
 /** Page-change fade: the new page's content fades in, all at once. */
 const FADE = { ms: 250, ease: "ease-out" };
@@ -15,6 +16,7 @@ let loaded = false; // true from a frame after the first page has shown
  */
 export default function Template({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  useWarmImages(ref);
   // Runs each time a page is shown, including pages Next kept alive and shows again (it re-runs their effects).
   useLayoutEffect(() => {
     if (!loaded) {

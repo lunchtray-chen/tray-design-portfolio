@@ -130,7 +130,7 @@ export function Lightbox({ items, index, onIndex, onClose, noun = "artwork" }: {
       </div>
 
       {/* Fetch the neighbours now, so stepping to them is instant. */}
-      <div aria-hidden="true" className="lightbox__preload">
+      <div aria-hidden="true" className="preload-hidden">
         {neighbours.map((a, i) => a.image && (
           <ImageSlot key={`${a.image}-${i}`} src={a.image} aspect={a.aspect} tone="none" sizes={`${shownWidth(a)}px`} eager />
         ))}

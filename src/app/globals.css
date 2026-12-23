@@ -159,3 +159,6 @@ p, h1, h2, h3, figure, dl, dd { margin: 0; }
 .bloom-wipe { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: auto; }
 .bloom-wipe canvas { display: block; width: 100%; height: 100%; }
 .bloom-wipe svg { position: absolute; overflow: visible; transform: scale(0); will-change: transform; }
+
+/* Images rendered only so the browser fetches them ahead of time (they load eagerly once the page is idle). */
+.preload-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

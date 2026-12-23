@@ -55,7 +55,6 @@ dialog.lightbox::backdrop { background: transparent; }
 @keyframes lightbox-swap { from { opacity: 0; transform: scale(.98); } }
 .lightbox__media { position: relative; }
 .lightbox__sharp { position: absolute; inset: 0; }
-.lightbox__preload { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .lightbox__caption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 24px; }
 .lightbox__titles { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .lightbox__title { font: 500 18px var(--font-sans); }
