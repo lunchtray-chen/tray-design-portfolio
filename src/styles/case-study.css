@@ -63,7 +63,8 @@
 .cs-video:hover .cs-video__toggle, .cs-video__toggle:focus-visible, .cs-video__toggle[data-paused] { opacity: 1; }
 .cs-video__toggle:hover { transform: scale(1.06); }
 @media (hover: none) { .cs-video__toggle { opacity: 1; } }
-.cs-row__cell { flex: 1 1 var(--row-min, 200px); min-width: 0; }
+/* --cell-grow (set by <Row> for images of different shapes) keeps a line of them at one height. */
+.cs-row__cell { flex: var(--cell-grow, 1) 1 calc(var(--row-min, 200px) * var(--cell-grow, 1)); min-width: 0; }
 
 .callout { border-radius: var(--r-card); background: var(--accent); color: var(--on-accent); padding: 32px; display: flex; align-items: flex-start; gap: 24px; }
 
@@ -126,7 +127,7 @@
   .cs-cover { margin-top: -96px; }
   .cs-cover .image-slot { aspect-ratio: 4 / 3 !important; }
   .cs-section { padding: 40px 0 48px; }
-  .cs-row__cell { flex-basis: calc(var(--row-min, 200px) * .7); }
+  .cs-row__cell { flex-basis: calc(var(--row-min, 200px) * .7 * var(--cell-grow, 1)); }
   .callout { padding: 24px; gap: 16px; }
   .impact-panel { padding: 40px 24px; }
   .part-switcher__btn { flex-basis: 0; padding: 0 8px; font-size: 14px; }

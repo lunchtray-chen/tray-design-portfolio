@@ -61,26 +61,53 @@ export function Impact({ id = "impact", items, accent }: { id?: string; toc?: st
   );
 }
 
-/** Images side by side; they wrap when narrower than `min` px. On mobile, phone screenshots go 2-up. */
+/**
+ * Images side by side; they wrap when narrower than `min` px. On mobile, phone screenshots go 2-up. Images of
+ * different shapes get the same height while they share a line. `width` caps the row's width (lined up with the
+ * text's left edge), for images that shouldn't fill the column.
+ */
 // The article column (case-study.css: .cs-article max-width, .cs-row gap) and roughly its width on a phone.
 const ARTICLE = { max: 820, gap: 16, phone: 342 };
 
-/** How wide each cell of a row ends up, as an <img> `sizes`, so images in a row don't load at full column width. */
-function rowSizes(cells: number, min: number) {
-  const fit = (width: number, basis: number) => Math.max(1, Math.min(cells, Math.floor((width + ARTICLE.gap) / (basis + ARTICLE.gap))));
-  const cols = fit(ARTICLE.max, min);
-  const px = Math.ceil((ARTICLE.max - ARTICLE.gap * (cols - 1)) / cols);
-  const phoneCols = fit(ARTICLE.phone, min * 0.7); // phones shrink the basis (case-study.css)
-  return `(max-width: 639px) ${Math.ceil(100 / phoneCols)}vw, ${px}px`;
+/** width / height of a row item, from its `aspect` or (for an image) its file. */
+function ratioOf(c: ReactNode): number | undefined {
+  if (!isValidElement<{ aspect?: string; src?: string }>(c)) return undefined;
+  const aspect = c.props.aspect ?? (c.type === Img && c.props.src ? imageAspect(c.props.src) : undefined);
+  const [w, h] = (aspect ?? "").split("/").map(Number);
+  return w > 0 && h > 0 ? w / h : undefined;
 }
 
-export function Row({ children, min = 200 }: { children: ReactNode; min?: number }) {
-  const sizes = rowSizes(Children.toArray(children).filter(Boolean).length, min);
+/**
+ * How wide each cell of a row ends up, as an <img> `sizes`, so images in a row don't load at full column width.
+ * `grow` is each cell's share (its shape relative to the others).
+ */
+function rowSizes(grow: number[], min: number, max: number) {
+  const cells = grow.length;
+  const fit = (width: number, basis: number) => Math.max(1, Math.min(cells, Math.floor((width + ARTICLE.gap) / (basis + ARTICLE.gap))));
+  const cols = fit(max, min);
+  const free = max - ARTICLE.gap * (cols - 1);
+  const total = grow.reduce((a, b) => a + b, 0);
+  const phoneCols = fit(ARTICLE.phone, min * 0.7); // phones shrink the basis (case-study.css)
+  return grow.map((g) => {
+    const px = Math.ceil(cols === cells ? (free * g) / total : free / cols);
+    return `(max-width: 639px) ${Math.ceil(100 / phoneCols)}vw, ${px}px`;
+  });
+}
+
+export function Row({ children, min = 200, width }: { children: ReactNode; min?: number; width?: number }) {
+  const items = Children.toArray(children).filter(Boolean);
+  const ratios = items.map(ratioOf);
+  // Each cell grows (and starts) in proportion to its shape, so a line of them shares one height. If any shape is
+  // unknown, all cells are equal.
+  const known = ratios.every((r) => r !== undefined);
+  const avg = known ? (ratios as number[]).reduce((a, b) => a + b, 0) / items.length : 1;
+  const grow = ratios.map((r) => (known ? r! / avg : 1));
+  const sizes = rowSizes(grow, min, Math.min(width ?? ARTICLE.max, ARTICLE.max));
   return (
-    <div className="cs-row" style={{ ["--row-min" as string]: `${min}px` }}>
-      {Children.map(children, (c) => c && (
-        <div className="cs-row__cell">
-          {isValidElement(c) && c.type === Img ? cloneElement(c as ReactElement<ImgProps>, { sizes }) : c}
+    <div className="cs-row" style={{ ["--row-min" as string]: `${min}px`, ...(width && { maxWidth: width }) }}>
+      {items.map((c, i) => (
+        <div key={i} className="cs-row__cell" style={grow[i] !== 1 ? { ["--cell-grow" as string]: grow[i].toFixed(4) } : undefined}>
+          {isValidElement(c) && c.type === Img ? cloneElement(c as ReactElement<ImgProps>, { sizes: sizes[i] }) : c}
         </div>
       ))}
     </div>
