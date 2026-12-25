@@ -18,12 +18,16 @@ const TYPES: Record<string, string> = {
 
 const RESIZABLE = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif"]);
 const MAX_W = 3840;
-// Recently resized images, so each size is only made once per server instance.
+// Recently resized images, so each size is only made once per server instance. Keyed by the file's version, so a
+// file replaced under the same name is resized afresh.
 const resized = new Map<string, Buffer>();
 const CACHE_ENTRIES = 120;
+// The browser keeps a file for an hour on the live site, where files only change with a deploy. In development it
+// asks every time (a cheap "not modified" when the file hasn't changed), so a replaced image shows on reload.
+const CACHE_CONTROL = process.env.NODE_ENV === "development" ? "private, no-cache" : "private, max-age=3600";
 
-async function resize(file: string, data: Buffer, w: number) {
-  const key = `${file}@${w}`;
+async function resize(version: string, data: Buffer, w: number) {
+  const key = `${version}@${w}`;
   let out = resized.get(key);
   if (!out) {
     const sharp = (await import("sharp")).default;
@@ -40,13 +44,21 @@ export async function GET(req: Request, ctx: RouteContext<"/media/[...path]">) {
   const type = TYPES[path.extname(file).toLowerCase()];
   if (!file.startsWith(ROOT + path.sep) || !type) return new Response("Not found", { status: 404 });
   try {
-    const data = await fs.readFile(file);
+    const stat = await fs.stat(file);
     const w = Number(new URL(req.url).searchParams.get("w"));
-    if (Number.isInteger(w) && w > 0 && w <= MAX_W && RESIZABLE.has(path.extname(file).toLowerCase())) {
-      const body = await resize(file, data, w);
-      return new Response(new Uint8Array(body), { headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=3600" } });
+    const resizing = Number.isInteger(w) && w > 0 && w <= MAX_W && RESIZABLE.has(path.extname(file).toLowerCase());
+    // Changes whenever the file is replaced, even under the same name.
+    const version = `${file}:${stat.mtimeMs}:${stat.size}`;
+    const etag = `"${stat.mtimeMs.toString(36)}-${stat.size.toString(36)}${resizing ? `-${w}` : ""}"`;
+    if (req.headers.get("if-none-match") === etag) {
+      return new Response(null, { status: 304, headers: { ETag: etag, "Cache-Control": CACHE_CONTROL } });
     }
-    const headers = { "Content-Type": type, "Cache-Control": "private, max-age=3600", "Accept-Ranges": "bytes" };
+    const data = await fs.readFile(file);
+    if (resizing) {
+      const body = await resize(version, data, w);
+      return new Response(new Uint8Array(body), { headers: { "Content-Type": "image/webp", "Cache-Control": CACHE_CONTROL, ETag: etag } });
+    }
+    const headers = { "Content-Type": type, "Cache-Control": CACHE_CONTROL, ETag: etag, "Accept-Ranges": "bytes" };
     // Video players (Safari in particular) fetch in byte ranges and won't play a clip whose server ignores them.
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");
     if (range) {

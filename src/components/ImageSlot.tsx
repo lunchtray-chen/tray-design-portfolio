@@ -2,6 +2,12 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { MediaImage } from "./MediaImage";
 
+/**
+ * In development, /public images skip Next's optimizer, which keeps its copies for hours by file name: a file
+ * replaced under the same name then shows on the next reload. (Protected images are always fresh in development:
+ * see the /media route.)
+ */
+const DEV = process.env.NODE_ENV === "development";
 /** Protected photos are resized by the /media route; GIFs (animation) and SVGs are sent as they are. */
 const resizable = (src: string) => src.startsWith("/media/") && /\.(png|jpe?g|webp|avif)$/i.test(src);
 
@@ -37,7 +43,7 @@ export function ImageSlot({
           sizes={sizes}
           priority={priority}
           loading={eager ? "eager" : undefined}
-          unoptimized={src.startsWith("/media/")}
+          unoptimized={src.startsWith("/media/") || DEV}
           style={{ objectFit: "cover" }}
         />
       ) : (
